@@ -1,0 +1,1688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eef1f2">
+  <meta name="description" content="Nathan Dell — UGC creator. A portfolio for brand teams and creative producers.">
+  <title>Nathan Dell — UGC Creator</title>
+  <style>
+    @font-face {
+      font-family: "Space Grotesk";
+      src: url("./assets/fonts/space-grotesk-latin-variable.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 300 700;
+      font-display: swap;
+    }
+
+    :root {
+      color-scheme: light;
+      --paper: oklch(97% 0.008 250);
+      --paper-raised: oklch(93% 0.012 250);
+      --paper-deep: oklch(89% 0.016 250);
+      --ink: oklch(22% 0.024 250);
+      --ink-soft: oklch(43% 0.022 250);
+      --line: oklch(82% 0.016 250);
+      --accent: oklch(46% 0.18 253);
+      --accent-soft: oklch(91% 0.045 253);
+      --white: oklch(99% 0.004 250);
+      --space-1: 0.25rem;
+      --space-2: 0.5rem;
+      --space-3: 0.75rem;
+      --space-4: 1rem;
+      --space-6: 1.5rem;
+      --space-8: 2rem;
+      --space-12: 3rem;
+      --space-16: 4rem;
+      --space-24: 6rem;
+      --content-width: 80rem;
+      --header-height: 5rem;
+      --radius-sm: 0.6rem;
+      --radius-md: 1rem;
+      --radius-lg: 1.5rem;
+      --radius-pill: 999px;
+      --shadow-soft: 0 1.5rem 4rem oklch(22% 0.024 250 / 0.12);
+      font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+      font-synthesis: none;
+      text-rendering: optimizeLegibility;
+    }
+
+    body[data-accent="coral"] {
+      --accent: oklch(48% 0.18 35);
+      --accent-soft: oklch(92% 0.045 35);
+    }
+
+    body[data-accent="moss"] {
+      --accent: oklch(43% 0.12 145);
+      --accent-soft: oklch(91% 0.04 145);
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-height) + 1rem);
+      background: var(--paper);
+    }
+
+    body {
+      min-width: 320px;
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 1rem;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body,
+    button,
+    select {
+      font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    button,
+    select {
+      font: inherit;
+    }
+
+    button:focus-visible,
+    a:focus-visible,
+    select:focus-visible,
+    summary:focus-visible {
+      outline: 3px solid var(--accent);
+      outline-offset: 4px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 100;
+      top: var(--space-2);
+      left: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      transform: translateY(-160%);
+      border-radius: var(--radius-sm);
+      background: var(--ink);
+      color: var(--white);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .skip-link:focus {
+      transform: translateY(0);
+    }
+
+    .site-header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      min-height: var(--header-height);
+      border-bottom: 1px solid color-mix(in oklab, var(--line) 75%, transparent);
+      background: color-mix(in oklab, var(--paper) 92%, transparent);
+      backdrop-filter: blur(16px);
+    }
+
+    .header-inner {
+      width: min(calc(100% - 3rem), var(--content-width));
+      min-height: var(--header-height);
+      margin-inline: auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-8);
+    }
+
+    .wordmark {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: var(--space-3);
+      text-decoration: none;
+    }
+
+    .wordmark__name {
+      font-size: 1.05rem;
+      font-weight: 700;
+      letter-spacing: -0.06em;
+    }
+
+    .wordmark__role {
+      padding-left: var(--space-3);
+      border-left: 1px solid var(--line);
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .site-nav {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.75rem, 2.2vw, 2rem);
+    }
+
+    .site-nav a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 180ms ease;
+    }
+
+    .site-nav a:hover,
+    .site-nav a[aria-current="location"] {
+      color: var(--ink);
+    }
+
+    .site-nav .nav-contact {
+      gap: var(--space-2);
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .site-nav .nav-contact svg {
+      width: 1rem;
+      height: 1rem;
+      transition: transform 180ms ease;
+    }
+
+    .site-nav .nav-contact:hover svg {
+      transform: translate(2px, -2px);
+    }
+
+    .hero {
+      display: grid;
+      min-height: min(52rem, calc(100svh - var(--header-height)));
+      align-items: center;
+      padding: clamp(3rem, 7vw, 6rem) max(1.5rem, calc((100% - var(--content-width)) / 2));
+      overflow: hidden;
+    }
+
+    .hero__grid {
+      width: 100%;
+      max-width: var(--content-width);
+      margin-inline: auto;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.78fr);
+      align-items: center;
+      gap: clamp(2.5rem, 8vw, 8rem);
+    }
+
+    .hero__copy,
+    .hero__media {
+      min-width: 0;
+    }
+
+    body[data-hero-order="media-first"] .hero__media {
+      order: -1;
+    }
+
+    .eyebrow,
+    .section-index,
+    .frame-tag,
+    .route-label,
+    .meta-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      line-height: 1.3;
+      text-transform: uppercase;
+    }
+
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3);
+      margin: 0 0 var(--space-8);
+      color: var(--ink-soft);
+    }
+
+    .eyebrow__mark {
+      width: 0.65rem;
+      height: 0.65rem;
+      flex: 0 0 auto;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .hero h1 {
+      max-width: 9ch;
+      margin: 0;
+      font-size: clamp(5rem, 11.2vw, 10.5rem);
+      font-weight: 600;
+      letter-spacing: -0.095em;
+      line-height: 0.8;
+      text-wrap: balance;
+    }
+
+    .hero h1 span {
+      display: block;
+      padding-bottom: 0.12em;
+      color: var(--accent);
+    }
+
+    .hero__role {
+      max-width: 31rem;
+      margin: clamp(2rem, 4vw, 3.25rem) 0 0;
+      font-size: clamp(1.2rem, 2vw, 1.55rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.32;
+      text-wrap: pretty;
+    }
+
+    .hero__note {
+      max-width: 30rem;
+      margin: var(--space-3) 0 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      text-wrap: pretty;
+    }
+
+    .hero__actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-4) var(--space-6);
+      margin-top: var(--space-8);
+    }
+
+    .button {
+      display: inline-flex;
+      min-height: 3.25rem;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-3);
+      padding: 0.8rem 1.25rem;
+      border: 1px solid transparent;
+      border-radius: var(--radius-pill);
+      background: var(--accent);
+      color: var(--white);
+      font-size: 1rem;
+      font-weight: 600;
+      line-height: 1.2;
+      text-decoration: none;
+      transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      flex: 0 0 auto;
+      transition: transform 180ms ease;
+    }
+
+    .button:hover:not(:disabled) {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .button:hover:not(:disabled) svg {
+      transform: translateX(3px);
+    }
+
+    .button:active:not(:disabled) {
+      transform: translateY(0);
+      box-shadow: none;
+    }
+
+    .button:disabled {
+      border-color: color-mix(in oklab, var(--line) 55%, transparent);
+      background: color-mix(in oklab, var(--paper-raised) 70%, var(--ink));
+      color: color-mix(in oklab, var(--white) 76%, var(--ink));
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .text-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: var(--space-2);
+      font-weight: 600;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.22em;
+      transition: color 180ms ease;
+    }
+
+    .text-link:hover {
+      color: var(--accent);
+    }
+
+    .text-link svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    .hero__media {
+      width: min(100%, 25rem);
+      margin: 0;
+      justify-self: end;
+    }
+
+    .media-placeholder {
+      position: relative;
+      display: flex;
+      aspect-ratio: 9 / 16;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: repeating-linear-gradient(135deg, var(--paper-raised) 0 0.7rem, var(--paper) 0.7rem 1.4rem);
+      color: var(--ink);
+    }
+
+    .media-placeholder::before,
+    .media-placeholder::after {
+      position: absolute;
+      width: 1.2rem;
+      height: 1.2rem;
+      border-color: var(--accent);
+      content: "";
+      opacity: 0.8;
+    }
+
+    .media-placeholder::before {
+      top: 1rem;
+      left: 1rem;
+      border-top: 2px solid var(--accent);
+      border-left: 2px solid var(--accent);
+    }
+
+    .media-placeholder::after {
+      right: 1rem;
+      bottom: 1rem;
+      border-right: 2px solid var(--accent);
+      border-bottom: 2px solid var(--accent);
+    }
+
+    .hero-placeholder {
+      padding: clamp(1.25rem, 2.7vw, 2rem);
+    }
+
+    .frame-tag {
+      position: relative;
+      z-index: 1;
+      display: inline-flex;
+      width: fit-content;
+      align-items: center;
+      gap: var(--space-2);
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-pill);
+      background: color-mix(in oklab, var(--paper) 88%, transparent);
+      font-size: 0.72rem;
+      letter-spacing: 0.09em;
+    }
+
+    .hero-placeholder__center {
+      position: relative;
+      z-index: 1;
+      align-self: center;
+      max-width: 13rem;
+      padding: var(--space-6);
+      border: 1px solid color-mix(in oklab, var(--line) 80%, transparent);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklab, var(--paper) 88%, transparent);
+      text-align: center;
+    }
+
+    .hero-placeholder__center strong {
+      display: block;
+      font-size: clamp(1.35rem, 3vw, 2rem);
+      letter-spacing: -0.065em;
+      line-height: 1.05;
+    }
+
+    .hero-placeholder__center span {
+      display: block;
+      margin-top: var(--space-3);
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+
+    .hero-placeholder__foot {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .hero-placeholder__foot span {
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .hero__media figcaption {
+      margin-top: var(--space-3);
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      text-wrap: pretty;
+    }
+
+    .section {
+      padding: clamp(4.5rem, 9vw, 8rem) max(1.5rem, calc((100% - var(--content-width)) / 2));
+    }
+
+    .section--work {
+      background: var(--paper-raised);
+    }
+
+    .section__inner {
+      width: 100%;
+      max-width: var(--content-width);
+      margin-inline: auto;
+    }
+
+    .section-index {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding-top: var(--space-4);
+      border-top: 1px solid var(--line);
+      color: var(--ink-soft);
+    }
+
+    .section-index strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .section-index__side {
+      text-align: right;
+    }
+
+    .section-heading-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.8fr);
+      align-items: end;
+      gap: var(--space-8);
+      margin: clamp(2.5rem, 5vw, 4.5rem) 0 var(--space-8);
+    }
+
+    .section-heading-row h2,
+    .about__title,
+    .contact__title {
+      margin: 0;
+      font-size: clamp(3.5rem, 8vw, 7.5rem);
+      font-weight: 600;
+      letter-spacing: -0.085em;
+      line-height: 0.88;
+      text-wrap: balance;
+    }
+
+    .section-intro {
+      max-width: 31rem;
+      margin: 0 0 0.2rem;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      text-wrap: pretty;
+    }
+
+    .work-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: start;
+      gap: clamp(1rem, 2vw, 1.5rem);
+    }
+
+    .work-card {
+      min-width: 0;
+    }
+
+    .work-card__trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: inherit;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .work-card__media {
+      position: relative;
+      display: block;
+      aspect-ratio: 9 / 16;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: repeating-linear-gradient(135deg, var(--paper) 0 0.65rem, var(--paper-raised) 0.65rem 1.3rem);
+      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+    }
+
+    .work-card:nth-child(2) .work-card__media {
+      background: repeating-linear-gradient(45deg, var(--paper-deep) 0 0.6rem, var(--paper) 0.6rem 1.2rem);
+    }
+
+    .work-card:nth-child(3) .work-card__media {
+      background: repeating-linear-gradient(135deg, var(--accent-soft) 0 0.65rem, var(--paper) 0.65rem 1.3rem);
+    }
+
+    .work-card:hover .work-card__media {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .work-card__trigger:active .work-card__media {
+      transform: translateY(-1px);
+      box-shadow: none;
+    }
+
+    .work-card__tag {
+      position: absolute;
+      top: var(--space-4);
+      left: var(--space-4);
+      padding: 0.55rem 0.7rem;
+      border: 1px solid color-mix(in oklab, var(--line) 90%, transparent);
+      border-radius: var(--radius-pill);
+      background: color-mix(in oklab, var(--paper) 92%, transparent);
+      color: var(--ink);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .work-card__play {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      display: grid;
+      width: 3.75rem;
+      height: 3.75rem;
+      place-items: center;
+      transform: translate(-50%, -50%);
+      border: 1px solid color-mix(in oklab, var(--accent) 50%, white);
+      border-radius: 50%;
+      background: var(--accent);
+      color: var(--white);
+      transition: transform 180ms ease;
+    }
+
+    .work-card:hover .work-card__play {
+      transform: translate(-50%, -50%) scale(1.08);
+    }
+
+    .work-card__play svg {
+      width: 1.15rem;
+      height: 1.15rem;
+      margin-left: 0.15rem;
+    }
+
+    .work-card__number {
+      position: absolute;
+      right: var(--space-4);
+      bottom: var(--space-4);
+      color: color-mix(in oklab, var(--ink) 64%, transparent);
+      font-size: 3.25rem;
+      font-weight: 600;
+      letter-spacing: -0.09em;
+      line-height: 1;
+    }
+
+    .work-card__caption {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+      padding: var(--space-4) 0 0;
+    }
+
+    .work-card__caption h3 {
+      margin: 0;
+      font-size: 1.05rem;
+      font-weight: 600;
+      letter-spacing: -0.035em;
+      line-height: 1.25;
+    }
+
+    .work-card__caption p {
+      margin: var(--space-2) 0 0;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .work-card__arrow {
+      width: 1.15rem;
+      height: 1.15rem;
+      flex: 0 0 auto;
+      margin-top: 0.1rem;
+      color: var(--ink-soft);
+      transition: transform 180ms ease, color 180ms ease;
+    }
+
+    .work-card:hover .work-card__arrow {
+      transform: translate(2px, -2px);
+      color: var(--accent);
+    }
+
+    .section-note {
+      display: flex;
+      align-items: flex-start;
+      gap: var(--space-3);
+      max-width: 46rem;
+      margin: var(--space-8) 0 0;
+      color: var(--ink-soft);
+      font-size: 0.92rem;
+      text-wrap: pretty;
+    }
+
+    .section-note svg {
+      width: 1.1rem;
+      height: 1.1rem;
+      flex: 0 0 auto;
+      margin-top: 0.15rem;
+      color: var(--accent);
+    }
+
+    .section--about {
+      background: var(--paper);
+    }
+
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(13rem, 0.7fr) minmax(0, 1.3fr);
+      gap: clamp(2.5rem, 8vw, 8rem);
+      margin-top: clamp(3rem, 6vw, 5.5rem);
+    }
+
+    .about__title span,
+    .contact__title span {
+      color: var(--accent);
+    }
+
+    .about__body {
+      min-width: 0;
+    }
+
+    .about__lead {
+      max-width: 40rem;
+      margin: 0;
+      font-size: clamp(1.25rem, 2vw, 1.75rem);
+      font-weight: 500;
+      letter-spacing: -0.04em;
+      line-height: 1.28;
+      text-wrap: pretty;
+    }
+
+    .about__hint {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin: var(--space-4) 0 0;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    .about__hint svg {
+      width: 1rem;
+      height: 1rem;
+      flex: 0 0 auto;
+      color: var(--accent);
+    }
+
+    .about-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: clamp(2rem, 4vw, 3rem) 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-meta__item {
+      min-width: 0;
+      padding: var(--space-4) var(--space-4) 0 0;
+    }
+
+    .about-meta__item + .about-meta__item {
+      padding-left: var(--space-4);
+      border-left: 1px solid var(--line);
+    }
+
+    .about-meta dt {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .about-meta dd {
+      margin: var(--space-2) 0 0;
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .section--contact {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .section--contact .section-index {
+      border-color: color-mix(in oklab, var(--paper) 25%, transparent);
+      color: color-mix(in oklab, var(--paper) 72%, var(--ink));
+    }
+
+    .section--contact .section-index strong {
+      color: color-mix(in oklab, var(--accent) 75%, var(--paper));
+    }
+
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(17rem, 0.65fr);
+      align-items: end;
+      gap: clamp(2.5rem, 8vw, 8rem);
+      margin-top: clamp(3rem, 7vw, 6rem);
+    }
+
+    .contact__title {
+      max-width: 9ch;
+      font-size: clamp(3.75rem, 9vw, 8.5rem);
+    }
+
+    .contact__title span {
+      color: color-mix(in oklab, var(--accent) 72%, var(--paper));
+    }
+
+    .contact__intro {
+      max-width: 28rem;
+      margin: var(--space-6) 0 0;
+      color: color-mix(in oklab, var(--paper) 76%, var(--ink));
+      font-size: 1rem;
+      text-wrap: pretty;
+    }
+
+    .contact-route {
+      padding: clamp(1.25rem, 3vw, 2rem);
+      border: 1px solid color-mix(in oklab, var(--paper) 28%, transparent);
+      border-radius: var(--radius-md);
+      background: color-mix(in oklab, var(--paper) 5%, var(--ink));
+    }
+
+    .route-label {
+      margin: 0;
+      color: color-mix(in oklab, var(--paper) 66%, var(--ink));
+    }
+
+    .route-value {
+      margin: var(--space-3) 0 0;
+      font-size: 1.15rem;
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      text-wrap: pretty;
+    }
+
+    .contact-route .button {
+      width: 100%;
+      margin-top: var(--space-6);
+      border: 0;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .contact-route .button:disabled {
+      border-color: color-mix(in oklab, var(--paper) 40%, var(--ink));
+      background: color-mix(in oklab, var(--paper) 24%, var(--ink));
+      color: color-mix(in oklab, var(--paper) 80%, var(--ink));
+    }
+
+    .contact-note {
+      min-height: 1.5em;
+      margin: var(--space-3) 0 0;
+      color: color-mix(in oklab, var(--paper) 72%, var(--ink));
+      font-size: 0.9rem;
+      text-wrap: pretty;
+    }
+
+    .site-footer {
+      display: flex;
+      width: min(calc(100% - 3rem), var(--content-width));
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-8);
+      margin-inline: auto;
+      padding: var(--space-8) 0 var(--space-12);
+    }
+
+    .footer-copy {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.9rem;
+    }
+
+    .footer-copy strong {
+      color: var(--ink);
+      font-weight: 600;
+    }
+
+    .preview-settings {
+      width: min(100%, 22rem);
+      margin-left: auto;
+      color: var(--ink-soft);
+    }
+
+    .preview-settings summary {
+      display: flex;
+      min-height: 44px;
+      align-items: center;
+      justify-content: flex-end;
+      color: var(--ink);
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    .preview-settings summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .preview-settings summary::after {
+      width: 1rem;
+      height: 1rem;
+      margin-left: var(--space-2);
+      content: "+";
+      color: var(--accent);
+      font-size: 1.2rem;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .preview-settings[open] summary::after {
+      content: "−";
+    }
+
+    .preview-settings__panel {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-4);
+      margin-top: var(--space-2);
+      padding: var(--space-4);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--paper-raised);
+    }
+
+    .preview-settings__panel label {
+      display: grid;
+      gap: var(--space-2);
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      font-weight: 600;
+    }
+
+    .preview-settings__panel select {
+      width: 100%;
+      min-height: 44px;
+      padding: 0.5rem 2rem 0.5rem 0.65rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      background: var(--paper);
+      color: var(--ink);
+      font-size: 0.9rem;
+    }
+
+    .preview-settings__note {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.82rem;
+      text-wrap: pretty;
+    }
+
+    .media-dialog {
+      width: min(calc(100% - 2rem), 44rem);
+      max-height: min(90svh, 48rem);
+      padding: 0;
+      overflow: auto;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-lg);
+      background: var(--paper);
+      color: var(--ink);
+      box-shadow: var(--shadow-soft);
+    }
+
+    .media-dialog::backdrop {
+      background: oklch(18% 0.02 250 / 0.72);
+      backdrop-filter: blur(4px);
+    }
+
+    .dialog-inner {
+      padding: clamp(1.25rem, 4vw, 2rem);
+    }
+
+    .dialog-topline {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: var(--space-4);
+    }
+
+    .dialog-title {
+      margin: 0;
+      font-size: clamp(1.5rem, 4vw, 2.25rem);
+      font-weight: 600;
+      letter-spacing: -0.06em;
+      line-height: 1.05;
+    }
+
+    .dialog-close {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: transparent;
+      color: var(--ink);
+      cursor: pointer;
+      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+
+    .dialog-close:hover {
+      transform: rotate(4deg);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .dialog-close svg {
+      width: 1.1rem;
+      height: 1.1rem;
+    }
+
+    .dialog-media {
+      display: grid;
+      min-height: 15rem;
+      margin-top: var(--space-6);
+      padding: var(--space-8);
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: repeating-linear-gradient(135deg, var(--paper-raised) 0 0.75rem, var(--paper) 0.75rem 1.5rem);
+      text-align: center;
+    }
+
+    .dialog-media strong {
+      display: block;
+      font-size: clamp(1.25rem, 4vw, 2rem);
+      letter-spacing: -0.055em;
+    }
+
+    .dialog-media p,
+    .dialog-description {
+      max-width: 34rem;
+      margin: var(--space-3) auto 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      text-wrap: pretty;
+    }
+
+    .dialog-description {
+      margin-top: var(--space-4);
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    @media (max-width: 900px) {
+      .hero__grid {
+        grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.72fr);
+        gap: clamp(2rem, 5vw, 4rem);
+      }
+
+      .hero h1 {
+        font-size: clamp(4.6rem, 11vw, 7.5rem);
+      }
+
+      .section-heading-row {
+        grid-template-columns: 1fr 0.85fr;
+      }
+
+      .work-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: var(--space-8) var(--space-6);
+      }
+
+      .work-card:last-child {
+        grid-column: 1 / 2;
+      }
+    }
+
+    @media (max-width: 680px) {
+      :root {
+        --header-height: 4.25rem;
+      }
+
+      .header-inner {
+        width: min(calc(100% - 2rem), var(--content-width));
+        gap: var(--space-4);
+      }
+
+      .wordmark {
+        gap: var(--space-2);
+      }
+
+      .wordmark__name {
+        font-size: 0.98rem;
+      }
+
+      .wordmark__role {
+        padding-left: var(--space-2);
+        font-size: 0.62rem;
+        letter-spacing: 0.07em;
+      }
+
+      .site-nav {
+        gap: clamp(0.4rem, 2.4vw, 1rem);
+      }
+
+      .site-nav a {
+        font-size: 0.85rem;
+      }
+
+      .site-nav .nav-contact svg {
+        display: none;
+      }
+
+      .hero {
+        min-height: 0;
+        padding: 3rem 1rem 4.5rem;
+      }
+
+      .hero__grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+      }
+
+      .hero__copy {
+        padding-top: var(--space-4);
+      }
+
+      .hero__media {
+        width: min(100%, 22rem);
+        justify-self: center;
+      }
+
+      .hero h1 {
+        font-size: clamp(4.6rem, 20vw, 7.25rem);
+      }
+
+      .hero__role {
+        margin-top: var(--space-6);
+      }
+
+      .hero__actions {
+        margin-top: var(--space-6);
+      }
+
+      .section {
+        padding: 4.5rem 1rem;
+      }
+
+      .section-heading-row {
+        grid-template-columns: 1fr;
+        gap: var(--space-4);
+        margin-top: var(--space-8);
+      }
+
+      .section-heading-row h2,
+      .about__title {
+        font-size: clamp(3.6rem, 16vw, 5.7rem);
+      }
+
+      .section-intro {
+        max-width: 35rem;
+        font-size: 1rem;
+      }
+
+      .work-grid {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+      }
+
+      .work-card:last-child {
+        grid-column: auto;
+      }
+
+      .work-card__media {
+        max-height: 42rem;
+      }
+
+      .work-card__caption h3 {
+        font-size: 1.05rem;
+      }
+
+      .work-card__caption p {
+        font-size: 1rem;
+      }
+
+      .section-note {
+        font-size: 1rem;
+      }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+        margin-top: var(--space-8);
+      }
+
+      .about-meta {
+        grid-template-columns: 1fr;
+      }
+
+      .about-meta__item,
+      .about-meta__item + .about-meta__item {
+        display: grid;
+        grid-template-columns: minmax(7rem, 0.7fr) 1.3fr;
+        gap: var(--space-4);
+        padding: var(--space-3) 0;
+        border: 0;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .about-meta dt {
+        font-size: 0.75rem;
+      }
+
+      .about-meta dd {
+        margin: 0;
+        font-size: 1rem;
+      }
+
+      .contact-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+        margin-top: var(--space-8);
+      }
+
+      .contact__title {
+        font-size: clamp(3.8rem, 17vw, 6rem);
+      }
+
+      .site-footer {
+        width: min(calc(100% - 2rem), var(--content-width));
+        flex-direction: column;
+        gap: var(--space-3);
+        padding: var(--space-6) 0 var(--space-8);
+      }
+
+      .preview-settings {
+        width: 100%;
+        margin-left: 0;
+      }
+
+      .preview-settings summary {
+        justify-content: flex-start;
+      }
+
+      .preview-settings__panel {
+        max-width: 24rem;
+      }
+    }
+
+    @media (max-width: 380px) {
+      .header-inner {
+        width: calc(100% - 1.25rem);
+      }
+
+      .wordmark__role {
+        display: none;
+      }
+
+      .site-nav {
+        gap: 0.35rem;
+      }
+
+      .site-nav a {
+        font-size: 0.82rem;
+      }
+
+      .hero h1 {
+        font-size: clamp(4.15rem, 19vw, 5rem);
+      }
+
+      .hero__actions {
+        gap: var(--space-3);
+      }
+
+      .button {
+        padding-inline: 1rem;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *,
+      *::before,
+      *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body data-accent="blue" data-hero-order="copy-first">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="wordmark" href="#top" aria-label="Nathan Dell, home">
+        <span class="wordmark__name">Nathan Dell</span>
+        <span class="wordmark__role">UGC creator</span>
+      </a>
+      <nav class="site-nav" aria-label="Primary navigation">
+        <a href="#work" data-nav-link>Work</a>
+        <a href="#about" data-nav-link>About</a>
+        <a class="nav-contact" href="#contact" data-nav-link>
+          Contact
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="hero__grid">
+        <div class="hero__copy">
+          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span> UGC creator <span aria-hidden="true">/</span> for brands</p>
+          <h1 id="hero-title">Nathan <span>Dell.</span></h1>
+          <p class="hero__role">Short-form video for brand teams and creative producers.</p>
+          <p class="hero__note">Nathan’s niche and on-camera style will be added when confirmed.</p>
+          <div class="hero__actions">
+            <a class="button" href="#contact">
+              Contact Nathan
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+            <a class="text-link" href="#work">
+              See the work
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M10 3.5v12m-5-5 5 5 5-5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <figure class="hero__media">
+          <div class="media-placeholder hero-placeholder" role="img" aria-label="Portrait or strongest vertical video still placeholder. Add a real image of Nathan here.">
+            <span class="frame-tag">Hero media / 9:16</span>
+            <div class="hero-placeholder__center" aria-hidden="true">
+              <strong>Portrait<br>or reel still</strong>
+              <span>Replace with Nathan’s real image</span>
+            </div>
+            <div class="hero-placeholder__foot" aria-hidden="true">
+              <span>Creator image<br>to be added</span>
+              <span>1080 × 1920</span>
+            </div>
+          </div>
+          <figcaption>Portrait or strongest vertical work still — add before publishing.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section--work" id="work" aria-labelledby="work-title">
+      <div class="section__inner">
+        <div class="section-index">
+          <span><strong>01</strong> / Work</span>
+          <span class="section-index__side">Short-form video · 9:16</span>
+        </div>
+        <div class="section-heading-row">
+          <h2 id="work-title">Selected<br>work.</h2>
+          <p class="section-intro">These frames are layout placeholders. Replace them with real clips, then add only approved brand names and verifiable project details.</p>
+        </div>
+
+        <div class="work-grid">
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="01" aria-haspopup="dialog" aria-labelledby="work-01-title work-01-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">01</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-01-title">Project title to add</h3>
+                <p id="work-01-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="02" aria-haspopup="dialog" aria-labelledby="work-02-title work-02-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">02</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-02-title">Project title to add</h3>
+                <p id="work-02-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="03" aria-haspopup="dialog" aria-labelledby="work-03-title work-03-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">03</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-03-title">Project title to add</h3>
+                <p id="work-03-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+        </div>
+
+        <p class="section-note">
+          <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7.1" stroke="currentColor" stroke-width="1.5"></circle>
+            <path d="M10 9v4.2m0-6.6v.1" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+          </svg>
+          <span>Open a frame to see its media slot. No client names, results, or testimonials have been added without confirmation.</span>
+        </p>
+      </div>
+    </section>
+
+    <section class="section section--about" id="about" aria-labelledby="about-title">
+      <div class="section__inner">
+        <div class="section-index">
+          <span><strong>02</strong> / About</span>
+          <span class="section-index__side">Creator profile</span>
+        </div>
+        <div class="about-layout">
+          <h2 class="about__title" id="about-title">About<br><span>Nathan.</span></h2>
+          <div class="about__body">
+            <p class="about__lead">Personal intro to add once Nathan’s niche, point of view, and on-camera style are confirmed.</p>
+            <p class="about__hint">
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M10 2.8v14.4M2.8 10h14.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+              </svg>
+              No personal details have been assumed.
+            </p>
+            <dl class="about-meta">
+              <div class="about-meta__item">
+                <dt>Niche</dt>
+                <dd>To be added</dd>
+              </div>
+              <div class="about-meta__item">
+                <dt>Based in</dt>
+                <dd>To be added</dd>
+              </div>
+              <div class="about-meta__item">
+                <dt>On camera</dt>
+                <dd>To be added</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--contact" id="contact" aria-labelledby="contact-title">
+      <div class="section__inner">
+        <div class="section-index">
+          <span><strong>03</strong> / Contact</span>
+          <span class="section-index__side">Brand + creative enquiries</span>
+        </div>
+        <div class="contact-layout">
+          <div>
+            <h2 class="contact__title" id="contact-title">Let’s talk<br><span>about your brief.</span></h2>
+            <p class="contact__intro">Add Nathan’s preferred email or booking link to make this the clear next step for a brand or creative team.</p>
+          </div>
+          <div class="contact-route" id="contact-details">
+            <p class="route-label">Contact destination</p>
+            <p class="route-value" id="contact-route-value">Email or booking link to be added</p>
+            <button class="button" id="contact-action" type="button" disabled aria-describedby="contact-note">
+              Contact route to add
+              <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </button>
+            <p class="contact-note" id="contact-note" role="status" aria-live="polite">This action will activate when a real email address or booking URL is supplied.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="footer-copy"><strong>Nathan Dell</strong> · UGC creator</p>
+    <details class="preview-settings">
+      <summary>Preview settings</summary>
+      <div class="preview-settings__panel">
+        <label>Hero order
+          <select id="hero-order" name="hero-order">
+            <option value="copy-first">Name first</option>
+            <option value="media-first">Media first</option>
+          </select>
+        </label>
+        <label>Accent colour
+          <select id="accent-choice" name="accent-choice">
+            <option value="blue">Signal blue</option>
+            <option value="coral">Coral</option>
+            <option value="moss">Moss</option>
+          </select>
+        </label>
+        <p class="preview-settings__note">Review controls only. Choices are saved in this browser and can be changed any time.</p>
+      </div>
+    </details>
+  </footer>
+
+  <dialog class="media-dialog" id="media-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
+    <div class="dialog-inner">
+      <div class="dialog-topline">
+        <div>
+          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span> Work preview</p>
+          <h2 class="dialog-title" id="dialog-title">Video slot</h2>
+        </div>
+        <form method="dialog">
+          <button class="dialog-close" type="submit" aria-label="Close media preview">
+            <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
+              <path d="m5 5 10 10m0-10L5 15" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path>
+            </svg>
+          </button>
+        </form>
+      </div>
+      <div class="dialog-media" aria-hidden="true">
+        <div>
+          <strong id="dialog-visual-label">No clip added yet</strong>
+          <p>Replace this space with the real 9:16 video or thumbnail.</p>
+        </div>
+      </div>
+      <p class="dialog-description" id="dialog-description">This is a layout placeholder, not a real project. Add the approved brand, brief, and outcome only when those details are confirmed.</p>
+    </div>
+  </dialog>
+
+  <script>
+    (() => {
+      "use strict";
+
+      // Add a confirmed contact destination here before launch. Leave blank rather than inventing one.
+      const CONTACT = {
+        email: "",
+        bookingUrl: ""
+      };
+      const previewStorageKey = "nathan-dell-portfolio-preview-v1";
+      const body = document.body;
+      const heroOrder = document.querySelector("#hero-order");
+      const accentChoice = document.querySelector("#accent-choice");
+      const contactAction = document.querySelector("#contact-action");
+      const contactRouteValue = document.querySelector("#contact-route-value");
+      const contactNote = document.querySelector("#contact-note");
+
+      function readPreviewSettings() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(previewStorageKey) || "{}");
+          if (saved.heroOrder === "copy-first" || saved.heroOrder === "media-first") {
+            body.dataset.heroOrder = saved.heroOrder;
+          }
+          if (["blue", "coral", "moss"].includes(saved.accent)) {
+            body.dataset.accent = saved.accent;
+          }
+        } catch (error) {
+          // Storage can be unavailable in private browsing; the page still works without persistence.
+        }
+        heroOrder.value = body.dataset.heroOrder || "copy-first";
+        accentChoice.value = body.dataset.accent || "blue";
+      }
+
+      function savePreviewSettings() {
+        try {
+          localStorage.setItem(previewStorageKey, JSON.stringify({
+            heroOrder: body.dataset.heroOrder,
+            accent: body.dataset.accent
+          }));
+        } catch (error) {
+          // Keep the current selection for this page view if storage is unavailable.
+        }
+      }
+
+      heroOrder.addEventListener("change", () => {
+        body.dataset.heroOrder = heroOrder.value;
+        savePreviewSettings();
+      });
+
+      accentChoice.addEventListener("change", () => {
+        body.dataset.accent = accentChoice.value;
+        savePreviewSettings();
+      });
+
+      function setupContactAction() {
+        if (CONTACT.email.trim()) {
+          const email = CONTACT.email.trim();
+          contactAction.disabled = false;
+          contactAction.innerHTML = "Copy Nathan’s email <svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M3.5 10h12m-5-5 5 5-5 5\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>";
+          contactRouteValue.textContent = email;
+          contactNote.textContent = "Copies the email address to your clipboard.";
+          contactAction.addEventListener("click", async () => {
+            try {
+              await navigator.clipboard.writeText(email);
+              contactNote.textContent = "Email address copied.";
+            } catch (error) {
+              window.location.href = `mailto:${encodeURIComponent(email)}`;
+              contactNote.textContent = "Opening your email app.";
+            }
+          });
+          return;
+        }
+
+        if (CONTACT.bookingUrl.trim()) {
+          const bookingUrl = CONTACT.bookingUrl.trim();
+          contactAction.disabled = false;
+          contactAction.innerHTML = "Open booking link <svg aria-hidden=\"true\" viewBox=\"0 0 20 20\" fill=\"none\"><path d=\"M5 15 15 5M6 5h9v9\" stroke=\"currentColor\" stroke-width=\"1.7\" stroke-linecap=\"round\" stroke-linejoin=\"round\"></path></svg>";
+          contactRouteValue.textContent = "Booking link ready";
+          contactNote.textContent = "Opens Nathan’s booking page in a new tab.";
+          contactAction.addEventListener("click", () => {
+            window.open(bookingUrl, "_blank", "noopener,noreferrer");
+          });
+        }
+      }
+
+      const mediaDialog = document.querySelector("#media-dialog");
+      const dialogTitle = document.querySelector("#dialog-title");
+      const dialogVisualLabel = document.querySelector("#dialog-visual-label");
+      const dialogClose = document.querySelector(".dialog-close");
+
+      document.querySelectorAll("[data-open-media]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const slot = button.dataset.slot;
+          dialogTitle.textContent = `Video slot ${slot}`;
+          dialogVisualLabel.textContent = `No clip added to slot ${slot}`;
+          mediaDialog.showModal();
+          dialogClose.focus();
+        });
+      });
+
+      mediaDialog.addEventListener("click", (event) => {
+        if (event.target === mediaDialog) {
+          mediaDialog.close();
+        }
+      });
+
+      const navLinks = [...document.querySelectorAll("[data-nav-link]")];
+      const observedSections = [...document.querySelectorAll("main section[id]")];
+      if ("IntersectionObserver" in window) {
+        const sectionObserver = new IntersectionObserver((entries) => {
+          for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            navLinks.forEach((link) => link.removeAttribute("aria-current"));
+            const activeLink = navLinks.find((link) => link.getAttribute("href") === `#${entry.target.id}`);
+            if (activeLink) activeLink.setAttribute("aria-current", "location");
+          }
+        }, { rootMargin: "-38% 0px -52% 0px" });
+        observedSections.forEach((section) => sectionObserver.observe(section));
+      }
+
+      readPreviewSettings();
+      setupContactAction();
+    })();
+  </script>
+</body>
+</html>

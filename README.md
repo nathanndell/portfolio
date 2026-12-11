@@ -1,1 +1,27 @@
-# portfolio
+# Nathan Dell — creator portfolio
+
+## First-pass plan
+- Build one responsive, scrollable page for brand teams and creative producers.
+- Keep the information architecture lean: hero, work, about, contact. Use numbered section labels and vertical-media frames as structural cues from the supplied reference notes, without copying Leo Gibson’s branding, copy, or exact page treatment.
+- Keep the visual system deliberately provisional and neutral until Nathan’s own identity and footage arrive. Do not invent client names, results, testimonials, location, or niche.
+
+## Current state
+The page is a high-fidelity layout skeleton. Video and portrait areas are visibly marked placeholders; the about details and contact destination are not supplied yet. Client, result, and testimonial sections are omitted as requested until there is real content for them.
+
+## Replace before publishing
+1. Add Nathan’s portrait or strongest vertical video still.
+2. Replace the three work slots with real clips/thumbnails and approved project details.
+3. Add Nathan’s niche, location, and on-camera style to the about section.
+4. Set a real email or booking link in the contact section. The current contact action is intentionally inactive.
+
+## Editing notes
+- The design tokens and component styles are in the `<style>` block near the top of `index.html`.
+- Duplicate a `.work-card` article to add a real vertical clip. Update its `data-slot`, accessible title/detail IDs, and visible project information; the reusable native dialog already handles the preview interaction.
+- Set either `CONTACT.email` or `CONTACT.bookingUrl` in the script to activate the contact action. Leave both blank until a real destination is confirmed.
+- The Space Grotesk variable font is bundled locally; its license is in `assets/fonts/SPACE-GROTESK-LICENSE.txt`.
+
+## Preview controls
+The collapsed “Preview settings” panel at the bottom lets you switch the hero order and accent color. Choices persist in this browser. These are review controls, not claims about Nathan’s final brand.
+
+## Run locally
+Open `index.html` directly, or serve the folder with `python3 -m http.server 4173 --bind 0.0.0.0`.
