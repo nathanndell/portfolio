@@ -6,18 +6,18 @@
 - Keep the visual system deliberately provisional and neutral until Nathan’s own identity and footage arrive. Do not invent client names, results, testimonials, location, or niche.
 
 ## Current state
-The page is a high-fidelity layout skeleton. Video and portrait areas are visibly marked placeholders; the about details and contact destination are not supplied yet. Client, result, and testimonial sections are omitted as requested until there is real content for them.
+The page is a high-fidelity layout skeleton. Video and portrait areas are visibly marked placeholders; the about details and email/social destinations are not supplied yet. Client, result, and testimonial sections are omitted as requested until there is real content for them.
 
 ## Replace before publishing
 1. Add Nathan’s portrait or strongest vertical video still.
 2. Replace the three work slots with real clips/thumbnails and approved project details.
 3. Add Nathan’s niche, location, and on-camera style to the about section.
-4. Set a real email or booking link in the contact section. The current contact action is intentionally inactive.
+4. Add Nathan’s real Instagram URL, TikTok URL, and email address in `PORTFOLIO_LINKS` in the script. Each icon becomes an active link from those values.
 
 ## Editing notes
 - The design tokens and component styles are in the `<style>` block near the top of `index.html`.
 - Duplicate a `.work-card` article to add a real vertical clip. Update its `data-slot`, accessible title/detail IDs, and visible project information; the reusable native dialog already handles the preview interaction.
-- Set either `CONTACT.email` or `CONTACT.bookingUrl` in the script to activate the contact action. Leave both blank until a real destination is confirmed.
+- Change the single `PORTFOLIO_LINKS` object in the script to update Instagram, TikTok, and email in one place. Use full `https://` profile URLs and a plain email address; leave values blank until confirmed.
 - The Space Grotesk variable font is bundled locally; its license is in `assets/fonts/SPACE-GROTESK-LICENSE.txt`.
 
 ## Preview controls
