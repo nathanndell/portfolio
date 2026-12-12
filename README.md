@@ -12,7 +12,7 @@ The page is a high-fidelity layout skeleton. Video and portrait areas are visibl
 1. Add Nathan’s portrait or strongest vertical video still.
 2. Replace the three work slots with real clips/thumbnails and approved project details.
 3. Add Nathan’s niche, location, and on-camera style to the about section.
-4. Add Nathan’s real Instagram URL, TikTok URL, and email address in `PORTFOLIO_LINKS` in the script. Each icon becomes an active link from those values.
+4. Add Nathan’s real Instagram URL, TikTok URL, and email address in `PORTFOLIO_LINKS` in the script. The black links under his name and the closing email CTA use those values.
 
 ## Editing notes
 - The design tokens and component styles are in the `<style>` block near the top of `index.html`.
