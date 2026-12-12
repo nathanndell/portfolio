@@ -67,7 +67,7 @@
       --hero-instagram-icon-width: 1.6rem;
       --hero-social-hit-size: 2.75rem;
       --hero-social-gap: 0.15rem;
-      --hero-email-min-width: 7rem;
+      --hero-email-min-width: 8rem;
       /* Fill the measured surname row after the two icon targets and their gaps. */
       --hero-email-width: max(
         var(--hero-email-min-width),
@@ -79,7 +79,7 @@
           - var(--hero-social-gap)
         )
       );
-      --hero-email-font-size: 0.875rem;
+      --hero-email-font-size: clamp(0.68rem, 0.9vw, 0.8rem);
       --hero-email-padding: 0.3rem 0.5rem;
       --hero-email-border-width: 1px;
       /* Subtle lift is used for interactive hover feedback, not static decoration. */
@@ -497,7 +497,7 @@
       pointer-events: none;
     }
 
-    /* The pill stays outlined and takes the row width left after the icons and exact gaps. */
+    /* Keep the address pill within the measured name width, wrapping gracefully when the row is narrow. */
     .hero-social-link--email {
       width: var(--hero-email-width);
       min-width: min(var(--hero-email-min-width), 100%);
@@ -511,8 +511,20 @@
       color: var(--hero-social-ink);
       font-size: var(--hero-email-font-size);
       font-weight: 600;
-      letter-spacing: -0.025em;
-      white-space: nowrap;
+      letter-spacing: -0.035em;
+      line-height: 1.1;
+      text-align: center;
+      white-space: normal;
+    }
+
+    /* Let longer addresses break inside the pill while keeping the arrow visible beside them. */
+    .email-link__address {
+      min-width: 0;
+      overflow-wrap: anywhere;
+    }
+
+    .email-link__arrow {
+      flex: 0 0 auto;
     }
 
     /* One concise supporting line states the service for brand teams and producers. */
@@ -1072,6 +1084,7 @@
     /* The closing email action uses the same configured address as the hero pill. */
     .contact-email-link {
       display: inline-flex;
+      max-width: 100%;
       min-height: 44px;
       align-items: center;
       gap: var(--space-2);
@@ -1510,7 +1523,7 @@
           <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span> UGC creator</p>
           <!-- The surname has its own ID so JavaScript can match the links row to its rendered width. -->
           <h1 id="hero-title">Nathan <span id="hero-surname">Dell.</span></h1>
-          <!-- Link order is intentional: TikTok, Instagram, then Email me. Destinations come from PORTFOLIO_LINKS. -->
+          <!-- Link order is intentional: TikTok, Instagram, then the configured email address. -->
           <!-- Inline SVGs are decorative; screen-reader labels identify the icon-only social links. -->
           <nav class="hero-socials" id="hero-socials" aria-label="Social and email links">
             <a class="hero-social-link" data-social-link="tiktok" data-link-state="inactive">
@@ -1528,7 +1541,8 @@
               <span class="sr-only">Instagram</span>
             </a>
             <a class="hero-social-link hero-social-link--email" data-social-link="email" data-link-state="inactive">
-              <span>nathdell09@gmail.com <span aria-hidden="true">→</span></span>
+              <span class="email-link__address" data-email-address>Email me</span>
+              <span class="email-link__arrow" aria-hidden="true">→</span>
             </a>
           </nav>
           <!-- Keep the service description factual and concise; any personal niche detail needs confirmation. -->
@@ -1696,7 +1710,8 @@
           <div class="contact-route" id="contact-details">
             <p class="route-label">Email me</p>
             <a class="contact-email-link" data-social-link="email" data-link-state="inactive">
-              <span>nathdell09@gmail.com <span aria-hidden="true">→</span></span>
+              <span class="email-link__address" data-email-address>Email me</span>
+              <span class="email-link__arrow" aria-hidden="true">→</span>
             </a>
           </div>
         </div>
@@ -1813,6 +1828,10 @@
               return;
             }
             link.href = `mailto:${email}`;
+            // Keep each visible address in sync with the single configured destination.
+            link.querySelectorAll("[data-email-address]").forEach((label) => {
+              label.textContent = email;
+            });
             link.setAttribute("aria-label", "Email Nathan");
           } else {
             // Parse social destinations as URLs and permit HTTPS only.
