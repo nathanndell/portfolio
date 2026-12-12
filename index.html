@@ -4,7 +4,7 @@
   <!-- Dependency-free single-page portfolio; the bundled font and inline styles travel with this file. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#eef1f2">
+  <meta name="theme-color" content="#f7f3eb">
   <meta name="description" content="Nathan Dell — UGC creator. A portfolio for brand teams and creative producers.">
   <title>Nathan Dell — UGC Creator</title>
   <style>
@@ -20,17 +20,26 @@
     /* Global design tokens: centralize the palette, spacing scale, radii, and component sizing. */
     :root {
       color-scheme: light;
-      /* Paper and ink tokens define the page surfaces and readable text contrast. */
-      --paper: oklch(97% 0.008 250);
-      --paper-raised: oklch(93% 0.012 250);
-      --paper-deep: oklch(89% 0.016 250);
-      --ink: oklch(22% 0.024 250);
-      --ink-soft: oklch(43% 0.022 250);
-      --line: oklch(82% 0.016 250);
-      /* Coral is the single accent; the softer companion is used on muted surfaces. */
-      --accent: oklch(48% 0.18 35);
-      --accent-soft: oklch(92% 0.045 35);
-      --white: oklch(99% 0.004 250);
+      /* Warm paper and ink tokens keep the palette soft around the supplied grain artwork. */
+      --paper: oklch(97% 0.012 75);
+      --paper-raised: oklch(93% 0.016 72);
+      --paper-deep: oklch(89% 0.02 65);
+      --ink: oklch(22% 0.024 35);
+      --ink-soft: oklch(43% 0.022 45);
+      --line: oklch(82% 0.016 60);
+      /* Warm red sampled from the supplied palette reference; dark mode lifts it for contrast. */
+      --accent: oklch(63% 0.188 26);
+      --accent-soft: oklch(93% 0.045 26);
+      --white: oklch(99% 0.004 75);
+      /* Shared image and tint controls for the textured CTA, header, and footer. */
+      --grain-pattern: url("./assets/images/warm-grain-pattern.png");
+      --pattern-overlay: oklch(100% 0.01 75 / 0.12);
+      --button-pattern-overlay: oklch(20% 0.03 26 / 0.06);
+      --pattern-button-text: oklch(20% 0.02 35);
+      /* Keep contact contrast intentionally dark in both themes. */
+      --contact-bg: var(--ink);
+      --contact-text: var(--paper);
+      --contact-hover: var(--accent-soft);
       /* Reusable spacing steps keep section gutters, gaps, and margins in one consistent rhythm. */
       --space-1: 0.25rem;
       --space-2: 0.5rem;
@@ -71,10 +80,81 @@
       --hero-email-padding: 0.3rem 0.5rem;
       --hero-email-border-width: 1px;
       /* Subtle lift is used for interactive hover feedback, not static decoration. */
-      --shadow-soft: 0 1.5rem 4rem oklch(22% 0.024 250 / 0.12);
+      --shadow-soft: 0 1.5rem 4rem oklch(22% 0.024 45 / 0.12);
       font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
+    }
+
+    /* The toggle applies a page-only override; otherwise system dark preference drives these tokens. */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --paper: oklch(15% 0.012 45);
+      --paper-raised: oklch(20% 0.015 45);
+      --paper-deep: oklch(26% 0.018 45);
+      --ink: oklch(94% 0.008 75);
+      --ink-soft: oklch(76% 0.012 75);
+      --line: oklch(36% 0.015 50);
+      --accent: oklch(68% 0.17 26);
+      --accent-soft: oklch(34% 0.06 26);
+      --white: oklch(98% 0.004 75);
+      --hero-social-ink: oklch(95% 0.006 75);
+      --shadow-soft: 0 1.5rem 4rem oklch(0% 0 0 / 0.42);
+      --pattern-overlay: oklch(12% 0.02 38 / 0.78);
+      --button-pattern-overlay: oklch(10% 0.02 36 / 0.58);
+      --pattern-button-text: var(--white);
+      --contact-bg: oklch(10% 0.01 40);
+      --contact-text: var(--ink);
+      --contact-hover: var(--accent);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --paper: oklch(15% 0.012 45);
+        --paper-raised: oklch(20% 0.015 45);
+        --paper-deep: oklch(26% 0.018 45);
+        --ink: oklch(94% 0.008 75);
+        --ink-soft: oklch(76% 0.012 75);
+        --line: oklch(36% 0.015 50);
+        --accent: oklch(68% 0.17 26);
+        --accent-soft: oklch(34% 0.06 26);
+        --white: oklch(98% 0.004 75);
+        --hero-social-ink: oklch(95% 0.006 75);
+        --shadow-soft: 0 1.5rem 4rem oklch(0% 0 0 / 0.42);
+        --pattern-overlay: oklch(12% 0.02 38 / 0.78);
+        --button-pattern-overlay: oklch(10% 0.02 36 / 0.58);
+        --pattern-button-text: var(--white);
+        --contact-bg: oklch(10% 0.01 40);
+        --contact-text: var(--ink);
+        --contact-hover: var(--accent);
+      }
+    }
+
+    :root[data-theme="dark"] .theme-toggle__icon--moon {
+      display: none;
+    }
+
+    :root[data-theme="dark"] .theme-toggle__icon--sun {
+      display: block;
+    }
+
+    :root[data-theme="light"] .theme-toggle__icon--moon {
+      display: block;
+    }
+
+    :root[data-theme="light"] .theme-toggle__icon--sun {
+      display: none;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) .theme-toggle__icon--moon {
+        display: none;
+      }
+
+      :root:not([data-theme="light"]) .theme-toggle__icon--sun {
+        display: block;
+      }
     }
 
     /* Border-box sizing makes width calculations include padding and borders. */
@@ -147,14 +227,23 @@
       transform: translateY(0);
     }
 
-    /* Sticky, translucent navigation remains available while visitors move between sections. */
+    /* The same local grain gradient gives the header/footer their warm textured finish. */
+    .site-header,
+    .site-footer {
+      background-image: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
+      background-repeat: no-repeat;
+      background-size: cover;
+    }
+
+    /* Sticky patterned navigation remains available while visitors move between sections. */
     .site-header {
       position: sticky;
       z-index: 20;
       top: 0;
       min-height: var(--header-height);
       border-bottom: 1px solid color-mix(in oklab, var(--line) 75%, transparent);
-      background: color-mix(in oklab, var(--paper) 92%, transparent);
+      background-color: var(--paper);
+      background-position: center 12%;
       backdrop-filter: blur(16px);
     }
 
@@ -232,6 +321,36 @@
 
     .site-nav .nav-contact:hover svg {
       transform: translate(2px, -2px);
+    }
+
+    /* Temporary theme override; a reload returns the page to the system preference. */
+    .theme-toggle {
+      display: grid;
+      width: 44px;
+      height: 44px;
+      flex: 0 0 auto;
+      place-items: center;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: color-mix(in oklab, var(--paper) 72%, transparent);
+      color: var(--ink);
+      cursor: pointer;
+      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
+    }
+
+    .theme-toggle:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+      background: var(--paper-raised);
+    }
+
+    .theme-toggle svg {
+      width: 1.2rem;
+      height: 1.2rem;
+    }
+
+    .theme-toggle__icon--sun {
+      display: none;
     }
 
     /* Hero introduces Nathan, his social links, and a vertical media placeholder. */
@@ -428,6 +547,17 @@
       line-height: 1.2;
       text-decoration: none;
       transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    /* Patterned CTA uses the warm lower gradient; the tint preserves legible dark button text. */
+    .button--pattern {
+      border-color: color-mix(in oklab, var(--accent) 55%, transparent);
+      background-color: var(--accent);
+      background-image: linear-gradient(var(--button-pattern-overlay), var(--button-pattern-overlay)), var(--grain-pattern);
+      background-position: center 100%;
+      background-repeat: no-repeat;
+      background-size: cover;
+      color: var(--pattern-button-text);
     }
 
     .button svg {
@@ -871,20 +1001,20 @@
       font-weight: 500;
     }
 
-    /* Dark closing panel gives the final email action a distinct endpoint. */
+    /* Dark closing panel keeps a clear, high-contrast endpoint in either color theme. */
     .section--contact {
-      background: var(--ink);
-      color: var(--paper);
+      background: var(--contact-bg);
+      color: var(--contact-text);
     }
 
     /* Recolor the numbered divider for contrast on the dark contact background. */
     .section--contact .section-index {
-      border-color: color-mix(in oklab, var(--paper) 25%, transparent);
-      color: color-mix(in oklab, var(--paper) 72%, var(--ink));
+      border-color: color-mix(in oklab, var(--contact-text) 25%, transparent);
+      color: color-mix(in oklab, var(--contact-text) 72%, var(--contact-bg));
     }
 
     .section--contact .section-index strong {
-      color: color-mix(in oklab, var(--accent) 75%, var(--paper));
+      color: color-mix(in oklab, var(--accent) 75%, var(--contact-text));
     }
 
     /* Balance the large invitation against a compact contact card on wide screens. */
@@ -903,21 +1033,21 @@
     }
 
     .contact__title span {
-      color: color-mix(in oklab, var(--accent) 72%, var(--paper));
+      color: color-mix(in oklab, var(--accent) 72%, var(--contact-text));
     }
 
     /* Separate the direct contact route from the background with a subtle outlined panel. */
     .contact-route {
       padding: clamp(1.25rem, 3vw, 2rem);
-      border: 1px solid color-mix(in oklab, var(--paper) 28%, transparent);
+      border: 1px solid color-mix(in oklab, var(--contact-text) 28%, transparent);
       border-radius: var(--radius-md);
-      background: color-mix(in oklab, var(--paper) 5%, var(--ink));
+      background: color-mix(in oklab, var(--contact-text) 5%, var(--contact-bg));
     }
 
     /* Label the contact method without displaying an unverified address. */
     .route-label {
       margin: 0;
-      color: color-mix(in oklab, var(--paper) 66%, var(--ink));
+      color: color-mix(in oklab, var(--contact-text) 66%, var(--contact-bg));
     }
 
     /* The closing email action uses the same configured address as the hero pill. */
@@ -927,7 +1057,7 @@
       align-items: center;
       gap: var(--space-2);
       margin-top: var(--space-4);
-      color: var(--paper);
+      color: var(--contact-text);
       font-size: clamp(1.2rem, 2.5vw, 1.6rem);
       font-weight: 600;
       letter-spacing: -0.04em;
@@ -938,22 +1068,24 @@
 
     .contact-email-link:hover:not([data-link-state="inactive"]) {
       transform: translateX(2px);
-      color: var(--accent-soft);
+      color: var(--contact-hover);
     }
 
     /* Keep the closing action inert until a real email address is configured. */
     .contact-email-link[data-link-state="inactive"] {
-      color: color-mix(in oklab, var(--paper) 78%, var(--ink));
+      color: color-mix(in oklab, var(--contact-text) 78%, var(--contact-bg));
       cursor: default;
       pointer-events: none;
       text-decoration: none;
     }
 
-    /* Keep the closing creator attribution aligned to the same width as the page sections. */
+    /* Full-width footer shares the grain image and aligns its copy with the main content. */
     .site-footer {
-      width: min(calc(100% - 3rem), var(--content-width));
-      margin-inline: auto;
-      padding: var(--space-8) 0 var(--space-12);
+      width: 100%;
+      margin: 0;
+      padding: var(--space-8) max(1.5rem, calc((100% - var(--content-width)) / 2)) var(--space-12);
+      border-top: 1px solid color-mix(in oklab, var(--line) 72%, transparent);
+      background-position: center 84%;
     }
 
     .footer-copy {
@@ -1245,10 +1377,17 @@
         font-size: clamp(3.8rem, 17vw, 6rem);
       }
 
-      /* Use compact mobile gutters and padding for the attribution line. */
+      /* Keep the grain footer full-width with compact mobile content gutters. */
       .site-footer {
-        width: min(calc(100% - 2rem), var(--content-width));
-        padding: var(--space-6) 0 var(--space-8);
+        width: 100%;
+        padding: var(--space-6) 1rem var(--space-8);
+      }
+    }
+
+    /* Hide the secondary wordmark role on compact phones to leave space for navigation and theme control. */
+    @media (max-width: 440px) {
+      .wordmark__role {
+        display: none;
       }
     }
 
@@ -1316,6 +1455,16 @@
             <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
         </a>
+        <!-- Temporary override for visual testing; the system theme resumes after a reload. -->
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode (test only)" aria-pressed="false" title="Temporary theme override; reload to return to your system preference">
+          <svg class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <path d="M20.2 15.4A8.6 8.6 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+          <svg class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true" viewBox="0 0 24 24" fill="none">
+            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"></circle>
+            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
+          </svg>
+        </button>
       </nav>
     </div>
   </header>
@@ -1354,7 +1503,7 @@
           <p class="hero__role">Short-form video for brand teams and creative producers.</p>
           <p class="hero__note">Nathan’s niche and on-camera style will be added when confirmed.</p>
           <div class="hero__actions">
-            <a class="button" href="#contact">
+            <a class="button button--pattern" href="#contact">
               Contact Nathan
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
                 <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -1559,6 +1708,38 @@
     (() => {
       // Fail early on accidental assignments and keep this small inline script predictable.
       "use strict";
+
+      // The header control only applies an in-memory override; refresh always returns to system preference.
+      const themeToggle = document.querySelector("#theme-toggle");
+      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
+      const systemDarkPreference = window.matchMedia("(prefers-color-scheme: dark)");
+
+      // Keep its pressed state and tooltip aligned with either the temporary override or OS preference.
+      function syncThemeToggle() {
+        const override = document.documentElement.dataset.theme;
+        const isDark = override ? override === "dark" : systemDarkPreference.matches;
+        themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.title = isDark
+          ? "Dark mode is active; reload to return to your system preference."
+          : "Light mode is active; reload to return to your system preference.";
+        themeColorMeta.content = isDark ? "#171514" : "#f7f3eb";
+      }
+
+      // Toggle from the currently rendered preference, then leave that choice temporary and unsaved.
+      themeToggle.addEventListener("click", () => {
+        const currentTheme = document.documentElement.dataset.theme
+          || (systemDarkPreference.matches ? "dark" : "light");
+        document.documentElement.dataset.theme = currentTheme === "dark" ? "light" : "dark";
+        syncThemeToggle();
+      });
+      syncThemeToggle();
+
+      // Track OS preference changes only while no explicit test override is active.
+      if (systemDarkPreference.addEventListener) {
+        systemDarkPreference.addEventListener("change", syncThemeToggle);
+      } else if (systemDarkPreference.addListener) {
+        systemDarkPreference.addListener(syncThemeToggle);
+      }
 
       // Single source of truth for destinations: leave a value blank until Nathan confirms the real account.
       // Social values must be full HTTPS URLs; email is a plain address.
