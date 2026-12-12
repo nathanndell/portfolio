@@ -1,12 +1,14 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <!-- Dependency-free single-page portfolio; the bundled font and inline styles travel with this file. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#eef1f2">
   <meta name="description" content="Nathan Dell — UGC creator. A portfolio for brand teams and creative producers.">
   <title>Nathan Dell — UGC Creator</title>
   <style>
+    /* Load the bundled variable font locally so typography works without a third-party request. */
     @font-face {
       font-family: "Space Grotesk";
       src: url("./assets/fonts/space-grotesk-latin-variable.woff2") format("woff2");
@@ -15,8 +17,10 @@
       font-display: swap;
     }
 
+    /* Global design tokens: centralize the palette, spacing scale, radii, and component sizing. */
     :root {
       color-scheme: light;
+      /* Paper and ink tokens define the page surfaces and readable text contrast. */
       --paper: oklch(97% 0.008 250);
       --paper-raised: oklch(93% 0.012 250);
       --paper-deep: oklch(89% 0.016 250);
@@ -26,6 +30,7 @@
       --accent: oklch(46% 0.18 253);
       --accent-soft: oklch(91% 0.045 253);
       --white: oklch(99% 0.004 250);
+      /* Reusable spacing steps keep section gutters, gaps, and margins in one consistent rhythm. */
       --space-1: 0.25rem;
       --space-2: 0.5rem;
       --space-3: 0.75rem;
@@ -35,13 +40,14 @@
       --space-12: 3rem;
       --space-16: 4rem;
       --space-24: 6rem;
+      /* Shared layout limits: content width centers sections; header height offsets anchor scrolling. */
       --content-width: 80rem;
       --header-height: 5rem;
       --radius-sm: 0.6rem;
       --radius-md: 1rem;
       --radius-lg: 1.5rem;
       --radius-pill: 999px;
-      /* Tune the social row and email pill here. */
+      /* Quick sizing controls for the hero social icons, tap targets, spacing, and outlined email pill. */
       --hero-social-ink: oklch(18% 0 0);
       --hero-social-icon-size: 1.6rem;
       --hero-social-hit-size: 2.75rem;
@@ -49,12 +55,14 @@
       --hero-email-font-size: 0.875rem;
       --hero-email-padding: 0.3rem 0.5rem;
       --hero-email-border-width: 1px;
+      /* Subtle lift is used for interactive hover feedback, not static decoration. */
       --shadow-soft: 0 1.5rem 4rem oklch(22% 0.024 250 / 0.12);
       font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
     }
 
+    /* Preview selectors replace only accent colors; all other components reuse these tokens. */
     body[data-accent="coral"] {
       --accent: oklch(48% 0.18 35);
       --accent-soft: oklch(92% 0.045 35);
@@ -65,18 +73,21 @@
       --accent-soft: oklch(91% 0.04 145);
     }
 
+    /* Border-box sizing makes width calculations include padding and borders. */
     *,
     *::before,
     *::after {
       box-sizing: border-box;
     }
 
+    /* Smooth section jumps; scroll padding leaves room for the sticky header above each target. */
     html {
       scroll-behavior: smooth;
       scroll-padding-top: calc(var(--header-height) + 1rem);
       background: var(--paper);
     }
 
+    /* Set document-wide color, text rhythm, and a minimum viewport supported by the layout. */
     body {
       min-width: 320px;
       margin: 0;
@@ -87,6 +98,7 @@
       -webkit-font-smoothing: antialiased;
     }
 
+    /* Form controls inherit the same bundled typeface as the rest of the page. */
     body,
     button,
     select {
@@ -102,6 +114,7 @@
       font: inherit;
     }
 
+    /* Preserve a prominent keyboard focus indicator on links and interactive controls. */
     button:focus-visible,
     a:focus-visible,
     select:focus-visible,
@@ -110,6 +123,7 @@
       outline-offset: 4px;
     }
 
+    /* Hide the skip link off-canvas until keyboard focus makes it useful. */
     .skip-link {
       position: fixed;
       z-index: 100;
@@ -124,10 +138,12 @@
       text-decoration: none;
     }
 
+    /* Bring the skip link into view when a keyboard user tabs to it. */
     .skip-link:focus {
       transform: translateY(0);
     }
 
+    /* Sticky, translucent navigation remains available while visitors move between sections. */
     .site-header {
       position: sticky;
       z-index: 20;
@@ -138,6 +154,7 @@
       backdrop-filter: blur(16px);
     }
 
+    /* Center header content to the same maximum width used by the main sections. */
     .header-inner {
       width: min(calc(100% - 3rem), var(--content-width));
       min-height: var(--header-height);
@@ -148,6 +165,7 @@
       gap: var(--space-8);
     }
 
+    /* Use a text wordmark for Nathan’s name and role; no unverified logo is introduced. */
     .wordmark {
       display: inline-flex;
       min-height: 44px;
@@ -172,12 +190,14 @@
       text-transform: uppercase;
     }
 
+    /* Keep the primary in-page destinations in one compact, horizontally aligned row. */
     .site-nav {
       display: flex;
       align-items: center;
       gap: clamp(0.75rem, 2.2vw, 2rem);
     }
 
+    /* Give each navigation link a comfortable target and a quiet default color. */
     .site-nav a {
       display: inline-flex;
       min-height: 44px;
@@ -210,14 +230,17 @@
       transform: translate(2px, -2px);
     }
 
+    /* Hero introduces Nathan, his social links, and a vertical media placeholder. */
     .hero {
       display: grid;
+      /* Use most of a desktop viewport without forcing a fixed height on short screens. */
       min-height: min(52rem, calc(100svh - var(--header-height)));
       align-items: center;
       padding: clamp(3rem, 7vw, 6rem) max(1.5rem, calc((100% - var(--content-width)) / 2));
       overflow: hidden;
     }
 
+    /* Allocate more room to copy and keep the 9:16 media frame in its own column. */
     .hero__grid {
       width: 100%;
       max-width: var(--content-width);
@@ -228,15 +251,18 @@
       gap: clamp(2.5rem, 8vw, 8rem);
     }
 
+    /* Allow both hero columns to shrink without text or media forcing overflow. */
     .hero__copy,
     .hero__media {
       min-width: 0;
     }
 
+    /* The preview switch changes visual order through CSS without moving semantic markup. */
     body[data-hero-order="media-first"] .hero__media {
       order: -1;
     }
 
+    /* Reuse one small uppercase label style for the hero kicker and section markers. */
     .eyebrow,
     .section-index,
     .frame-tag,
@@ -257,6 +283,7 @@
       color: var(--ink-soft);
     }
 
+    /* Small accent dot provides a visual cue without adding decorative text to the reading order. */
     .eyebrow__mark {
       width: 0.65rem;
       height: 0.65rem;
@@ -265,6 +292,7 @@
       background: var(--accent);
     }
 
+    /* Fluid display typography makes the creator name the strongest element in the hero. */
     .hero h1 {
       max-width: 9ch;
       margin: 0;
@@ -275,6 +303,7 @@
       text-wrap: balance;
     }
 
+    /* Put the surname on its own measured line; JavaScript uses it to size the social row. */
     .hero h1 span {
       display: block;
       width: fit-content;
@@ -282,6 +311,7 @@
       color: var(--accent);
     }
 
+    /* JavaScript sets this row to the surname’s rendered width; wrapping protects narrow screens. */
     .hero-socials {
       display: flex;
       width: fit-content;
@@ -293,6 +323,7 @@
       margin-top: 0.3rem;
     }
 
+    /* Make each social target easy to tap while keeping the icon itself visually compact. */
     .hero-social-link {
       display: inline-flex;
       min-width: var(--hero-social-hit-size);
@@ -305,6 +336,7 @@
       transition: transform 180ms ease;
     }
 
+    /* Shared icon dimensions are controlled by the CSS variable near the top of this file. */
     .hero-social-link svg {
       width: var(--hero-social-icon-size);
       height: var(--hero-social-icon-size);
@@ -319,11 +351,13 @@
       transform: translateY(0);
     }
 
+    /* Inactive anchors have no destination; suppress pointer activation as a second guard. */
     .hero-social-link[data-link-state="inactive"] {
       cursor: default;
       pointer-events: none;
     }
 
+    /* Style the email action as a transparent outlined pill, independently tunable with tokens. */
     .hero-social-link--email {
       gap: 0.25rem;
       padding: var(--hero-email-padding);
@@ -337,6 +371,7 @@
       white-space: nowrap;
     }
 
+    /* One concise supporting line states the service for brand teams and producers. */
     .hero__role {
       max-width: 31rem;
       margin: var(--space-6) 0 0;
@@ -347,6 +382,7 @@
       text-wrap: pretty;
     }
 
+    /* A short editorial note remains secondary to the name and main role. */
     .hero__note {
       max-width: 30rem;
       margin: var(--space-3) 0 0;
@@ -355,6 +391,7 @@
       text-wrap: pretty;
     }
 
+    /* Group the two in-page calls to action and allow them to wrap when space is limited. */
     .hero__actions {
       display: flex;
       flex-wrap: wrap;
@@ -363,6 +400,7 @@
       margin-top: var(--space-8);
     }
 
+    /* Shared primary action style includes a minimum target size and hover/active feedback. */
     .button {
       display: inline-flex;
       min-height: 3.25rem;
@@ -402,6 +440,7 @@
       box-shadow: none;
     }
 
+    /* Disabled actions remain legible but visually inactive until a destination is available. */
     .button:disabled {
       border-color: color-mix(in oklab, var(--line) 55%, transparent);
       background: color-mix(in oklab, var(--paper-raised) 70%, var(--ink));
@@ -410,6 +449,7 @@
       box-shadow: none;
     }
 
+    /* Secondary action uses an underline and its own comfortable minimum tap height. */
     .text-link {
       display: inline-flex;
       min-height: 44px;
@@ -430,12 +470,14 @@
       height: 1rem;
     }
 
+    /* Constrain the portrait media width and align it opposite the hero copy. */
     .hero__media {
       width: min(100%, 25rem);
       margin: 0;
       justify-self: end;
     }
 
+    /* Neutral stripes clearly mark replaceable media instead of implying a real photo or result. */
     .media-placeholder {
       position: relative;
       display: flex;
@@ -449,6 +491,7 @@
       color: var(--ink);
     }
 
+    /* Corner brackets decorate the frame without adding extra elements to the HTML. */
     .media-placeholder::before,
     .media-placeholder::after {
       position: absolute;
@@ -473,10 +516,12 @@
       border-bottom: 2px solid var(--accent);
     }
 
+    /* Keep inset spacing inside the portrait frame responsive to viewport width. */
     .hero-placeholder {
       padding: clamp(1.25rem, 2.7vw, 2rem);
     }
 
+    /* Label the aspect ratio of the placeholder so the intended asset dimensions are clear. */
     .frame-tag {
       position: relative;
       z-index: 1;
@@ -492,6 +537,7 @@
       letter-spacing: 0.09em;
     }
 
+    /* Center a readable replacement note over the patterned media background. */
     .hero-placeholder__center {
       position: relative;
       z-index: 1;
@@ -519,6 +565,7 @@
       line-height: 1.45;
     }
 
+    /* Pair the replacement reminder with the expected vertical-video dimensions. */
     .hero-placeholder__foot {
       position: relative;
       z-index: 1;
@@ -536,6 +583,7 @@
       text-transform: uppercase;
     }
 
+    /* Optional caption styling for guidance placed beneath the hero media frame. */
     .hero__media figcaption {
       margin-top: var(--space-3);
       color: var(--ink-soft);
@@ -543,20 +591,24 @@
       text-wrap: pretty;
     }
 
+    /* Apply shared responsive gutters and vertical breathing room to each main section. */
     .section {
       padding: clamp(4.5rem, 9vw, 8rem) max(1.5rem, calc((100% - var(--content-width)) / 2));
     }
 
+    /* A raised surface separates the work grid from the hero and About section. */
     .section--work {
       background: var(--paper-raised);
     }
 
+    /* Keep section contents centered within the global maximum width. */
     .section__inner {
       width: 100%;
       max-width: var(--content-width);
       margin-inline: auto;
     }
 
+    /* Repeated numbered divider gives Work, About, and Contact a simple visual sequence. */
     .section-index {
       display: flex;
       align-items: center;
@@ -572,10 +624,12 @@
       font-weight: 700;
     }
 
+    /* Leave deliberate space between each section marker and its large heading. */
     .section-heading-row {
       margin: clamp(2.5rem, 5vw, 4.5rem) 0 var(--space-8);
     }
 
+    /* Shared display type keeps the major section headings visually related. */
     .section-heading-row h2,
     .about__title,
     .contact__title {
@@ -587,6 +641,7 @@
       text-wrap: balance;
     }
 
+    /* Desktop starts with three equal video slots; media queries progressively stack them. */
     .work-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -598,6 +653,7 @@
       min-width: 0;
     }
 
+    /* Each work preview is a real button, so it supports keyboard and assistive-tech activation. */
     .work-card__trigger {
       display: block;
       width: 100%;
@@ -609,6 +665,7 @@
       cursor: pointer;
     }
 
+    /* Reserve vertical-video proportions while clips are still represented by placeholders. */
     .work-card__media {
       position: relative;
       display: block;
@@ -620,14 +677,17 @@
       transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
     }
 
+    /* Give the middle slot a complementary pattern without inventing project artwork. */
     .work-card:nth-child(2) .work-card__media {
       background: repeating-linear-gradient(45deg, var(--paper-deep) 0 0.6rem, var(--paper) 0.6rem 1.2rem);
     }
 
+    /* Tint the last slot with the current accent so the placeholders remain distinct. */
     .work-card:nth-child(3) .work-card__media {
       background: repeating-linear-gradient(135deg, var(--accent-soft) 0 0.65rem, var(--paper) 0.65rem 1.3rem);
     }
 
+    /* Hover raises a card and highlights its border to preview the button interaction. */
     .work-card:hover .work-card__media {
       transform: translateY(-4px);
       border-color: var(--accent);
@@ -639,6 +699,7 @@
       box-shadow: none;
     }
 
+    /* Small pill identifies the frame as an empty vertical-video slot. */
     .work-card__tag {
       position: absolute;
       top: var(--space-4);
@@ -654,6 +715,7 @@
       text-transform: uppercase;
     }
 
+    /* Centered play affordance signals that activating a slot opens its preview dialog. */
     .work-card__play {
       position: absolute;
       top: 50%;
@@ -680,6 +742,7 @@
       margin-left: 0.15rem;
     }
 
+    /* Large corner number labels each placeholder without competing with its title. */
     .work-card__number {
       position: absolute;
       right: var(--space-4);
@@ -691,6 +754,7 @@
       line-height: 1;
     }
 
+    /* Align project title/details against a small arrow beneath each media frame. */
     .work-card__caption {
       display: flex;
       align-items: flex-start;
@@ -728,10 +792,12 @@
       color: var(--accent);
     }
 
+    /* Keep About on the base paper surface after the raised Work section. */
     .section--about {
       background: var(--paper);
     }
 
+    /* On wide screens, separate the large About heading from the explanatory copy. */
     .about-layout {
       display: grid;
       grid-template-columns: minmax(13rem, 0.7fr) minmax(0, 1.3fr);
@@ -739,6 +805,7 @@
       margin-top: clamp(3rem, 6vw, 5.5rem);
     }
 
+    /* Accent the second line of About and Contact headings using the same palette token. */
     .about__title span,
     .contact__title span {
       color: var(--accent);
@@ -748,6 +815,7 @@
       min-width: 0;
     }
 
+    /* Lead paragraph is larger than metadata but still constrained for readable line lengths. */
     .about__lead {
       max-width: 40rem;
       margin: 0;
@@ -758,6 +826,7 @@
       text-wrap: pretty;
     }
 
+    /* Arrange editable profile facts as a definition list with clear column dividers. */
     .about-meta {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -770,6 +839,7 @@
       padding: var(--space-4) var(--space-4) 0 0;
     }
 
+    /* Add a divider between adjacent facts without placing a border around the first item. */
     .about-meta__item + .about-meta__item {
       padding-left: var(--space-4);
       border-left: 1px solid var(--line);
@@ -790,11 +860,13 @@
       font-weight: 500;
     }
 
+    /* Dark closing panel gives the final email action a distinct endpoint. */
     .section--contact {
       background: var(--ink);
       color: var(--paper);
     }
 
+    /* Recolor the numbered divider for contrast on the dark contact background. */
     .section--contact .section-index {
       border-color: color-mix(in oklab, var(--paper) 25%, transparent);
       color: color-mix(in oklab, var(--paper) 72%, var(--ink));
@@ -804,6 +876,7 @@
       color: color-mix(in oklab, var(--accent) 75%, var(--paper));
     }
 
+    /* Balance the large invitation against a compact contact card on wide screens. */
     .contact-layout {
       display: grid;
       grid-template-columns: minmax(0, 1.1fr) minmax(17rem, 0.65fr);
@@ -812,6 +885,7 @@
       margin-top: clamp(3rem, 7vw, 6rem);
     }
 
+    /* Bound the final headline so it does not crowd the contact card. */
     .contact__title {
       max-width: 9ch;
       font-size: clamp(3.75rem, 9vw, 8.5rem);
@@ -821,6 +895,7 @@
       color: color-mix(in oklab, var(--accent) 72%, var(--paper));
     }
 
+    /* Separate the direct contact route from the background with a subtle outlined panel. */
     .contact-route {
       padding: clamp(1.25rem, 3vw, 2rem);
       border: 1px solid color-mix(in oklab, var(--paper) 28%, transparent);
@@ -828,11 +903,13 @@
       background: color-mix(in oklab, var(--paper) 5%, var(--ink));
     }
 
+    /* Label the contact method without displaying an unverified address. */
     .route-label {
       margin: 0;
       color: color-mix(in oklab, var(--paper) 66%, var(--ink));
     }
 
+    /* The closing email action uses the same configured address as the hero pill. */
     .contact-email-link {
       display: inline-flex;
       min-height: 44px;
@@ -853,6 +930,7 @@
       color: var(--accent-soft);
     }
 
+    /* Keep the closing action inert until a real email address is configured. */
     .contact-email-link[data-link-state="inactive"] {
       color: color-mix(in oklab, var(--paper) 78%, var(--ink));
       cursor: default;
@@ -860,6 +938,7 @@
       text-decoration: none;
     }
 
+    /* Footer aligns the creator credit and the owner-facing preview controls. */
     .site-footer {
       display: flex;
       width: min(calc(100% - 3rem), var(--content-width));
@@ -881,12 +960,14 @@
       font-weight: 600;
     }
 
+    /* Review-only controls stay visually secondary and collapsed by default. */
     .preview-settings {
       width: min(100%, 22rem);
       margin-left: auto;
       color: var(--ink-soft);
     }
 
+    /* Native disclosure summary remains a keyboard-operable control with a clear tap height. */
     .preview-settings summary {
       display: flex;
       min-height: 44px;
@@ -899,10 +980,12 @@
       list-style: none;
     }
 
+    /* Hide the browser-specific marker so the custom plus/minus indicator is consistent. */
     .preview-settings summary::-webkit-details-marker {
       display: none;
     }
 
+    /* Draw a plus while the native details panel is closed. */
     .preview-settings summary::after {
       width: 1rem;
       height: 1rem;
@@ -914,10 +997,12 @@
       text-align: center;
     }
 
+    /* Switch the custom marker to a minus when the disclosure is expanded. */
     .preview-settings[open] summary::after {
       content: "−";
     }
 
+    /* Put the two independent preview selects side by side, with a note spanning both columns. */
     .preview-settings__panel {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -956,6 +1041,7 @@
       text-wrap: pretty;
     }
 
+    /* Use the browser’s native dialog element for a bounded, accessible work lightbox. */
     .media-dialog {
       width: min(calc(100% - 2rem), 44rem);
       max-height: min(90svh, 48rem);
@@ -968,6 +1054,7 @@
       box-shadow: var(--shadow-soft);
     }
 
+    /* Dim and soften the page behind the open native dialog. */
     .media-dialog::backdrop {
       background: oklch(18% 0.02 250 / 0.72);
       backdrop-filter: blur(4px);
@@ -977,6 +1064,7 @@
       padding: clamp(1.25rem, 4vw, 2rem);
     }
 
+    /* Keep the dialog title and close action aligned at its top edge. */
     .dialog-topline {
       display: flex;
       align-items: flex-start;
@@ -992,6 +1080,7 @@
       line-height: 1.05;
     }
 
+    /* Provide a 44px close target for pointer and touch users. */
     .dialog-close {
       display: grid;
       width: 44px;
@@ -1017,6 +1106,7 @@
       height: 1.1rem;
     }
 
+    /* Reserve a stable preview area while the real 9:16 clip or thumbnail is absent. */
     .dialog-media {
       display: grid;
       min-height: 15rem;
@@ -1048,6 +1138,7 @@
       margin-top: var(--space-4);
     }
 
+    /* Visually hide supplemental labels while leaving them available to screen readers. */
     .sr-only {
       position: absolute;
       width: 1px;
@@ -1059,7 +1150,9 @@
       border: 0;
     }
 
+    /* Tablet breakpoint: tighten the hero columns and reduce the work grid to two columns. */
     @media (max-width: 900px) {
+      /* Keep both hero columns usable as the viewport narrows. */
       .hero__grid {
         grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.72fr);
         gap: clamp(2rem, 5vw, 4rem);
@@ -1069,6 +1162,7 @@
         font-size: clamp(4.6rem, 11vw, 7.5rem);
       }
 
+      /* Two columns preserve readable card widths on tablets. */
       .work-grid {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: var(--space-8) var(--space-6);
@@ -1079,7 +1173,9 @@
       }
     }
 
+    /* Phone breakpoint: stack content, expand touch-friendly gutters, and simplify the header. */
     @media (max-width: 680px) {
+      /* Shorter sticky header gives the content more vertical room on small screens. */
       :root {
         --header-height: 4.25rem;
       }
@@ -1120,6 +1216,7 @@
         padding: 3rem 1rem 4.5rem;
       }
 
+      /* Put hero copy above the portrait frame on phones. */
       .hero__grid {
         grid-template-columns: 1fr;
         gap: var(--space-8);
@@ -1159,6 +1256,7 @@
         font-size: clamp(3.6rem, 16vw, 5.7rem);
       }
 
+      /* One card per row keeps vertical work previews large enough to inspect. */
       .work-grid {
         grid-template-columns: 1fr;
         gap: var(--space-8);
@@ -1186,6 +1284,7 @@
         margin-top: var(--space-8);
       }
 
+      /* Stack profile facts as label/value rows instead of squeezing three columns. */
       .about-meta {
         grid-template-columns: 1fr;
       }
@@ -1209,6 +1308,7 @@
         font-size: 1rem;
       }
 
+      /* Place the contact card beneath its headline on narrow viewports. */
       .contact-layout {
         grid-template-columns: 1fr;
         gap: var(--space-8);
@@ -1219,6 +1319,7 @@
         font-size: clamp(3.8rem, 17vw, 6rem);
       }
 
+      /* Stack footer credit and controls rather than compressing them side by side. */
       .site-footer {
         width: min(calc(100% - 2rem), var(--content-width));
         flex-direction: column;
@@ -1240,6 +1341,7 @@
       }
     }
 
+    /* Extra-small phone adjustments reclaim header width and prevent text collisions. */
     @media (max-width: 380px) {
       .header-inner {
         width: calc(100% - 1.25rem);
@@ -1270,6 +1372,7 @@
       }
     }
 
+    /* Honor the visitor’s motion preference by disabling nonessential scrolling and transitions. */
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -1283,8 +1386,10 @@
   </style>
 </head>
 <body data-accent="blue" data-hero-order="copy-first">
+  <!-- Keyboard shortcut to bypass the repeated header and jump straight to the page content. -->
   <a class="skip-link" href="#main">Skip to content</a>
 
+  <!-- Persistent section navigation; the wordmark returns to the top of this one-page portfolio. -->
   <header class="site-header">
     <div class="header-inner">
       <a class="wordmark" href="#top" aria-label="Nathan Dell, home">
@@ -1304,12 +1409,17 @@
     </div>
   </header>
 
+  <!-- Main landmark groups the four requested sections and provides the skip-link destination. -->
   <main id="main">
+    <!-- Intro section: creator identity, contact shortcuts, service line, and replaceable portrait media. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__grid">
         <div class="hero__copy">
           <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span> UGC creator <span aria-hidden="true">/</span> for brands</p>
+          <!-- The surname has its own ID so JavaScript can match the links row to its rendered width. -->
           <h1 id="hero-title">Nathan <span id="hero-surname">Dell.</span></h1>
+          <!-- Link order is intentional: TikTok, Instagram, then Email me. Destinations come from PORTFOLIO_LINKS. -->
+          <!-- Inline SVGs are decorative; screen-reader labels identify the icon-only social links. -->
           <nav class="hero-socials" id="hero-socials" aria-label="Social and email links">
             <a class="hero-social-link" data-social-link="tiktok" data-link-state="inactive">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
@@ -1329,6 +1439,7 @@
               <span>Email me <span aria-hidden="true">--&gt;</span></span>
             </a>
           </nav>
+          <!-- Keep the service description factual and concise; any personal niche detail needs confirmation. -->
           <p class="hero__role">Short-form video for brand teams and creative producers.</p>
           <p class="hero__note">Nathan’s niche and on-camera style will be added when confirmed.</p>
           <div class="hero__actions">
@@ -1347,6 +1458,7 @@
           </div>
         </div>
 
+        <!-- Figure groups the portrait placeholder; its accessible name describes the temporary asset slot. -->
         <figure class="hero__media">
           <div class="media-placeholder hero-placeholder" role="img" aria-label="Portrait or strongest vertical video still placeholder. Add a real image of Nathan here.">
             <span class="frame-tag">Hero media / 9:16</span>
@@ -1363,6 +1475,7 @@
       </div>
     </section>
 
+    <!-- Work section contains only clearly marked slots until real clips and project facts are approved. -->
     <section class="section section--work" id="work" aria-labelledby="work-title">
       <div class="section__inner">
         <div class="section-index">
@@ -1372,7 +1485,9 @@
           <h2 id="work-title">Selected<br>work.</h2>
         </div>
 
+        <!-- Duplicate an article for each approved clip; buttons open the shared preview dialog. -->
         <div class="work-grid">
+          <!-- Each article groups one video placeholder with its title, brief, and outcome fields. -->
           <article class="work-card">
             <button class="work-card__trigger" type="button" data-open-media data-slot="01" aria-haspopup="dialog" aria-labelledby="work-01-title work-01-detail">
               <span class="work-card__media" aria-hidden="true">
@@ -1446,6 +1561,7 @@
       </div>
     </section>
 
+    <!-- About section: all personal details below remain explicit placeholders until confirmed. -->
     <section class="section section--about" id="about" aria-labelledby="about-title">
       <div class="section__inner">
         <div class="section-index">
@@ -1455,6 +1571,7 @@
           <h2 class="about__title" id="about-title">About<br><span>Nathan.</span></h2>
           <div class="about__body">
             <p class="about__lead">Personal intro to add once Nathan’s niche, point of view, and on-camera style are confirmed.</p>
+            <!-- Definition list pairs each editable profile fact with its label. -->
             <dl class="about-meta">
               <div class="about-meta__item">
                 <dt>Niche</dt>
@@ -1474,6 +1591,7 @@
       </div>
     </section>
 
+    <!-- Final contact section; JavaScript fills this email action from the same shared configuration. -->
     <section class="section section--contact" id="contact" aria-labelledby="contact-title">
       <div class="section__inner">
         <div class="section-index">
@@ -1494,8 +1612,10 @@
     </section>
   </main>
 
+  <!-- Footer provides creator attribution and a collapsed review panel, not another portfolio section. -->
   <footer class="site-footer">
     <p class="footer-copy"><strong>Nathan Dell</strong> · UGC creator</p>
+    <!-- Native disclosure keeps visual review controls keyboard-accessible and hidden until requested. -->
     <details class="preview-settings">
       <summary>Preview settings</summary>
       <div class="preview-settings__panel">
@@ -1517,6 +1637,7 @@
     </details>
   </footer>
 
+  <!-- One native dialog is reused for every work card; its form close button and Escape dismiss it. -->
   <dialog class="media-dialog" id="media-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
     <div class="dialog-inner">
       <div class="dialog-topline">
@@ -1543,38 +1664,49 @@
   </dialog>
 
   <script>
+    // Keep all behavior in a closure so helper variables do not leak onto the global window object.
     (() => {
+      // Fail early on accidental assignments and keep this small inline script predictable.
       "use strict";
 
-      // Update these once Nathan's real profiles are ready. Use full HTTPS URLs and a plain email address.
+      // Single source of truth for destinations: leave a value blank until Nathan confirms the real account.
+      // Social values must be full HTTPS URLs; email is a plain address.
       const PORTFOLIO_LINKS = {
         instagram: "", // e.g. "https://www.instagram.com/yourhandle/"
         tiktok: "", // e.g. "https://www.tiktok.com/@yourhandle"
         email: "" // e.g. "hello@example.com"
       };
+      // Namespaced browser-storage key is used only for the two local preview preferences.
       const previewStorageKey = "nathan-dell-portfolio-preview-v1";
+      // Cache the nodes that are reused by event handlers and layout measurements.
       const body = document.body;
       const heroOrder = document.querySelector("#hero-order");
       const accentChoice = document.querySelector("#accent-choice");
       const heroSurname = document.querySelector("#hero-surname");
       const heroSocials = document.querySelector("#hero-socials");
 
+      // Restore saved review preferences, but accept only values offered by the page controls.
       function readPreviewSettings() {
         try {
+          // Missing storage becomes an empty object; parsing/storage errors are caught below.
           const saved = JSON.parse(localStorage.getItem(previewStorageKey) || "{}");
+          // Whitelist valid hero orders before reflecting stored data into the document.
           if (saved.heroOrder === "copy-first" || saved.heroOrder === "media-first") {
             body.dataset.heroOrder = saved.heroOrder;
           }
+          // Accept only the three accent names represented in the select element.
           if (["blue", "coral", "moss"].includes(saved.accent)) {
             body.dataset.accent = saved.accent;
           }
         } catch (error) {
           // Storage can be unavailable in private browsing; the page still works without persistence.
         }
+        // Keep the controls synchronized with the loaded/default body attributes.
         heroOrder.value = body.dataset.heroOrder || "copy-first";
         accentChoice.value = body.dataset.accent || "blue";
       }
 
+      // Persist visual review choices only; no visitor or contact information is stored.
       function savePreviewSettings() {
         try {
           localStorage.setItem(previewStorageKey, JSON.stringify({
@@ -1586,34 +1718,42 @@
         }
       }
 
+      // CSS reacts to this data attribute to switch the hero’s visual order.
       heroOrder.addEventListener("change", () => {
         body.dataset.heroOrder = heroOrder.value;
         savePreviewSettings();
       });
 
+      // Accent-specific CSS overrides respond to the selected body data attribute.
       accentChoice.addEventListener("change", () => {
         body.dataset.accent = accentChoice.value;
         savePreviewSettings();
       });
 
+      // Keep the anchor inert and record why it is unavailable until its configuration is corrected.
       function setSocialLinkUnavailable(link, message) {
         link.dataset.linkState = "inactive";
         link.title = message;
       }
 
+      // Resolve every social and email anchor from PORTFOLIO_LINKS, including the repeated contact action.
       function setupSocialLinks() {
         document.querySelectorAll("[data-social-link]").forEach((link) => {
           const platform = link.dataset.socialLink;
+          // Read by each link’s data attribute, then normalize only string values.
           const rawValue = PORTFOLIO_LINKS[platform];
           const value = typeof rawValue === "string" ? rawValue.trim() : "";
 
+          // A blank destination is expected in the template and must not create a dead/fake URL.
           if (!value) {
             setSocialLinkUnavailable(link, `Add the ${platform} value in PORTFOLIO_LINKS to activate this link.`);
             return;
           }
 
+          // Email addresses get a mailto: prefix only after a basic format check.
           if (platform === "email") {
             const email = value.replace(/^mailto:/i, "");
+            // Reject obvious formatting mistakes without claiming to verify mailbox ownership.
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
               setSocialLinkUnavailable(link, "Use a valid email address in PORTFOLIO_LINKS.");
               return;
@@ -1621,8 +1761,10 @@
             link.href = `mailto:${email}`;
             link.setAttribute("aria-label", "Email Nathan");
           } else {
+            // Parse social destinations as URLs and permit HTTPS only.
             let profileUrl;
             try {
+              // URL parsing rejects malformed input before it becomes an active href.
               const parsedUrl = new URL(value);
               profileUrl = parsedUrl.protocol === "https:" ? parsedUrl.href : "";
             } catch (error) {
@@ -1633,51 +1775,63 @@
               return;
             }
             link.href = profileUrl;
+            // Open profiles in a new tab and prevent the destination from controlling this page.
             link.target = "_blank";
             link.rel = "noopener noreferrer";
             const name = platform === "instagram" ? "Instagram" : "TikTok";
             link.setAttribute("aria-label", `Open Nathan’s ${name} profile in a new tab`);
           }
 
+          // Mark the validated anchor active only after assigning its safe destination and label.
           link.dataset.linkState = "active";
           link.removeAttribute("title");
         });
       }
 
+      // Match the social row’s width to the actual rendered surname rather than a guessed CSS length.
       function fitHeroSocialsToSurname() {
         if (!heroSurname || !heroSocials) return;
+        // Measure after layout so the result includes the loaded font and current responsive type size.
         const surnameWidth = heroSurname.getBoundingClientRect().width;
         if (surnameWidth > 0) {
+          // Apply the same pixel measurement as width and max-width; wrapping keeps items within it.
           const exactWidth = `${surnameWidth}px`;
           heroSocials.style.width = exactWidth;
           heroSocials.style.maxWidth = exactWidth;
         }
       }
 
+      // Cache dialog content once so each work-card activation updates the shared lightbox.
       const mediaDialog = document.querySelector("#media-dialog");
       const dialogTitle = document.querySelector("#dialog-title");
       const dialogVisualLabel = document.querySelector("#dialog-visual-label");
       const dialogClose = document.querySelector(".dialog-close");
 
+      // Every work button supplies a slot number; textContent updates labels without inserting HTML.
       document.querySelectorAll("[data-open-media]").forEach((button) => {
         button.addEventListener("click", () => {
           const slot = button.dataset.slot;
           dialogTitle.textContent = `Video slot ${slot}`;
           dialogVisualLabel.textContent = `No clip added to slot ${slot}`;
+          // Native showModal() handles the modal backdrop and focus trapping; move focus to Close.
           mediaDialog.showModal();
           dialogClose.focus();
         });
       });
 
+      // Close only when the click lands on the backdrop itself, not inside the dialog content.
       mediaDialog.addEventListener("click", (event) => {
         if (event.target === mediaDialog) {
           mediaDialog.close();
         }
       });
 
+      // Cache navigation links and section targets for the progressive active-section enhancement.
       const navLinks = [...document.querySelectorAll("[data-nav-link]")];
       const observedSections = [...document.querySelectorAll("main section[id]")];
+      // Highlight the section currently in the reading area; ordinary anchor navigation still works without it.
       if ("IntersectionObserver" in window) {
+        // The observer reports section visibility changes without a scroll handler running on every frame.
         const sectionObserver = new IntersectionObserver((entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
@@ -1689,10 +1843,13 @@
         observedSections.forEach((section) => sectionObserver.observe(section));
       }
 
+      // Restore controls first, then activate destinations and measure the final rendered type.
       readPreviewSettings();
       setupSocialLinks();
       fitHeroSocialsToSurname();
+      // Recalculate exact width after viewport changes alter the responsive surname size.
       window.addEventListener("resize", fitHeroSocialsToSurname);
+      // Recalculate again when the local font finishes loading and its text metrics become final.
       if (document.fonts && document.fonts.ready) {
         document.fonts.ready.then(fitHeroSocialsToSurname);
       }
