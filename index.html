@@ -27,8 +27,9 @@
       --ink: oklch(22% 0.024 250);
       --ink-soft: oklch(43% 0.022 250);
       --line: oklch(82% 0.016 250);
-      --accent: oklch(46% 0.18 253);
-      --accent-soft: oklch(91% 0.045 253);
+      /* Coral is the single accent; the softer companion is used on muted surfaces. */
+      --accent: oklch(48% 0.18 35);
+      --accent-soft: oklch(92% 0.045 35);
       --white: oklch(99% 0.004 250);
       /* Reusable spacing steps keep section gutters, gaps, and margins in one consistent rhythm. */
       --space-1: 0.25rem;
@@ -47,11 +48,25 @@
       --radius-md: 1rem;
       --radius-lg: 1.5rem;
       --radius-pill: 999px;
-      /* Quick sizing controls for the hero social icons, tap targets, spacing, and outlined email pill. */
+      /* Adjust exact spacing, 44px tap targets, each icon width, and the email pill sizing here. */
       --hero-social-ink: oklch(18% 0 0);
       --hero-social-icon-size: 1.6rem;
+      --hero-tiktok-icon-width: 1.5rem;
+      --hero-instagram-icon-width: 1.6rem;
       --hero-social-hit-size: 2.75rem;
-      --hero-social-gap: 0.35rem;
+      --hero-social-gap: 0.15rem;
+      --hero-email-min-width: 7rem;
+      /* Fill the measured surname row after the two icon targets and their gaps. */
+      --hero-email-width: max(
+        var(--hero-email-min-width),
+        calc(
+          100%
+          - var(--hero-social-hit-size)
+          - var(--hero-social-hit-size)
+          - var(--hero-social-gap)
+          - var(--hero-social-gap)
+        )
+      );
       --hero-email-font-size: 0.875rem;
       --hero-email-padding: 0.3rem 0.5rem;
       --hero-email-border-width: 1px;
@@ -60,17 +75,6 @@
       font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
       font-synthesis: none;
       text-rendering: optimizeLegibility;
-    }
-
-    /* Preview selectors replace only accent colors; all other components reuse these tokens. */
-    body[data-accent="coral"] {
-      --accent: oklch(48% 0.18 35);
-      --accent-soft: oklch(92% 0.045 35);
-    }
-
-    body[data-accent="moss"] {
-      --accent: oklch(43% 0.12 145);
-      --accent-soft: oklch(91% 0.04 145);
     }
 
     /* Border-box sizing makes width calculations include padding and borders. */
@@ -257,11 +261,6 @@
       min-width: 0;
     }
 
-    /* The preview switch changes visual order through CSS without moving semantic markup. */
-    body[data-hero-order="media-first"] .hero__media {
-      order: -1;
-    }
-
     /* Reuse one small uppercase label style for the hero kicker and section markers. */
     .eyebrow,
     .section-index,
@@ -311,14 +310,14 @@
       color: var(--accent);
     }
 
-    /* JavaScript sets this row to the surname’s rendered width; wrapping protects narrow screens. */
+    /* JS matches the surname width; flex-start makes the adjustable gap exact, and the pill fills spare room. */
     .hero-socials {
       display: flex;
       width: fit-content;
       max-width: 100%;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
+      justify-content: flex-start;
       gap: var(--hero-social-gap);
       margin-top: 0.3rem;
     }
@@ -336,11 +335,19 @@
       transition: transform 180ms ease;
     }
 
-    /* Shared icon dimensions are controlled by the CSS variable near the top of this file. */
+    /* A shared icon height plus per-platform widths keeps each glyph independently adjustable. */
     .hero-social-link svg {
       width: var(--hero-social-icon-size);
       height: var(--hero-social-icon-size);
       flex: 0 0 auto;
+    }
+
+    .hero-social-link[data-social-link="tiktok"] svg {
+      width: var(--hero-tiktok-icon-width);
+    }
+
+    .hero-social-link[data-social-link="instagram"] svg {
+      width: var(--hero-instagram-icon-width);
     }
 
     .hero-social-link:hover:not([data-link-state="inactive"]) {
@@ -357,8 +364,12 @@
       pointer-events: none;
     }
 
-    /* Style the email action as a transparent outlined pill, independently tunable with tokens. */
+    /* The pill stays outlined and takes the row width left after the icons and exact gaps. */
     .hero-social-link--email {
+      width: var(--hero-email-width);
+      min-width: min(var(--hero-email-min-width), 100%);
+      max-width: 100%;
+      flex: 1 1 var(--hero-email-width);
       gap: 0.25rem;
       padding: var(--hero-email-padding);
       border: var(--hero-email-border-width) solid var(--hero-social-ink);
@@ -938,13 +949,9 @@
       text-decoration: none;
     }
 
-    /* Footer aligns the creator credit and the owner-facing preview controls. */
+    /* Keep the closing creator attribution aligned to the same width as the page sections. */
     .site-footer {
-      display: flex;
       width: min(calc(100% - 3rem), var(--content-width));
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: var(--space-8);
       margin-inline: auto;
       padding: var(--space-8) 0 var(--space-12);
     }
@@ -958,87 +965,6 @@
     .footer-copy strong {
       color: var(--ink);
       font-weight: 600;
-    }
-
-    /* Review-only controls stay visually secondary and collapsed by default. */
-    .preview-settings {
-      width: min(100%, 22rem);
-      margin-left: auto;
-      color: var(--ink-soft);
-    }
-
-    /* Native disclosure summary remains a keyboard-operable control with a clear tap height. */
-    .preview-settings summary {
-      display: flex;
-      min-height: 44px;
-      align-items: center;
-      justify-content: flex-end;
-      color: var(--ink);
-      font-size: 0.9rem;
-      font-weight: 600;
-      cursor: pointer;
-      list-style: none;
-    }
-
-    /* Hide the browser-specific marker so the custom plus/minus indicator is consistent. */
-    .preview-settings summary::-webkit-details-marker {
-      display: none;
-    }
-
-    /* Draw a plus while the native details panel is closed. */
-    .preview-settings summary::after {
-      width: 1rem;
-      height: 1rem;
-      margin-left: var(--space-2);
-      content: "+";
-      color: var(--accent);
-      font-size: 1.2rem;
-      line-height: 1;
-      text-align: center;
-    }
-
-    /* Switch the custom marker to a minus when the disclosure is expanded. */
-    .preview-settings[open] summary::after {
-      content: "−";
-    }
-
-    /* Put the two independent preview selects side by side, with a note spanning both columns. */
-    .preview-settings__panel {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: var(--space-4);
-      margin-top: var(--space-2);
-      padding: var(--space-4);
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: var(--paper-raised);
-    }
-
-    .preview-settings__panel label {
-      display: grid;
-      gap: var(--space-2);
-      color: var(--ink-soft);
-      font-size: 0.82rem;
-      font-weight: 600;
-    }
-
-    .preview-settings__panel select {
-      width: 100%;
-      min-height: 44px;
-      padding: 0.5rem 2rem 0.5rem 0.65rem;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-sm);
-      background: var(--paper);
-      color: var(--ink);
-      font-size: 0.9rem;
-    }
-
-    .preview-settings__note {
-      grid-column: 1 / -1;
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 0.82rem;
-      text-wrap: pretty;
     }
 
     /* Use the browser’s native dialog element for a bounded, accessible work lightbox. */
@@ -1319,25 +1245,10 @@
         font-size: clamp(3.8rem, 17vw, 6rem);
       }
 
-      /* Stack footer credit and controls rather than compressing them side by side. */
+      /* Use compact mobile gutters and padding for the attribution line. */
       .site-footer {
         width: min(calc(100% - 2rem), var(--content-width));
-        flex-direction: column;
-        gap: var(--space-3);
         padding: var(--space-6) 0 var(--space-8);
-      }
-
-      .preview-settings {
-        width: 100%;
-        margin-left: 0;
-      }
-
-      .preview-settings summary {
-        justify-content: flex-start;
-      }
-
-      .preview-settings__panel {
-        max-width: 24rem;
       }
     }
 
@@ -1385,7 +1296,7 @@
     }
   </style>
 </head>
-<body data-accent="blue" data-hero-order="copy-first">
+<body>
   <!-- Keyboard shortcut to bypass the repeated header and jump straight to the page content. -->
   <a class="skip-link" href="#main">Skip to content</a>
 
@@ -1415,7 +1326,7 @@
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__grid">
         <div class="hero__copy">
-          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span> UGC creator <span aria-hidden="true">/</span> for brands</p>
+          <p class="eyebrow"><span class="eyebrow__mark" aria-hidden="true"></span> UGC creator</p>
           <!-- The surname has its own ID so JavaScript can match the links row to its rendered width. -->
           <h1 id="hero-title">Nathan <span id="hero-surname">Dell.</span></h1>
           <!-- Link order is intentional: TikTok, Instagram, then Email me. Destinations come from PORTFOLIO_LINKS. -->
@@ -1436,7 +1347,7 @@
               <span class="sr-only">Instagram</span>
             </a>
             <a class="hero-social-link hero-social-link--email" data-social-link="email" data-link-state="inactive">
-              <span>Email me <span aria-hidden="true">--&gt;</span></span>
+              <span>Email me <span aria-hidden="true">→</span></span>
             </a>
           </nav>
           <!-- Keep the service description factual and concise; any personal niche detail needs confirmation. -->
@@ -1604,7 +1515,7 @@
           <div class="contact-route" id="contact-details">
             <p class="route-label">Direct contact</p>
             <a class="contact-email-link" data-social-link="email" data-link-state="inactive">
-              <span>Email me <span aria-hidden="true">--&gt;</span></span>
+              <span>Email me <span aria-hidden="true">→</span></span>
             </a>
           </div>
         </div>
@@ -1612,29 +1523,9 @@
     </section>
   </main>
 
-  <!-- Footer provides creator attribution and a collapsed review panel, not another portfolio section. -->
+  <!-- Footer provides the creator attribution after the final contact section. -->
   <footer class="site-footer">
     <p class="footer-copy"><strong>Nathan Dell</strong> · UGC creator</p>
-    <!-- Native disclosure keeps visual review controls keyboard-accessible and hidden until requested. -->
-    <details class="preview-settings">
-      <summary>Preview settings</summary>
-      <div class="preview-settings__panel">
-        <label>Hero order
-          <select id="hero-order" name="hero-order">
-            <option value="copy-first">Name first</option>
-            <option value="media-first">Media first</option>
-          </select>
-        </label>
-        <label>Accent colour
-          <select id="accent-choice" name="accent-choice">
-            <option value="blue">Signal blue</option>
-            <option value="coral">Coral</option>
-            <option value="moss">Moss</option>
-          </select>
-        </label>
-        <p class="preview-settings__note">Review controls only. Choices are saved in this browser and can be changed any time.</p>
-      </div>
-    </details>
   </footer>
 
   <!-- One native dialog is reused for every work card; its form close button and Escape dismiss it. -->
@@ -1676,59 +1567,9 @@
         tiktok: "", // e.g. "https://www.tiktok.com/@yourhandle"
         email: "" // e.g. "hello@example.com"
       };
-      // Namespaced browser-storage key is used only for the two local preview preferences.
-      const previewStorageKey = "nathan-dell-portfolio-preview-v1";
-      // Cache the nodes that are reused by event handlers and layout measurements.
-      const body = document.body;
-      const heroOrder = document.querySelector("#hero-order");
-      const accentChoice = document.querySelector("#accent-choice");
+      // Cache the elements used to size the link row against the rendered surname.
       const heroSurname = document.querySelector("#hero-surname");
       const heroSocials = document.querySelector("#hero-socials");
-
-      // Restore saved review preferences, but accept only values offered by the page controls.
-      function readPreviewSettings() {
-        try {
-          // Missing storage becomes an empty object; parsing/storage errors are caught below.
-          const saved = JSON.parse(localStorage.getItem(previewStorageKey) || "{}");
-          // Whitelist valid hero orders before reflecting stored data into the document.
-          if (saved.heroOrder === "copy-first" || saved.heroOrder === "media-first") {
-            body.dataset.heroOrder = saved.heroOrder;
-          }
-          // Accept only the three accent names represented in the select element.
-          if (["blue", "coral", "moss"].includes(saved.accent)) {
-            body.dataset.accent = saved.accent;
-          }
-        } catch (error) {
-          // Storage can be unavailable in private browsing; the page still works without persistence.
-        }
-        // Keep the controls synchronized with the loaded/default body attributes.
-        heroOrder.value = body.dataset.heroOrder || "copy-first";
-        accentChoice.value = body.dataset.accent || "blue";
-      }
-
-      // Persist visual review choices only; no visitor or contact information is stored.
-      function savePreviewSettings() {
-        try {
-          localStorage.setItem(previewStorageKey, JSON.stringify({
-            heroOrder: body.dataset.heroOrder,
-            accent: body.dataset.accent
-          }));
-        } catch (error) {
-          // Keep the current selection for this page view if storage is unavailable.
-        }
-      }
-
-      // CSS reacts to this data attribute to switch the hero’s visual order.
-      heroOrder.addEventListener("change", () => {
-        body.dataset.heroOrder = heroOrder.value;
-        savePreviewSettings();
-      });
-
-      // Accent-specific CSS overrides respond to the selected body data attribute.
-      accentChoice.addEventListener("change", () => {
-        body.dataset.accent = accentChoice.value;
-        savePreviewSettings();
-      });
 
       // Keep the anchor inert and record why it is unavailable until its configuration is corrected.
       function setSocialLinkUnavailable(link, message) {
@@ -1791,7 +1632,7 @@
       // Match the social row’s width to the actual rendered surname rather than a guessed CSS length.
       function fitHeroSocialsToSurname() {
         if (!heroSurname || !heroSocials) return;
-        // Measure after layout so the result includes the loaded font and current responsive type size.
+        // Measure current layout metrics; font-ready and resize events rerun this if they change.
         const surnameWidth = heroSurname.getBoundingClientRect().width;
         if (surnameWidth > 0) {
           // Apply the same pixel measurement as width and max-width; wrapping keeps items within it.
@@ -1843,8 +1684,7 @@
         observedSections.forEach((section) => sectionObserver.observe(section));
       }
 
-      // Restore controls first, then activate destinations and measure the final rendered type.
-      readPreviewSettings();
+      // Configure destinations before measuring the rendered name and sizing its social row.
       setupSocialLinks();
       fitHeroSocialsToSurname();
       // Recalculate exact width after viewport changes alter the responsive surname size.
