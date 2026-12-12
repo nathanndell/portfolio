@@ -41,6 +41,14 @@
       --radius-md: 1rem;
       --radius-lg: 1.5rem;
       --radius-pill: 999px;
+      /* Tune the social row and email pill here. */
+      --hero-social-ink: oklch(18% 0 0);
+      --hero-social-icon-size: 1.6rem;
+      --hero-social-hit-size: 2.75rem;
+      --hero-social-gap: 0.35rem;
+      --hero-email-font-size: 0.875rem;
+      --hero-email-padding: 0.3rem 0.5rem;
+      --hero-email-border-width: 1px;
       --shadow-soft: 0 1.5rem 4rem oklch(22% 0.024 250 / 0.12);
       font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
       font-synthesis: none;
@@ -280,31 +288,31 @@
       max-width: 100%;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0.25rem;
+      justify-content: space-between;
+      gap: var(--hero-social-gap);
       margin-top: 0.3rem;
     }
 
     .hero-social-link {
       display: inline-flex;
-      min-width: 44px;
-      min-height: 44px;
+      min-width: var(--hero-social-hit-size);
+      min-height: var(--hero-social-hit-size);
       flex: 0 0 auto;
       align-items: center;
       justify-content: center;
-      color: var(--ink);
+      color: var(--hero-social-ink);
       text-decoration: none;
-      transition: color 180ms ease, transform 180ms ease;
+      transition: transform 180ms ease;
     }
 
     .hero-social-link svg {
-      width: 1.15rem;
-      height: 1.15rem;
+      width: var(--hero-social-icon-size);
+      height: var(--hero-social-icon-size);
       flex: 0 0 auto;
     }
 
     .hero-social-link:hover:not([data-link-state="inactive"]) {
       transform: translateY(-1px);
-      color: var(--accent);
     }
 
     .hero-social-link:active:not([data-link-state="inactive"]) {
@@ -318,8 +326,12 @@
 
     .hero-social-link--email {
       gap: 0.25rem;
-      padding-inline: 0.25rem;
-      font-size: 0.875rem;
+      padding: var(--hero-email-padding);
+      border: var(--hero-email-border-width) solid var(--hero-social-ink);
+      border-radius: var(--radius-pill);
+      background: transparent;
+      color: var(--hero-social-ink);
+      font-size: var(--hero-email-font-size);
       font-weight: 600;
       letter-spacing: -0.025em;
       white-space: nowrap;
@@ -1314,8 +1326,7 @@
               <span class="sr-only">Instagram</span>
             </a>
             <a class="hero-social-link hero-social-link--email" data-social-link="email" data-link-state="inactive">
-              <span>email me</span>
-              <span aria-hidden="true">→</span>
+              <span>Email me <span aria-hidden="true">--&gt;</span></span>
             </a>
           </nav>
           <p class="hero__role">Short-form video for brand teams and creative producers.</p>
@@ -1475,8 +1486,7 @@
           <div class="contact-route" id="contact-details">
             <p class="route-label">Direct contact</p>
             <a class="contact-email-link" data-social-link="email" data-link-state="inactive">
-              <span>email me</span>
-              <span aria-hidden="true">→</span>
+              <span>Email me <span aria-hidden="true">--&gt;</span></span>
             </a>
           </div>
         </div>
@@ -1638,7 +1648,9 @@
         if (!heroSurname || !heroSocials) return;
         const surnameWidth = heroSurname.getBoundingClientRect().width;
         if (surnameWidth > 0) {
-          heroSocials.style.maxWidth = `${Math.floor(surnameWidth)}px`;
+          const exactWidth = `${surnameWidth}px`;
+          heroSocials.style.width = exactWidth;
+          heroSocials.style.maxWidth = exactWidth;
         }
       }
 

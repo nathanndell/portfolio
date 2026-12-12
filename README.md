@@ -18,6 +18,7 @@ The page is a high-fidelity layout skeleton. Video and portrait areas are visibl
 - The design tokens and component styles are in the `<style>` block near the top of `index.html`.
 - Duplicate a `.work-card` article to add a real vertical clip. Update its `data-slot`, accessible title/detail IDs, and visible project information; the reusable native dialog already handles the preview interaction.
 - Change the single `PORTFOLIO_LINKS` object in the script to update Instagram, TikTok, and email in one place. Use full `https://` profile URLs and a plain email address; leave values blank until confirmed.
+- Tune the hero social row in `:root` using `--hero-social-icon-size`, `--hero-social-hit-size`, `--hero-social-gap`, `--hero-email-font-size`, and `--hero-email-padding`. Its width is set to the measured “Dell.” line width.
 - The Space Grotesk variable font is bundled locally; its license is in `assets/fonts/SPACE-GROTESK-LICENSE.txt`.
 
 ## Preview controls
