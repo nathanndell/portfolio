@@ -20,24 +20,27 @@
     /* Global design tokens: centralize the palette, spacing scale, radii, and component sizing. */
     :root {
       color-scheme: light;
-      /* Warm paper and ink tokens keep the palette soft around the supplied grain artwork. */
+      /* Warm paper and ink tokens keep the palette soft around the orange accent. */
       --paper: oklch(97% 0.012 75);
       --paper-raised: oklch(93% 0.016 72);
       --paper-deep: oklch(89% 0.02 65);
       --ink: oklch(22% 0.024 35);
       --ink-soft: oklch(43% 0.022 45);
       --line: oklch(82% 0.016 60);
-      /* Warm red sampled from the supplied palette reference; dark mode lifts it for contrast. */
-      --accent: oklch(63% 0.188 26);
-      --accent-soft: oklch(93% 0.045 26);
+      /* Texture orange (#dd602b); dark mode lifts lightness while keeping the same hue. */
+      --accent: oklch(63.8% 0.17 41.3);
+      --accent-soft: oklch(93% 0.045 41.3);
       --white: oklch(99% 0.004 75);
-      /* Shared image and tint controls for the textured CTA, header, and footer. */
+      /* Landscape grain textures the header/footer and dark backdrop; the CTA stays solid orange. */
       --grain-pattern: url("./assets/images/warm-grain-pattern.png");
-      --pattern-overlay: oklch(100% 0.01 75 / 0.12);
-      --button-pattern-overlay: oklch(20% 0.03 26 / 0.06);
-      --pattern-button-text: oklch(20% 0.02 35);
+      --pattern-overlay: oklch(63.8% 0.17 41.3 / 0.08);
+      --page-pattern: none;
+      --work-surface: var(--paper-raised);
+      --about-surface: var(--paper);
+      --contact-wave-background: none;
       /* Keep contact contrast intentionally dark in both themes. */
       --contact-bg: var(--ink);
+      --contact-surface: var(--contact-bg);
       --contact-text: var(--paper);
       --contact-hover: var(--accent-soft);
       /* Reusable spacing steps keep section gutters, gaps, and margins in one consistent rhythm. */
@@ -95,14 +98,17 @@
       --ink: oklch(94% 0.008 75);
       --ink-soft: oklch(76% 0.012 75);
       --line: oklch(36% 0.015 50);
-      --accent: oklch(68% 0.17 26);
-      --accent-soft: oklch(34% 0.06 26);
+      --accent: oklch(68% 0.17 41.3);
+      --accent-soft: oklch(34% 0.06 41.3);
       --white: oklch(98% 0.004 75);
       --hero-social-ink: oklch(95% 0.006 75);
       --shadow-soft: 0 1.5rem 4rem oklch(0% 0 0 / 0.42);
-      --pattern-overlay: oklch(12% 0.02 38 / 0.78);
-      --button-pattern-overlay: oklch(10% 0.02 36 / 0.58);
-      --pattern-button-text: var(--white);
+      --pattern-overlay: oklch(12% 0.02 41.3 / 0.68);
+      --page-pattern: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
+      --work-surface: transparent;
+      --about-surface: transparent;
+      --contact-surface: transparent;
+      --contact-wave-background: url("./assets/images/dark-contact-wave.gif");
       --contact-bg: oklch(10% 0.01 40);
       --contact-text: var(--ink);
       --contact-hover: var(--accent);
@@ -117,14 +123,17 @@
         --ink: oklch(94% 0.008 75);
         --ink-soft: oklch(76% 0.012 75);
         --line: oklch(36% 0.015 50);
-        --accent: oklch(68% 0.17 26);
-        --accent-soft: oklch(34% 0.06 26);
+        --accent: oklch(68% 0.17 41.3);
+        --accent-soft: oklch(34% 0.06 41.3);
         --white: oklch(98% 0.004 75);
         --hero-social-ink: oklch(95% 0.006 75);
         --shadow-soft: 0 1.5rem 4rem oklch(0% 0 0 / 0.42);
-        --pattern-overlay: oklch(12% 0.02 38 / 0.78);
-        --button-pattern-overlay: oklch(10% 0.02 36 / 0.58);
-        --pattern-button-text: var(--white);
+        --pattern-overlay: oklch(12% 0.02 41.3 / 0.68);
+        --page-pattern: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
+        --work-surface: transparent;
+        --about-surface: transparent;
+        --contact-surface: transparent;
+        --contact-wave-background: url("./assets/images/dark-contact-wave.gif");
         --contact-bg: oklch(10% 0.01 40);
         --contact-text: var(--ink);
         --contact-hover: var(--accent);
@@ -175,7 +184,12 @@
     body {
       min-width: 320px;
       margin: 0;
-      background: var(--paper);
+      background-color: var(--paper);
+      background-image: var(--page-pattern);
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: cover;
+      background-attachment: fixed;
       color: var(--ink);
       font-size: 1rem;
       line-height: 1.55;
@@ -227,7 +241,7 @@
       transform: translateY(0);
     }
 
-    /* The same local grain gradient gives the header/footer their warm textured finish. */
+    /* Keep the sideways grain in the full-width header and footer only; the CTA stays untextured. */
     .site-header,
     .site-footer {
       background-image: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
@@ -235,7 +249,7 @@
       background-size: cover;
     }
 
-    /* Sticky patterned navigation remains available while visitors move between sections. */
+    /* Sticky, textured navigation remains available while visitors move between sections. */
     .site-header {
       position: sticky;
       z-index: 20;
@@ -243,7 +257,7 @@
       min-height: var(--header-height);
       border-bottom: 1px solid color-mix(in oklab, var(--line) 75%, transparent);
       background-color: var(--paper);
-      background-position: center 12%;
+      background-position: center center;
       backdrop-filter: blur(16px);
     }
 
@@ -549,17 +563,6 @@
       transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
     }
 
-    /* Patterned CTA uses the warm lower gradient; the tint preserves legible dark button text. */
-    .button--pattern {
-      border-color: color-mix(in oklab, var(--accent) 55%, transparent);
-      background-color: var(--accent);
-      background-image: linear-gradient(var(--button-pattern-overlay), var(--button-pattern-overlay)), var(--grain-pattern);
-      background-position: center 100%;
-      background-repeat: no-repeat;
-      background-size: cover;
-      color: var(--pattern-button-text);
-    }
-
     .button svg {
       width: 1.1rem;
       height: 1.1rem;
@@ -737,9 +740,9 @@
       padding: clamp(4.5rem, 9vw, 8rem) max(1.5rem, calc((100% - var(--content-width)) / 2));
     }
 
-    /* A raised surface separates the work grid from the hero and About section. */
+    /* Light mode raises Work; dark mode lets the shared texture show behind the grid. */
     .section--work {
-      background: var(--paper-raised);
+      background: var(--work-surface);
     }
 
     /* Keep section contents centered within the global maximum width. */
@@ -933,9 +936,9 @@
       color: var(--accent);
     }
 
-    /* Keep About on the base paper surface after the raised Work section. */
+    /* Light mode returns About to base paper; dark mode keeps the page texture continuous. */
     .section--about {
-      background: var(--paper);
+      background: var(--about-surface);
     }
 
     /* On wide screens, separate the large About heading from the explanatory copy. */
@@ -1001,10 +1004,26 @@
       font-weight: 500;
     }
 
-    /* Dark closing panel keeps a clear, high-contrast endpoint in either color theme. */
+    /* Light mode uses a dark closing panel; dark mode uses its animated wave background. */
     .section--contact {
-      background: var(--contact-bg);
+      position: relative;
+      isolation: isolate;
+      background: var(--contact-surface);
       color: var(--contact-text);
+    }
+
+    /* Repeat the mirrored 2x2 tile at its native size to fill Contact without enlarging the artwork. */
+    .section--contact::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: 0;
+      background-color: oklch(0% 0 0);
+      background-image: var(--contact-wave-background);
+      background-position: center center;
+      background-repeat: repeat;
+      background-size: 896px 896px;
+      pointer-events: none;
     }
 
     /* Recolor the numbered divider for contrast on the dark contact background. */
@@ -1079,13 +1098,13 @@
       text-decoration: none;
     }
 
-    /* Full-width footer shares the grain image and aligns its copy with the main content. */
+    /* Full-width footer shares the rotated grain while its copy aligns to the page content. */
     .site-footer {
       width: 100%;
       margin: 0;
       padding: var(--space-8) max(1.5rem, calc((100% - var(--content-width)) / 2)) var(--space-12);
       border-top: 1px solid color-mix(in oklab, var(--line) 72%, transparent);
-      background-position: center 84%;
+      background-position: center center;
     }
 
     .footer-copy {
@@ -1377,7 +1396,7 @@
         font-size: clamp(3.8rem, 17vw, 6rem);
       }
 
-      /* Keep the grain footer full-width with compact mobile content gutters. */
+      /* Keep the textured footer full-width with compact mobile content gutters. */
       .site-footer {
         width: 100%;
         padding: var(--space-6) 1rem var(--space-8);
@@ -1431,6 +1450,19 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* Use the still from the supplied wave image when motion reduction is requested. */
+    @media (prefers-reduced-motion: reduce) {
+      :root[data-theme="dark"] {
+        --contact-wave-background: url("./assets/images/dark-contact-wave.png");
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --contact-wave-background: url("./assets/images/dark-contact-wave.png");
       }
     }
   </style>
@@ -1503,7 +1535,7 @@
           <p class="hero__role">Short-form video for brand teams and creative producers.</p>
           <p class="hero__note">Nathan’s niche and on-camera style will be added when confirmed.</p>
           <div class="hero__actions">
-            <a class="button button--pattern" href="#contact">
+            <a class="button" href="#contact">
               Contact Nathan
               <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
                 <path d="M3.5 10h12m-5-5 5 5-5 5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
