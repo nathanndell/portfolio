@@ -5,8 +5,21 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f3eb">
-  <meta name="description" content="Nathan Dell — UGC creator. A portfolio for brand teams and creative producers.">
-  <title>Nathan Dell — UGC Creator</title>
+  <meta name="description" content="Nathan Dell, UGC creator. A portfolio for brand teams and creative producers.">
+  <title>Nathan Dell | UGC Creator</title>
+  <script>
+    // Apply a saved light or dark choice before first paint to avoid a flash of the wrong theme.
+    (() => {
+      try {
+        const savedTheme = localStorage.getItem("nathan-portfolio-theme");
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        // Storage can be blocked; the page will follow the system preference.
+      }
+    })();
+  </script>
   <style>
     /* Load the bundled variable font locally so typography works without a third-party request. */
     @font-face {
@@ -80,7 +93,7 @@
         )
       );
       --hero-email-font-size: clamp(0.68rem, 0.9vw, 0.8rem);
-      --hero-email-padding: 0.3rem 0.5rem;
+      --hero-email-padding: 0.3rem;
       --hero-email-border-width: 1px;
       /* Subtle lift is used for interactive hover feedback, not static decoration. */
       --shadow-soft: 0 1.5rem 4rem oklch(22% 0.024 45 / 0.12);
@@ -337,7 +350,7 @@
       transform: translate(2px, -2px);
     }
 
-    /* Temporary theme override; a reload returns the page to the system preference. */
+    /* Saved theme control; with no saved choice, the page follows the system preference. */
     .theme-toggle {
       display: grid;
       width: 44px;
@@ -497,13 +510,13 @@
       pointer-events: none;
     }
 
-    /* Keep the address pill within the measured name width, wrapping gracefully when the row is narrow. */
+    /* Fit the pill to the measured name width, but never break the email address inside it. */
     .hero-social-link--email {
       width: var(--hero-email-width);
-      min-width: min(var(--hero-email-min-width), 100%);
+      min-width: max-content;
       max-width: 100%;
       flex: 1 1 var(--hero-email-width);
-      gap: 0.25rem;
+      gap: 0.15rem;
       padding: var(--hero-email-padding);
       border: var(--hero-email-border-width) solid var(--hero-social-ink);
       border-radius: var(--radius-pill);
@@ -517,10 +530,10 @@
       white-space: normal;
     }
 
-    /* Let longer addresses break inside the pill while keeping the arrow visible beside them. */
+    /* Keep the address and arrow on one line; the pills size to fit the configured email. */
     .email-link__address {
       min-width: 0;
-      overflow-wrap: anywhere;
+      white-space: nowrap;
     }
 
     .email-link__arrow {
@@ -1087,10 +1100,10 @@
       max-width: 100%;
       min-height: 44px;
       align-items: center;
-      gap: var(--space-2);
+      gap: 0.25rem;
       margin-top: var(--space-4);
       color: var(--contact-text);
-      font-size: clamp(1.2rem, 2.5vw, 1.6rem);
+      font-size: clamp(1.05rem, 2.15vw, 1.6rem);
       font-weight: 600;
       letter-spacing: -0.04em;
       text-decoration-thickness: 1px;
@@ -1500,8 +1513,8 @@
             <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
         </a>
-        <!-- Temporary override for visual testing; the system theme resumes after a reload. -->
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle dark mode (test only)" aria-pressed="false" title="Temporary theme override; reload to return to your system preference">
+        <!-- Saved light/dark choice; with no saved choice, the theme follows the visitor's system setting. -->
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark mode" aria-pressed="false" title="Switch between light and dark mode">
           <svg class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
             <path d="M20.2 15.4A8.6 8.6 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
@@ -1545,9 +1558,9 @@
               <span class="email-link__arrow" aria-hidden="true">→</span>
             </a>
           </nav>
-          <!-- Keep the service description factual and concise; any personal niche detail needs confirmation. -->
-          <p class="hero__role">Short-form video for brand teams and creative producers.</p>
-          <p class="hero__note">Nathan’s niche and on-camera style will be added when confirmed.</p>
+          <!-- Keep the service description factual and concise; the note reflects Nathan's confirmed niche and style. -->
+          <p class="hero__role">Short form video for brand teams and creative producers.</p>
+          <p class="hero__note">FMCG, tech, travel and lifestyle: POV and trend led videos with hooks that stop the scroll.</p>
           <div class="hero__actions">
             <a class="button" href="#contact">
               Contact Nathan
@@ -1667,7 +1680,7 @@
       </div>
     </section>
 
-    <!-- About section: all personal details below remain explicit placeholders until confirmed. -->
+    <!-- About section: confirmed profile details. -->
     <section class="section section--about" id="about" aria-labelledby="about-title">
       <div class="section__inner">
         <div class="section-index">
@@ -1676,20 +1689,20 @@
         <div class="about-layout">
           <h2 class="about__title" id="about-title">About<br><span>Nathan.</span></h2>
           <div class="about__body">
-            <p class="about__lead">Personal intro to add once Nathan’s niche, point of view, and on-camera style are confirmed.</p>
+            <p class="about__lead">I’m Nathan, a UGC creator based in London. I make short form video for FMCG, tech, travel and lifestyle brands, using POV and trend led ideas, conversation driven scripts and hooks that stop the scroll. I create organic brand content, hook led TikToks and Reels, product demos and reviews, and paid ad creative. My approach is simple: content that feels natural, holds attention and gives viewers a clear reason to watch.</p>
             <!-- Definition list pairs each editable profile fact with its label. -->
             <dl class="about-meta">
               <div class="about-meta__item">
                 <dt>Niche</dt>
-                <dd>To be added</dd>
+                <dd>FMCG, tech, travel and lifestyle</dd>
               </div>
               <div class="about-meta__item">
                 <dt>Based in</dt>
-                <dd>To be added</dd>
+                <dd>London, UK</dd>
               </div>
               <div class="about-meta__item">
                 <dt>On camera</dt>
-                <dd>To be added</dd>
+                <dd>POV and trend led, conversation driven, with hooks that stop the scroll.</dd>
               </div>
             </dl>
           </div>
@@ -1756,32 +1769,50 @@
       // Fail early on accidental assignments and keep this small inline script predictable.
       "use strict";
 
-      // The header control only applies an in-memory override; refresh always returns to system preference.
+      // The header control saves the visitor's choice; with no saved choice, the page follows the system preference.
       const themeToggle = document.querySelector("#theme-toggle");
       const themeColorMeta = document.querySelector('meta[name="theme-color"]');
       const systemDarkPreference = window.matchMedia("(prefers-color-scheme: dark)");
+      const THEME_STORAGE_KEY = "nathan-portfolio-theme";
 
-      // Keep its pressed state and tooltip aligned with either the temporary override or OS preference.
+      // Keep its pressed state, label and tooltip aligned with the saved override or OS preference.
       function syncThemeToggle() {
         const override = document.documentElement.dataset.theme;
         const isDark = override ? override === "dark" : systemDarkPreference.matches;
         themeToggle.setAttribute("aria-pressed", String(isDark));
+        themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
         themeToggle.title = isDark
-          ? "Dark mode is active; reload to return to your system preference."
-          : "Light mode is active; reload to return to your system preference.";
+          ? "Dark mode is on. Switch to light mode."
+          : "Light mode is on. Switch to dark mode.";
         themeColorMeta.content = isDark ? "#171514" : "#f7f3eb";
       }
 
-      // Toggle from the currently rendered preference, then leave that choice temporary and unsaved.
+      // Read the saved choice if the early head script could not apply it.
+      try {
+        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
+        if (savedTheme === "dark" || savedTheme === "light") {
+          document.documentElement.dataset.theme = savedTheme;
+        }
+      } catch (error) {
+        // Storage can be blocked; the page still works with the system preference.
+      }
+
+      // Toggle from the current appearance and save the new choice for future visits.
       themeToggle.addEventListener("click", () => {
-        const currentTheme = document.documentElement.dataset.theme
-          || (systemDarkPreference.matches ? "dark" : "light");
-        document.documentElement.dataset.theme = currentTheme === "dark" ? "light" : "dark";
+        const override = document.documentElement.dataset.theme;
+        const isDark = override ? override === "dark" : systemDarkPreference.matches;
+        const nextTheme = isDark ? "light" : "dark";
+        document.documentElement.dataset.theme = nextTheme;
+        try {
+          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
+        } catch (error) {
+          // If storage is blocked, the chosen theme still applies for this page view.
+        }
         syncThemeToggle();
       });
       syncThemeToggle();
 
-      // Track OS preference changes only while no explicit test override is active.
+      // Track OS preference changes only while no saved override is active.
       if (systemDarkPreference.addEventListener) {
         systemDarkPreference.addEventListener("change", syncThemeToggle);
       } else if (systemDarkPreference.addListener) {
