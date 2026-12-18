@@ -69,6 +69,7 @@
       /* Shared layout limits: content width centers sections; header height offsets anchor scrolling. */
       --content-width: 80rem;
       --header-height: 5rem;
+      --header-height-compact: 4.25rem;
       --radius-sm: 0.6rem;
       --radius-md: 1rem;
       --radius-lg: 1.5rem;
@@ -254,24 +255,52 @@
       transform: translateY(0);
     }
 
-    /* Keep the sideways grain in the full-width header and footer only; the CTA stays untextured. */
-    .site-header,
+    /* Keep the sideways grain in the full-width footer only; the CTA stays untextured. */
     .site-footer {
       background-image: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
       background-repeat: no-repeat;
       background-size: cover;
     }
 
-    /* Sticky, textured navigation remains available while visitors move between sections. */
+    /* Sticky navigation remains available while visitors move between sections. */
     .site-header {
       position: sticky;
       z-index: 20;
       top: 0;
       min-height: var(--header-height);
+      isolation: isolate;
       border-bottom: 1px solid color-mix(in oklab, var(--line) 75%, transparent);
       background-color: var(--paper);
+      transition: min-height 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+    }
+
+    /* Paint the same grain texture as a separate layer so it can fade with the glass effect. */
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
+      background-repeat: no-repeat;
       background-position: center center;
-      backdrop-filter: blur(16px);
+      background-size: cover;
+      pointer-events: none;
+      transition: opacity 320ms ease;
+    }
+
+    /* After scrolling: shrink a little and use a translucent, blurred glass surface. */
+    .site-header.is-scrolled {
+      min-height: var(--header-height-compact);
+      border-bottom-color: color-mix(in oklab, var(--line) 50%, transparent);
+      background-color: color-mix(in oklab, var(--paper) 72%, transparent);
+      box-shadow: 0 0.5rem 1.25rem oklch(0% 0 0 / 0.1), inset 0 1px 0 oklch(100% 0 0 / 0.18);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+    }
+
+    /* Keep the texture visible through the glass, just fainter. */
+    .site-header.is-scrolled::before {
+      opacity: 0.32;
     }
 
     /* Center header content to the same maximum width used by the main sections. */
@@ -283,6 +312,11 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--space-8);
+      transition: min-height 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-header.is-scrolled .header-inner {
+      min-height: var(--header-height-compact);
     }
 
     /* Use a text wordmark for Nathan’s name and role; no unverified logo is introduced. */
@@ -1281,6 +1315,7 @@
       /* Shorter sticky header gives the content more vertical room on small screens. */
       :root {
         --header-height: 4.25rem;
+        --header-height-compact: 3.75rem;
       }
 
       .header-inner {
@@ -1945,6 +1980,21 @@
         }, { rootMargin: "-38% 0px -52% 0px" });
         observedSections.forEach((section) => sectionObserver.observe(section));
       }
+
+      // Shrink the header and switch it to a glassy surface after the page scrolls away from the top.
+      const siteHeader = document.querySelector(".site-header");
+      let headerUpdateQueued = false;
+      function updateHeaderState() {
+        siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+        headerUpdateQueued = false;
+      }
+      window.addEventListener("scroll", () => {
+        if (!headerUpdateQueued) {
+          headerUpdateQueued = true;
+          window.requestAnimationFrame(updateHeaderState);
+        }
+      }, { passive: true });
+      updateHeaderState();
 
       // Configure destinations before measuring the rendered name and sizing its social row.
       setupSocialLinks();
