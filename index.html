@@ -69,6 +69,7 @@
       /* Shared layout limits: content width centers sections; header height offsets anchor scrolling. */
       --content-width: 80rem;
       --header-height: 5rem;
+      --header-height-compact: 4.25rem;
       --radius-sm: 0.6rem;
       --radius-md: 1rem;
       --radius-lg: 1.5rem;
@@ -254,24 +255,52 @@
       transform: translateY(0);
     }
 
-    /* Keep the sideways grain in the full-width header and footer only; the CTA stays untextured. */
-    .site-header,
+    /* Keep the sideways grain in the full-width footer only; the CTA stays untextured. */
     .site-footer {
       background-image: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
       background-repeat: no-repeat;
       background-size: cover;
     }
 
-    /* Sticky, textured navigation remains available while visitors move between sections. */
+    /* Sticky navigation remains available while visitors move between sections. */
     .site-header {
       position: sticky;
       z-index: 20;
       top: 0;
       min-height: var(--header-height);
+      isolation: isolate;
       border-bottom: 1px solid color-mix(in oklab, var(--line) 75%, transparent);
       background-color: var(--paper);
+      transition: min-height 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
+    }
+
+    /* Paint the same grain texture as a separate layer so it can fade with the glass effect. */
+    .site-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background-image: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
+      background-repeat: no-repeat;
       background-position: center center;
-      backdrop-filter: blur(16px);
+      background-size: cover;
+      pointer-events: none;
+      transition: opacity 320ms ease;
+    }
+
+    /* After scrolling: shrink a little and use a translucent, blurred glass surface. */
+    .site-header.is-scrolled {
+      min-height: var(--header-height-compact);
+      border-bottom-color: color-mix(in oklab, var(--line) 50%, transparent);
+      background-color: color-mix(in oklab, var(--paper) 72%, transparent);
+      box-shadow: 0 0.5rem 1.25rem oklch(0% 0 0 / 0.1), inset 0 1px 0 oklch(100% 0 0 / 0.18);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      backdrop-filter: blur(20px) saturate(180%);
+    }
+
+    /* Keep the texture visible through the glass, just fainter. */
+    .site-header.is-scrolled::before {
+      opacity: 0.32;
     }
 
     /* Center header content to the same maximum width used by the main sections. */
@@ -283,6 +312,11 @@
       align-items: center;
       justify-content: space-between;
       gap: var(--space-8);
+      transition: min-height 320ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .site-header.is-scrolled .header-inner {
+      min-height: var(--header-height-compact);
     }
 
     /* Use a text wordmark for Nathan’s name and role; no unverified logo is introduced. */
@@ -810,12 +844,12 @@
       text-wrap: balance;
     }
 
-    /* Desktop starts with three equal video slots; media queries progressively stack them. */
+    /* Desktop lays the placeholders out five across in three rows (15 slots); media queries step down to three, then two columns. */
     .work-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       align-items: start;
-      gap: clamp(1rem, 2vw, 1.5rem);
+      gap: clamp(0.7rem, 1.3vw, 1.2rem);
     }
 
     .work-card {
@@ -846,13 +880,13 @@
       transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
     }
 
-    /* Give the middle slot a complementary pattern without inventing project artwork. */
-    .work-card:nth-child(2) .work-card__media {
+    /* Give the middle row a complementary pattern without inventing project artwork. */
+    .work-card:nth-child(n + 6):nth-child(-n + 10) .work-card__media {
       background: repeating-linear-gradient(45deg, var(--paper-deep) 0 0.6rem, var(--paper) 0.6rem 1.2rem);
     }
 
-    /* Tint the last slot with the current accent so the placeholders remain distinct. */
-    .work-card:nth-child(3) .work-card__media {
+    /* Tint the last row with the current accent so the placeholders remain distinct. */
+    .work-card:nth-child(n + 11) .work-card__media {
       background: repeating-linear-gradient(135deg, var(--accent-soft) 0 0.65rem, var(--paper) 0.65rem 1.3rem);
     }
 
@@ -871,16 +905,16 @@
     /* Small pill identifies the frame as an empty vertical-video slot. */
     .work-card__tag {
       position: absolute;
-      top: var(--space-4);
-      left: var(--space-4);
-      padding: 0.55rem 0.7rem;
+      top: 0.55rem;
+      left: 0.55rem;
+      padding: 0.25rem 0.5rem;
       border: 1px solid color-mix(in oklab, var(--line) 90%, transparent);
       border-radius: var(--radius-pill);
       background: color-mix(in oklab, var(--paper) 92%, transparent);
       color: var(--ink);
-      font-size: 0.75rem;
+      font-size: 0.625rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.05em;
       text-transform: uppercase;
     }
 
@@ -890,8 +924,8 @@
       top: 50%;
       left: 50%;
       display: grid;
-      width: 3.75rem;
-      height: 3.75rem;
+      width: 2.35rem;
+      height: 2.35rem;
       place-items: center;
       transform: translate(-50%, -50%);
       border: 1px solid color-mix(in oklab, var(--accent) 50%, white);
@@ -906,20 +940,20 @@
     }
 
     .work-card__play svg {
-      width: 1.15rem;
-      height: 1.15rem;
-      margin-left: 0.15rem;
+      width: 0.8rem;
+      height: 0.8rem;
+      margin-left: 0.1rem;
     }
 
-    /* Large corner number labels each placeholder without competing with its title. */
+    /* Corner number labels each placeholder without competing with its title. */
     .work-card__number {
       position: absolute;
-      right: var(--space-4);
-      bottom: var(--space-4);
+      right: 0.6rem;
+      bottom: 0.55rem;
       color: color-mix(in oklab, var(--ink) 64%, transparent);
-      font-size: 3.25rem;
+      font-size: 1.5rem;
       font-weight: 600;
-      letter-spacing: -0.09em;
+      letter-spacing: -0.07em;
       line-height: 1;
     }
 
@@ -928,30 +962,30 @@
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
-      gap: var(--space-4);
-      padding: var(--space-4) 0 0;
+      gap: var(--space-2);
+      padding: 0.65rem 0 0;
     }
 
     .work-card__caption h3 {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 0.95rem;
       font-weight: 600;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.03em;
       line-height: 1.25;
     }
 
     .work-card__caption p {
-      margin: var(--space-2) 0 0;
+      margin: 0.2rem 0 0;
       color: var(--ink-soft);
-      font-size: 0.9rem;
-      line-height: 1.4;
+      font-size: 0.8rem;
+      line-height: 1.35;
     }
 
     .work-card__arrow {
-      width: 1.15rem;
-      height: 1.15rem;
+      width: 0.9rem;
+      height: 0.9rem;
       flex: 0 0 auto;
-      margin-top: 0.1rem;
+      margin-top: 0.15rem;
       color: var(--ink-soft);
       transition: transform 180ms ease, color 180ms ease;
     }
@@ -1253,7 +1287,7 @@
       border: 0;
     }
 
-    /* Tablet breakpoint: tighten the hero columns and reduce the work grid to two columns. */
+    /* Tablet breakpoint: tighten the hero columns and reduce the work grid to three columns. */
     @media (max-width: 900px) {
       /* Keep both hero columns usable as the viewport narrows. */
       .hero__grid {
@@ -1265,14 +1299,10 @@
         font-size: clamp(4.6rem, 11vw, 7.5rem);
       }
 
-      /* Two columns preserve readable card widths on tablets. */
+      /* Three columns keep the small slots readable on tablets. */
       .work-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: var(--space-8) var(--space-6);
-      }
-
-      .work-card:last-child {
-        grid-column: 1 / 2;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 1rem 0.85rem;
       }
     }
 
@@ -1281,6 +1311,7 @@
       /* Shorter sticky header gives the content more vertical room on small screens. */
       :root {
         --header-height: 4.25rem;
+        --header-height-compact: 3.75rem;
       }
 
       .header-inner {
@@ -1359,26 +1390,18 @@
         font-size: clamp(3.6rem, 16vw, 5.7rem);
       }
 
-      /* One card per row keeps vertical work previews large enough to inspect. */
+      /* Two cards per row keep the small slots readable on phones without a long scroll. */
       .work-grid {
-        grid-template-columns: 1fr;
-        gap: var(--space-8);
-      }
-
-      .work-card:last-child {
-        grid-column: auto;
-      }
-
-      .work-card__media {
-        max-height: 42rem;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.85rem 0.65rem;
       }
 
       .work-card__caption h3 {
-        font-size: 1.05rem;
+        font-size: 0.95rem;
       }
 
       .work-card__caption p {
-        font-size: 1rem;
+        font-size: 0.8rem;
       }
 
       .about-layout {
@@ -1605,7 +1628,6 @@
 
         <!-- Duplicate an article for each approved clip; buttons open the shared preview dialog. -->
         <div class="work-grid">
-          <!-- Each article groups one video placeholder with its title, brief, and outcome fields. -->
           <article class="work-card">
             <button class="work-card__trigger" type="button" data-open-media data-slot="01" aria-haspopup="dialog" aria-labelledby="work-01-title work-01-detail">
               <span class="work-card__media" aria-hidden="true">
@@ -1668,6 +1690,282 @@
               <div>
                 <h3 id="work-03-title">Project title to add</h3>
                 <p id="work-03-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="04" aria-haspopup="dialog" aria-labelledby="work-04-title work-04-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">04</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-04-title">Project title to add</h3>
+                <p id="work-04-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="05" aria-haspopup="dialog" aria-labelledby="work-05-title work-05-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">05</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-05-title">Project title to add</h3>
+                <p id="work-05-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="06" aria-haspopup="dialog" aria-labelledby="work-06-title work-06-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">06</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-06-title">Project title to add</h3>
+                <p id="work-06-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="07" aria-haspopup="dialog" aria-labelledby="work-07-title work-07-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">07</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-07-title">Project title to add</h3>
+                <p id="work-07-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="08" aria-haspopup="dialog" aria-labelledby="work-08-title work-08-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">08</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-08-title">Project title to add</h3>
+                <p id="work-08-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="09" aria-haspopup="dialog" aria-labelledby="work-09-title work-09-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">09</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-09-title">Project title to add</h3>
+                <p id="work-09-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="10" aria-haspopup="dialog" aria-labelledby="work-10-title work-10-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">10</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-10-title">Project title to add</h3>
+                <p id="work-10-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="11" aria-haspopup="dialog" aria-labelledby="work-11-title work-11-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">11</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-11-title">Project title to add</h3>
+                <p id="work-11-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="12" aria-haspopup="dialog" aria-labelledby="work-12-title work-12-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">12</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-12-title">Project title to add</h3>
+                <p id="work-12-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="13" aria-haspopup="dialog" aria-labelledby="work-13-title work-13-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">13</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-13-title">Project title to add</h3>
+                <p id="work-13-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="14" aria-haspopup="dialog" aria-labelledby="work-14-title work-14-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">14</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-14-title">Project title to add</h3>
+                <p id="work-14-detail">Brand · brief · outcome</p>
+              </div>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
+                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
+              </svg>
+            </div>
+          </article>
+
+          <article class="work-card">
+            <button class="work-card__trigger" type="button" data-open-media data-slot="15" aria-haspopup="dialog" aria-labelledby="work-15-title work-15-detail">
+              <span class="work-card__media" aria-hidden="true">
+                <span class="work-card__tag">Video slot / 9:16</span>
+                <span class="work-card__play">
+                  <svg viewBox="0 0 20 20" fill="none">
+                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
+                  </svg>
+                </span>
+                <span class="work-card__number">15</span>
+              </span>
+            </button>
+            <div class="work-card__caption">
+              <div>
+                <h3 id="work-15-title">Project title to add</h3>
+                <p id="work-15-detail">Brand · brief · outcome</p>
               </div>
               <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
                 <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
@@ -1945,6 +2243,21 @@
         }, { rootMargin: "-38% 0px -52% 0px" });
         observedSections.forEach((section) => sectionObserver.observe(section));
       }
+
+      // Shrink the header and switch it to a glassy surface after the page scrolls away from the top.
+      const siteHeader = document.querySelector(".site-header");
+      let headerUpdateQueued = false;
+      function updateHeaderState() {
+        siteHeader.classList.toggle("is-scrolled", window.scrollY > 8);
+        headerUpdateQueued = false;
+      }
+      window.addEventListener("scroll", () => {
+        if (!headerUpdateQueued) {
+          headerUpdateQueued = true;
+          window.requestAnimationFrame(updateHeaderState);
+        }
+      }, { passive: true });
+      updateHeaderState();
 
       // Configure destinations before measuring the rendered name and sizing its social row.
       setupSocialLinks();
