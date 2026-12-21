@@ -2123,6 +2123,22 @@
         tiktok: "", // e.g. "https://www.tiktok.com/@yourhandle"
         email: "contact@nathandell.co.uk" // e.g. "hello@example.com"
       };
+      // Prefill the subject and a short brief template so brands send the right details first time.
+      const EMAIL_SUBJECT = "Video brief for Nathan";
+      const EMAIL_BODY = [
+        "Hi Nathan,",
+        "",
+        "Here is my brief:",
+        "",
+        "Brand:",
+        "Deliverable:",
+        "Deadline:",
+        "Budget range:",
+        "",
+        "Anything else:",
+        "",
+        "Thanks,"
+      ].join("\r\n");
       // Cache the elements used to size the link row against the rendered surname.
       const heroSurname = document.querySelector("#hero-surname");
       const heroSocials = document.querySelector("#hero-socials");
@@ -2155,7 +2171,7 @@
               setSocialLinkUnavailable(link, "Use a valid email address in PORTFOLIO_LINKS.");
               return;
             }
-            link.href = `mailto:${email}`;
+            link.href = `mailto:${email}?subject=${encodeURIComponent(EMAIL_SUBJECT)}&body=${encodeURIComponent(EMAIL_BODY)}`;
             // Keep each visible address in sync with the single configured destination.
             link.querySelectorAll("[data-email-address]").forEach((label) => {
               label.textContent = email;
