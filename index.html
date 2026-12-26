@@ -1,62 +1,63 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <!-- Dependency-free single-page portfolio; the bundled font and inline styles travel with this file. -->
+  <!-- Dependency-free single-page portfolio; the bundled fonts and inline styles travel with this file. -->
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f3eb">
+  <meta name="theme-color" content="#faf8f3">
   <meta name="description" content="Nathan Dell, UGC creator. A portfolio for brand teams and creative producers.">
   <title>Nathan Dell | UGC Creator</title>
-  <script>
-    // Apply a saved light or dark choice before first paint to avoid a flash of the wrong theme.
-    (() => {
-      try {
-        const savedTheme = localStorage.getItem("nathan-portfolio-theme");
-        if (savedTheme === "dark" || savedTheme === "light") {
-          document.documentElement.dataset.theme = savedTheme;
-        }
-      } catch (error) {
-        // Storage can be blocked; the page will follow the system preference.
-      }
-    })();
-  </script>
   <style>
-    /* Load the bundled variable font locally so typography works without a third-party request. */
+    /* Load the bundled variable fonts locally so typography works without a third-party request. */
     @font-face {
-      font-family: "Space Grotesk";
-      src: url("./assets/fonts/space-grotesk-latin-variable.woff2") format("woff2");
+      font-family: "Playfair Display";
+      src: url("./assets/fonts/playfair-display-latin-variable.woff2") format("woff2");
       font-style: normal;
-      font-weight: 300 700;
+      font-weight: 400 700;
       font-display: swap;
     }
 
-    /* Global design tokens: centralize the palette, spacing scale, radii, and component sizing. */
+    @font-face {
+      font-family: "Playfair Display";
+      src: url("./assets/fonts/playfair-display-italic-latin-variable.woff2") format("woff2");
+      font-style: italic;
+      font-weight: 400 600;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Manrope";
+      src: url("./assets/fonts/manrope-latin-variable.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 700;
+      font-display: swap;
+    }
+
+    @font-face {
+      font-family: "Caveat";
+      src: url("./assets/fonts/caveat-latin-variable.woff2") format("woff2");
+      font-style: normal;
+      font-weight: 400 600;
+      font-display: swap;
+    }
+
+    /* Global design tokens: one paper tone, black ink, and a small type scale. */
     :root {
-      color-scheme: light;
-      /* Warm paper and ink tokens keep the palette soft around the orange accent. */
-      --paper: oklch(97% 0.012 75);
-      --paper-raised: oklch(93% 0.016 72);
-      --paper-deep: oklch(89% 0.02 65);
-      --ink: oklch(22% 0.024 35);
-      --ink-soft: oklch(43% 0.022 45);
-      --line: oklch(82% 0.016 60);
-      /* Texture orange (#dd602b); dark mode lifts lightness while keeping the same hue. */
-      --accent: oklch(63.8% 0.17 41.3);
-      --accent-soft: oklch(93% 0.045 41.3);
-      --white: oklch(99% 0.004 75);
-      /* Landscape grain textures the header/footer and dark backdrop; the CTA stays solid orange. */
-      --grain-pattern: url("./assets/images/warm-grain-pattern.png");
-      --pattern-overlay: oklch(63.8% 0.17 41.3 / 0.08);
-      --page-pattern: none;
-      --work-surface: var(--paper-raised);
-      --about-surface: var(--paper);
-      --contact-wave-background: none;
-      /* Keep contact contrast intentionally dark in both themes. */
-      --contact-bg: var(--ink);
-      --contact-surface: var(--contact-bg);
-      --contact-text: var(--paper);
-      --contact-hover: var(--accent-soft);
-      /* Reusable spacing steps keep section gutters, gaps, and margins in one consistent rhythm. */
+      --paper: #faf8f3;
+      --paper-soft: #f3f0e8;
+      --card: #ffffff;
+      --ink: #141311;
+      --ink-soft: #625d55;
+      --line: #e2ddd3;
+      --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
+      --font-body: "Manrope", "Trebuchet MS", sans-serif;
+      --font-hand: "Caveat", "Segoe Script", cursive;
+      --content-width: 76rem;
+      --header-height: 5.25rem;
+      --header-height-compact: 4.25rem;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.9rem;
+      --radius-pill: 999px;
       --space-1: 0.25rem;
       --space-2: 0.5rem;
       --space-3: 0.75rem;
@@ -66,172 +67,45 @@
       --space-12: 3rem;
       --space-16: 4rem;
       --space-24: 6rem;
-      /* Shared layout limits: content width centers sections; header height offsets anchor scrolling. */
-      --content-width: 80rem;
-      --header-height: 5rem;
-      --header-height-compact: 4.25rem;
-      --radius-sm: 0.6rem;
-      --radius-md: 1rem;
-      --radius-lg: 1.5rem;
-      --radius-pill: 999px;
-      /* Adjust exact spacing, 44px tap targets, each icon width, and the email pill sizing here. */
-      --hero-social-ink: oklch(18% 0 0);
-      --hero-social-icon-size: 1.6rem;
-      --hero-tiktok-icon-width: 1.5rem;
-      --hero-instagram-icon-width: 1.6rem;
-      --hero-social-hit-size: 2.75rem;
-      --hero-social-gap: 0.15rem;
-      --hero-email-min-width: 8rem;
-      /* Fill the measured surname row after the two icon targets and their gaps. */
-      --hero-email-width: max(
-        var(--hero-email-min-width),
-        calc(
-          100%
-          - var(--hero-social-hit-size)
-          - var(--hero-social-hit-size)
-          - var(--hero-social-gap)
-          - var(--hero-social-gap)
-        )
-      );
-      --hero-email-font-size: clamp(0.68rem, 0.9vw, 0.8rem);
-      --hero-email-padding: 0.3rem;
-      --hero-email-border-width: 1px;
-      /* Subtle lift is used for interactive hover feedback, not static decoration. */
-      --shadow-soft: 0 1.5rem 4rem oklch(22% 0.024 45 / 0.12);
-      font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
-      font-synthesis: none;
-      text-rendering: optimizeLegibility;
+      --shadow-card: 0 1rem 2.25rem rgb(20 19 17 / 0.1);
+      --shadow-lift: 0 1.25rem 2.5rem rgb(20 19 17 / 0.14);
     }
 
-    /* The toggle applies a page-only override; otherwise system dark preference drives these tokens. */
-    :root[data-theme="dark"] {
-      color-scheme: dark;
-      --paper: oklch(15% 0.012 45);
-      --paper-raised: oklch(20% 0.015 45);
-      --paper-deep: oklch(26% 0.018 45);
-      --ink: oklch(94% 0.008 75);
-      --ink-soft: oklch(76% 0.012 75);
-      --line: oklch(36% 0.015 50);
-      --accent: oklch(68% 0.17 41.3);
-      --accent-soft: oklch(34% 0.06 41.3);
-      --white: oklch(98% 0.004 75);
-      --hero-social-ink: oklch(95% 0.006 75);
-      --shadow-soft: 0 1.5rem 4rem oklch(0% 0 0 / 0.42);
-      --pattern-overlay: oklch(12% 0.02 41.3 / 0.68);
-      --page-pattern: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
-      --work-surface: transparent;
-      --about-surface: transparent;
-      --contact-surface: transparent;
-      --contact-wave-background: url("./assets/images/dark-contact-wave.gif");
-      --contact-bg: oklch(10% 0.01 40);
-      --contact-text: var(--ink);
-      --contact-hover: var(--accent);
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        color-scheme: dark;
-        --paper: oklch(15% 0.012 45);
-        --paper-raised: oklch(20% 0.015 45);
-        --paper-deep: oklch(26% 0.018 45);
-        --ink: oklch(94% 0.008 75);
-        --ink-soft: oklch(76% 0.012 75);
-        --line: oklch(36% 0.015 50);
-        --accent: oklch(68% 0.17 41.3);
-        --accent-soft: oklch(34% 0.06 41.3);
-        --white: oklch(98% 0.004 75);
-        --hero-social-ink: oklch(95% 0.006 75);
-        --shadow-soft: 0 1.5rem 4rem oklch(0% 0 0 / 0.42);
-        --pattern-overlay: oklch(12% 0.02 41.3 / 0.68);
-        --page-pattern: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
-        --work-surface: transparent;
-        --about-surface: transparent;
-        --contact-surface: transparent;
-        --contact-wave-background: url("./assets/images/dark-contact-wave.gif");
-        --contact-bg: oklch(10% 0.01 40);
-        --contact-text: var(--ink);
-        --contact-hover: var(--accent);
-      }
-    }
-
-    :root[data-theme="dark"] .theme-toggle__icon--moon {
-      display: none;
-    }
-
-    :root[data-theme="dark"] .theme-toggle__icon--sun {
-      display: block;
-    }
-
-    :root[data-theme="light"] .theme-toggle__icon--moon {
-      display: block;
-    }
-
-    :root[data-theme="light"] .theme-toggle__icon--sun {
-      display: none;
-    }
-
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .theme-toggle__icon--moon {
-        display: none;
-      }
-
-      :root:not([data-theme="light"]) .theme-toggle__icon--sun {
-        display: block;
-      }
-    }
-
-    /* Border-box sizing makes width calculations include padding and borders. */
     *,
     *::before,
     *::after {
       box-sizing: border-box;
     }
 
-    /* Smooth section jumps; scroll padding leaves room for the sticky header above each target. */
     html {
       scroll-behavior: smooth;
       scroll-padding-top: calc(var(--header-height) + 1rem);
       background: var(--paper);
     }
 
-    /* Set document-wide color, text rhythm, and a minimum viewport supported by the layout. */
     body {
       min-width: 320px;
       margin: 0;
       background-color: var(--paper);
-      background-image: var(--page-pattern);
-      background-repeat: no-repeat;
-      background-position: center center;
-      background-size: cover;
-      background-attachment: fixed;
       color: var(--ink);
+      font-family: var(--font-body);
       font-size: 1rem;
-      line-height: 1.55;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
-    }
-
-    /* Form controls inherit the same bundled typeface as the rest of the page. */
-    body,
-    button,
-    select {
-      font-family: "Space Grotesk", "Trebuchet MS", sans-serif;
+      text-rendering: optimizeLegibility;
     }
 
     a {
       color: inherit;
     }
 
-    button,
-    select {
+    button {
       font: inherit;
     }
 
-    /* Preserve a prominent keyboard focus indicator on links and interactive controls. */
     button:focus-visible,
-    a:focus-visible,
-    select:focus-visible,
-    summary:focus-visible {
-      outline: 3px solid var(--accent);
+    a:focus-visible {
+      outline: 2px solid var(--ink);
       outline-offset: 4px;
     }
 
@@ -245,21 +119,13 @@
       transform: translateY(-160%);
       border-radius: var(--radius-sm);
       background: var(--ink);
-      color: var(--white);
+      color: var(--paper);
       font-weight: 600;
       text-decoration: none;
     }
 
-    /* Bring the skip link into view when a keyboard user tabs to it. */
     .skip-link:focus {
       transform: translateY(0);
-    }
-
-    /* Keep the sideways grain in the full-width footer only; the CTA stays untextured. */
-    .site-footer {
-      background-image: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
-      background-repeat: no-repeat;
-      background-size: cover;
     }
 
     /* Sticky navigation remains available while visitors move between sections. */
@@ -268,42 +134,21 @@
       z-index: 20;
       top: 0;
       min-height: var(--header-height);
-      isolation: isolate;
-      border-bottom: 1px solid color-mix(in oklab, var(--line) 75%, transparent);
+      border-bottom: 1px solid var(--line);
       background-color: var(--paper);
       transition: min-height 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 320ms ease, border-color 320ms ease, box-shadow 320ms ease;
     }
 
-    /* Paint the same grain texture as a separate layer so it can fade with the glass effect. */
-    .site-header::before {
-      content: "";
-      position: absolute;
-      inset: 0;
-      z-index: -1;
-      background-image: linear-gradient(var(--pattern-overlay), var(--pattern-overlay)), var(--grain-pattern);
-      background-repeat: no-repeat;
-      background-position: center center;
-      background-size: cover;
-      pointer-events: none;
-      transition: opacity 320ms ease;
-    }
-
-    /* After scrolling: shrink a little and use a translucent, blurred glass surface. */
+    /* After scrolling: shrink a little and use a soft, glassy paper surface. */
     .site-header.is-scrolled {
       min-height: var(--header-height-compact);
-      border-bottom-color: color-mix(in oklab, var(--line) 50%, transparent);
-      background-color: color-mix(in oklab, var(--paper) 72%, transparent);
-      box-shadow: 0 0.5rem 1.25rem oklch(0% 0 0 / 0.1), inset 0 1px 0 oklch(100% 0 0 / 0.18);
+      border-bottom-color: rgb(20 19 17 / 0.08);
+      background-color: rgb(250 248 243 / 0.72);
+      box-shadow: 0 0.5rem 1.25rem rgb(20 19 17 / 0.06), inset 0 1px 0 rgb(255 255 255 / 0.5);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
       backdrop-filter: blur(20px) saturate(180%);
     }
 
-    /* Keep the texture visible through the glass, just fainter. */
-    .site-header.is-scrolled::before {
-      opacity: 0.32;
-    }
-
-    /* Center header content to the same maximum width used by the main sections. */
     .header-inner {
       width: min(calc(100% - 3rem), var(--content-width));
       min-height: var(--header-height);
@@ -319,7 +164,6 @@
       min-height: var(--header-height-compact);
     }
 
-    /* Use a text wordmark for Nathan’s name and role; no unverified logo is introduced. */
     .wordmark {
       display: inline-flex;
       min-height: 44px;
@@ -329,37 +173,39 @@
     }
 
     .wordmark__name {
-      font-size: 1.05rem;
-      font-weight: 700;
-      letter-spacing: -0.06em;
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
 
     .wordmark__role {
       padding-left: var(--space-3);
       border-left: 1px solid var(--line);
       color: var(--ink-soft);
-      font-size: 0.72rem;
+      font-size: 0.68rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
     }
 
-    /* Keep the primary in-page destinations in one compact, horizontally aligned row. */
     .site-nav {
       display: flex;
       align-items: center;
-      gap: clamp(0.75rem, 2.2vw, 2rem);
+      gap: clamp(0.9rem, 2.4vw, 2.25rem);
     }
 
-    /* Give each navigation link a comfortable target and a quiet default color. */
     .site-nav a {
       display: inline-flex;
       min-height: 44px;
       align-items: center;
+      gap: var(--space-2);
       color: var(--ink-soft);
-      font-size: 0.95rem;
-      font-weight: 500;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
       text-decoration: none;
+      text-transform: uppercase;
       transition: color 180ms ease;
     }
 
@@ -368,15 +214,15 @@
       color: var(--ink);
     }
 
-    .site-nav .nav-contact {
-      gap: var(--space-2);
-      color: var(--ink);
-      font-weight: 700;
+    .site-nav a[aria-current="location"] {
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.45em;
     }
 
     .site-nav .nav-contact svg {
-      width: 1rem;
-      height: 1rem;
+      width: 0.85rem;
+      height: 0.85rem;
       transition: transform 180ms ease;
     }
 
@@ -384,187 +230,218 @@
       transform: translate(2px, -2px);
     }
 
-    /* Saved theme control; with no saved choice, the page follows the system preference. */
-    .theme-toggle {
-      display: grid;
-      width: 44px;
-      height: 44px;
-      flex: 0 0 auto;
-      place-items: center;
-      border: 1px solid var(--line);
-      border-radius: 50%;
-      background: color-mix(in oklab, var(--paper) 72%, transparent);
-      color: var(--ink);
-      cursor: pointer;
-      transition: transform 180ms ease, background-color 180ms ease, border-color 180ms ease;
-    }
-
-    .theme-toggle:hover {
-      transform: translateY(-1px);
-      border-color: var(--accent);
-      background: var(--paper-raised);
-    }
-
-    .theme-toggle svg {
-      width: 1.2rem;
-      height: 1.2rem;
-    }
-
-    .theme-toggle__icon--sun {
-      display: none;
-    }
-
-    /* Hero introduces Nathan, his social links, and a vertical media placeholder. */
+    /* Hero: big editorial title on the left, a small polaroid stack on the right. */
     .hero {
       display: grid;
-      /* Use most of a desktop viewport without forcing a fixed height on short screens. */
-      min-height: min(52rem, calc(100svh - var(--header-height)));
+      min-height: min(46rem, calc(100svh - var(--header-height)));
       align-items: center;
-      padding: clamp(3rem, 7vw, 6rem) max(1.5rem, calc((100% - var(--content-width)) / 2));
+      padding: clamp(3rem, 6vw, 5rem) max(1.5rem, calc((100% - var(--content-width)) / 2));
       overflow: hidden;
     }
 
-    /* Allocate more room to copy and keep the 9:16 media frame in its own column. */
     .hero__grid {
       width: 100%;
       max-width: var(--content-width);
       margin-inline: auto;
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(17rem, 0.78fr);
+      grid-template-columns: minmax(0, 1.1fr) minmax(17rem, 0.9fr);
       align-items: center;
-      gap: clamp(2.5rem, 8vw, 8rem);
+      gap: clamp(2.5rem, 6vw, 6rem);
     }
 
-    /* Allow both hero columns to shrink without text or media forcing overflow. */
     .hero__copy,
     .hero__media {
       min-width: 0;
     }
 
-    /* Reuse one small uppercase label style for the dialog kicker and section markers. */
-    .eyebrow,
-    .section-index,
-    .frame-tag,
-    .route-label,
-    .meta-label {
-      font-size: 0.8rem;
+    .hero__eyebrow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-3);
+      margin: 0 0 var(--space-6);
+      color: var(--ink-soft);
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.12em;
-      line-height: 1.3;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
     }
 
-    .eyebrow {
-      display: flex;
-      align-items: center;
-      gap: var(--space-3);
-      margin: 0 0 var(--space-8);
-      color: var(--ink-soft);
+    .hero__eyebrow::before {
+      content: "";
+      width: 2rem;
+      height: 1px;
+      background: var(--ink);
     }
 
-    /* Small accent dot provides a visual cue without adding decorative text to the reading order. */
-    .eyebrow__mark {
-      width: 0.65rem;
-      height: 0.65rem;
-      flex: 0 0 auto;
-      border-radius: 50%;
-      background: var(--accent);
-    }
-
-    /* Fluid display typography makes the creator name the strongest element in the hero. */
     .hero h1 {
-      max-width: 9ch;
       margin: 0;
-      font-size: clamp(5rem, 11.2vw, 10.5rem);
-      font-weight: 600;
-      letter-spacing: -0.095em;
-      line-height: 0.8;
-      text-wrap: balance;
+      font-weight: 500;
+      line-height: 0.92;
     }
 
-    /* Put the surname on its own measured line; JavaScript uses it to size the social row. */
-    .hero h1 span {
+    .hero__name-script {
       display: block;
-      width: fit-content;
-      padding-bottom: 0.12em;
-      color: var(--accent);
+      margin-bottom: 0.1em;
+      font-family: var(--font-display);
+      font-size: clamp(3rem, 7vw, 5.75rem);
+      font-style: italic;
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1;
     }
 
-    /* JS matches the surname width; flex-start makes the adjustable gap exact, and the pill fills spare room. */
-    .hero-socials {
+    .hero__name-display {
+      display: block;
+      font-family: var(--font-display);
+      font-size: clamp(3.4rem, 8.4vw, 7.25rem);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 0.95;
+      text-transform: uppercase;
+    }
+
+    .hero__role {
+      max-width: 30rem;
+      margin: var(--space-8) 0 0;
+      font-size: clamp(1.1rem, 1.7vw, 1.3rem);
+      font-weight: 500;
+      line-height: 1.45;
+      text-wrap: pretty;
+    }
+
+    .hero__note {
+      max-width: 30rem;
+      margin: var(--space-2) 0 0;
+      color: var(--ink-soft);
+      font-size: 1rem;
+      text-wrap: pretty;
+    }
+
+    .hero__actions {
       display: flex;
-      width: fit-content;
-      max-width: 100%;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: flex-start;
-      gap: var(--hero-social-gap);
-      margin-top: 0.3rem;
+      gap: var(--space-3) var(--space-6);
+      margin-top: var(--space-8);
     }
 
-    /* Make each social target easy to tap while keeping the icon itself visually compact. */
-    .hero-social-link {
+    .button {
       display: inline-flex;
-      min-width: var(--hero-social-hit-size);
-      min-height: var(--hero-social-hit-size);
-      flex: 0 0 auto;
+      min-height: 3.2rem;
       align-items: center;
       justify-content: center;
-      color: var(--hero-social-ink);
+      gap: var(--space-3);
+      padding: 0.8rem 1.4rem;
+      border: 1px solid var(--ink);
+      border-radius: var(--radius-pill);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.95rem;
+      font-weight: 600;
+      line-height: 1.2;
       text-decoration: none;
+      transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
+    }
+
+    .button svg {
+      width: 1.05rem;
+      height: 1.05rem;
+      flex: 0 0 auto;
       transition: transform 180ms ease;
     }
 
-    /* A shared icon height plus per-platform widths keeps each glyph independently adjustable. */
+    .button:hover {
+      transform: translateY(-2px);
+      background: #2a2723;
+      border-color: #2a2723;
+      box-shadow: var(--shadow-lift);
+    }
+
+    .button:hover svg {
+      transform: translateX(3px);
+    }
+
+    .text-link {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      gap: var(--space-2);
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.24em;
+      transition: opacity 180ms ease;
+    }
+
+    .text-link:hover {
+      opacity: 0.65;
+    }
+
+    .text-link svg {
+      width: 1rem;
+      height: 1rem;
+    }
+
+    /* Social row: two quiet icon links and one solid email pill. */
+    .hero-socials {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-2);
+      margin-top: var(--space-6);
+    }
+
+    .hero-social-link {
+      display: inline-flex;
+      width: 2.75rem;
+      height: 2.75rem;
+      align-items: center;
+      justify-content: center;
+      color: var(--ink);
+      text-decoration: none;
+      transition: transform 180ms ease, opacity 180ms ease;
+    }
+
     .hero-social-link svg {
-      width: var(--hero-social-icon-size);
-      height: var(--hero-social-icon-size);
+      width: 1.35rem;
+      height: 1.35rem;
       flex: 0 0 auto;
     }
 
-    .hero-social-link[data-social-link="tiktok"] svg {
-      width: var(--hero-tiktok-icon-width);
-    }
-
-    .hero-social-link[data-social-link="instagram"] svg {
-      width: var(--hero-instagram-icon-width);
-    }
-
     .hero-social-link:hover:not([data-link-state="inactive"]) {
-      transform: translateY(-1px);
+      transform: translateY(-2px);
     }
 
-    .hero-social-link:active:not([data-link-state="inactive"]) {
-      transform: translateY(0);
-    }
-
-    /* Inactive anchors have no destination; suppress pointer activation as a second guard. */
     .hero-social-link[data-link-state="inactive"] {
       cursor: default;
       pointer-events: none;
     }
 
-    /* Fit the pill to the measured name width, but never break the email address inside it. */
     .hero-social-link--email {
-      width: var(--hero-email-width);
-      min-width: max-content;
+      width: auto;
       max-width: 100%;
-      flex: 1 1 var(--hero-email-width);
-      gap: 0.15rem;
-      padding: var(--hero-email-padding);
-      border: var(--hero-email-border-width) solid var(--hero-social-ink);
+      gap: 0.3rem;
+      padding: 0.65rem 1.1rem;
       border-radius: var(--radius-pill);
-      background: transparent;
-      color: var(--hero-social-ink);
-      font-size: var(--hero-email-font-size);
+      background: var(--ink);
+      color: var(--paper);
+      font-size: 0.85rem;
       font-weight: 600;
-      letter-spacing: -0.035em;
+      letter-spacing: -0.01em;
       line-height: 1.1;
-      text-align: center;
-      white-space: normal;
     }
 
-    /* Keep the address and arrow on one line; the pills size to fit the configured email. */
+    .hero-social-link--email:hover:not([data-link-state="inactive"]) {
+      background: #2a2723;
+    }
+
+    .hero-social-link--email[data-link-state="inactive"] {
+      background: var(--line);
+      color: var(--ink-soft);
+    }
+
     .email-link__address {
       min-width: 0;
       white-space: nowrap;
@@ -574,277 +451,159 @@
       flex: 0 0 auto;
     }
 
-    /* One concise supporting line states the service for brand teams and producers. */
-    .hero__role {
-      max-width: 31rem;
-      margin: var(--space-6) 0 0;
-      font-size: clamp(1.2rem, 2vw, 1.55rem);
-      font-weight: 500;
-      letter-spacing: -0.035em;
-      line-height: 1.32;
-      text-wrap: pretty;
-    }
-
-    /* A short editorial note remains secondary to the name and main role. */
-    .hero__note {
-      max-width: 30rem;
-      margin: var(--space-3) 0 0;
-      color: var(--ink-soft);
-      font-size: 0.95rem;
-      text-wrap: pretty;
-    }
-
-    /* Group the two in-page calls to action and allow them to wrap when space is limited. */
-    .hero__actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: var(--space-4) var(--space-6);
-      margin-top: var(--space-8);
-    }
-
-    /* Shared primary action style includes a minimum target size and hover/active feedback. */
-    .button {
-      display: inline-flex;
-      min-height: 3.25rem;
-      align-items: center;
-      justify-content: center;
-      gap: var(--space-3);
-      padding: 0.8rem 1.25rem;
-      border: 1px solid transparent;
-      border-radius: var(--radius-pill);
-      background: var(--accent);
-      color: var(--white);
-      font-size: 1rem;
-      font-weight: 600;
-      line-height: 1.2;
-      text-decoration: none;
-      transition: transform 180ms ease, background-color 180ms ease, box-shadow 180ms ease;
-    }
-
-    .button svg {
-      width: 1.1rem;
-      height: 1.1rem;
-      flex: 0 0 auto;
-      transition: transform 180ms ease;
-    }
-
-    .button:hover:not(:disabled) {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-soft);
-    }
-
-    .button:hover:not(:disabled) svg {
-      transform: translateX(3px);
-    }
-
-    .button:active:not(:disabled) {
-      transform: translateY(0);
-      box-shadow: none;
-    }
-
-    /* Disabled actions remain legible but visually inactive until a destination is available. */
-    .button:disabled {
-      border-color: color-mix(in oklab, var(--line) 55%, transparent);
-      background: color-mix(in oklab, var(--paper-raised) 70%, var(--ink));
-      color: color-mix(in oklab, var(--white) 76%, var(--ink));
-      cursor: not-allowed;
-      box-shadow: none;
-    }
-
-    /* Secondary action uses an underline and its own comfortable minimum tap height. */
-    .text-link {
-      display: inline-flex;
-      min-height: 44px;
-      align-items: center;
-      gap: var(--space-2);
-      font-weight: 600;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.22em;
-      transition: color 180ms ease;
-    }
-
-    .text-link:hover {
-      color: var(--accent);
-    }
-
-    .text-link svg {
-      width: 1rem;
-      height: 1rem;
-    }
-
-    /* Constrain the portrait media width and align it opposite the hero copy. */
-    .hero__media {
-      width: min(100%, 25rem);
-      margin: 0;
-      justify-self: end;
-    }
-
-    /* Neutral stripes clearly mark replaceable media instead of implying a real photo or result. */
-    .media-placeholder {
+    /* Polaroid frames echo the scrapbook references while clearly marking empty media slots. */
+    .polaroid-stack {
       position: relative;
-      display: flex;
-      aspect-ratio: 9 / 16;
-      flex-direction: column;
-      justify-content: space-between;
-      overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: repeating-linear-gradient(135deg, var(--paper-raised) 0 0.7rem, var(--paper) 0.7rem 1.4rem);
-      color: var(--ink);
+      width: min(100%, 30rem);
+      aspect-ratio: 1 / 1.08;
+      margin: 0 auto;
     }
 
-    /* Corner brackets decorate the frame without adding extra elements to the HTML. */
-    .media-placeholder::before,
-    .media-placeholder::after {
+    .polaroid {
       position: absolute;
-      width: 1.2rem;
-      height: 1.2rem;
-      border-color: var(--accent);
-      content: "";
-      opacity: 0.8;
-    }
-
-    .media-placeholder::before {
-      top: 1rem;
-      left: 1rem;
-      border-top: 2px solid var(--accent);
-      border-left: 2px solid var(--accent);
-    }
-
-    .media-placeholder::after {
-      right: 1rem;
-      bottom: 1rem;
-      border-right: 2px solid var(--accent);
-      border-bottom: 2px solid var(--accent);
-    }
-
-    /* Keep inset spacing inside the portrait frame responsive to viewport width. */
-    .hero-placeholder {
-      padding: clamp(1.25rem, 2.7vw, 2rem);
-    }
-
-    /* Label the aspect ratio of the placeholder so the intended asset dimensions are clear. */
-    .frame-tag {
-      position: relative;
-      z-index: 1;
-      display: inline-flex;
-      width: fit-content;
-      align-items: center;
-      gap: var(--space-2);
-      padding: 0.55rem 0.75rem;
+      margin: 0;
+      padding: 0.7rem 0.7rem 0;
       border: 1px solid var(--line);
-      border-radius: var(--radius-pill);
-      background: color-mix(in oklab, var(--paper) 88%, transparent);
-      font-size: 0.72rem;
-      letter-spacing: 0.09em;
+      background: var(--card);
+      box-shadow: var(--shadow-card);
     }
 
-    /* Center a readable replacement note over the patterned media background. */
-    .hero-placeholder__center {
+    .polaroid__image {
       position: relative;
-      z-index: 1;
-      align-self: center;
-      max-width: 13rem;
-      padding: var(--space-6);
-      border: 1px solid color-mix(in oklab, var(--line) 80%, transparent);
-      border-radius: var(--radius-md);
-      background: color-mix(in oklab, var(--paper) 88%, transparent);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      background: repeating-linear-gradient(135deg, var(--paper-soft) 0 0.7rem, var(--paper) 0.7rem 1.4rem);
+      color: var(--ink-soft);
       text-align: center;
     }
 
-    .hero-placeholder__center strong {
+    .polaroid__label {
       display: block;
-      font-size: clamp(1.35rem, 3vw, 2rem);
-      letter-spacing: -0.065em;
-      line-height: 1.05;
+      padding: 0.55rem 0.25rem 0.65rem;
+      font-family: var(--font-hand);
+      font-size: 1.25rem;
+      font-weight: 500;
+      line-height: 1.1;
+      text-align: center;
     }
 
-    .hero-placeholder__center span {
+    /* Two small tilted photos sit behind the main portrait frame. */
+    .polaroid--back-a {
+      top: 0;
+      right: 0;
+      width: 40%;
+      padding-bottom: 0.7rem;
+      transform: rotate(8deg);
+    }
+
+    .polaroid--back-a .polaroid__image {
+      aspect-ratio: 3 / 4;
+    }
+
+    .polaroid--back-b {
+      bottom: 0;
+      left: 0;
+      width: 36%;
+      padding-bottom: 0.7rem;
+      transform: rotate(-8deg);
+    }
+
+    .polaroid--back-b .polaroid__image {
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Main portrait slot uses the intended 9:16 vertical shape. */
+    .polaroid--front {
+      top: 50%;
+      left: 50%;
+      width: 52%;
+      padding: 0.8rem 0.8rem 0;
+      transform: translate(-50%, -50%) rotate(-3deg);
+      box-shadow: var(--shadow-lift);
+    }
+
+    .polaroid--front .polaroid__image {
+      aspect-ratio: 9 / 16;
+      padding: 1rem;
+    }
+
+    .polaroid__center strong {
       display: block;
-      margin-top: var(--space-3);
-      color: var(--ink-soft);
-      font-size: 0.85rem;
-      line-height: 1.45;
+      font-family: var(--font-display);
+      font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      line-height: 1.1;
     }
 
-    /* Pair the replacement reminder with the expected vertical-video dimensions. */
-    .hero-placeholder__foot {
-      position: relative;
-      z-index: 1;
-      display: flex;
-      align-items: end;
-      justify-content: space-between;
-      gap: var(--space-4);
-    }
-
-    .hero-placeholder__foot span {
-      color: var(--ink-soft);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.08em;
+    .polaroid__center span {
+      display: block;
+      margin-top: var(--space-2);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
     }
 
-    /* Optional caption styling for guidance placed beneath the hero media frame. */
-    .hero__media figcaption {
-      margin-top: var(--space-3);
-      color: var(--ink-soft);
-      font-size: 0.9rem;
-      text-wrap: pretty;
-    }
-
-    /* Apply shared responsive gutters and vertical breathing room to each main section. */
+    /* Shared section rhythm. */
     .section {
-      padding: clamp(4.5rem, 9vw, 8rem) max(1.5rem, calc((100% - var(--content-width)) / 2));
+      padding: clamp(4.5rem, 9vw, 7.5rem) max(1.5rem, calc((100% - var(--content-width)) / 2));
     }
 
-    /* Light mode raises Work; dark mode lets the shared texture show behind the grid. */
-    .section--work {
-      background: var(--work-surface);
+    .section--soft {
+      background: var(--paper-soft);
     }
 
-    /* Keep section contents centered within the global maximum width. */
+    .section + .section {
+      border-top: 1px solid var(--line);
+    }
+
     .section__inner {
       width: 100%;
       max-width: var(--content-width);
       margin-inline: auto;
     }
 
-    /* Repeated numbered divider gives Work, About, and Contact a simple visual sequence. */
-    .section-index {
+    .section-head {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
+      align-items: end;
       justify-content: space-between;
-      gap: var(--space-4);
-      padding-top: var(--space-4);
-      border-top: 1px solid var(--line);
+      gap: var(--space-4) var(--space-8);
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
+    }
+
+    .section-label {
+      display: block;
+      margin: 0 0 0.35rem;
       color: var(--ink-soft);
+      font-family: var(--font-hand);
+      font-size: 1.6rem;
+      line-height: 1;
     }
 
-    .section-index strong {
-      color: var(--accent);
-      font-weight: 700;
-    }
-
-    /* Leave deliberate space between each section marker and its large heading. */
-    .section-heading-row {
-      margin: clamp(2.5rem, 5vw, 4.5rem) 0 var(--space-8);
-    }
-
-    /* Shared display type keeps the major section headings visually related. */
-    .section-heading-row h2,
-    .about__title,
-    .contact__title {
+    .section-title {
       margin: 0;
-      font-size: clamp(3.5rem, 8vw, 7.5rem);
-      font-weight: 600;
-      letter-spacing: -0.085em;
-      line-height: 0.88;
-      text-wrap: balance;
+      font-family: var(--font-display);
+      font-size: clamp(2.6rem, 6vw, 4.75rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 1;
     }
 
-    /* Desktop lays the placeholders out five across in three rows (15 slots); media queries step down to three, then two columns. */
+    .section-title em {
+      font-weight: 400;
+    }
+
+    .section-note {
+      max-width: 22rem;
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      text-wrap: pretty;
+    }
+
+    /* Work: desktop lays the placeholders out five across in three rows (15 slots). */
     .work-grid {
       display: grid;
       grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -854,6 +613,16 @@
 
     .work-card {
       min-width: 0;
+      padding: 0.45rem 0.45rem 0;
+      border: 1px solid var(--line);
+      background: var(--card);
+      box-shadow: var(--shadow-card);
+      transition: transform 220ms ease, box-shadow 220ms ease;
+    }
+
+    .work-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-lift);
     }
 
     /* Each work preview is a real button, so it supports keyboard and assistive-tech activation. */
@@ -868,75 +637,65 @@
       cursor: pointer;
     }
 
-    /* Reserve vertical-video proportions while clips are still represented by placeholders. */
+    .work-card__trigger:focus-visible {
+      outline: none;
+    }
+
+    .work-card__trigger:focus-visible .work-card__media {
+      outline: 2px solid var(--ink);
+      outline-offset: 3px;
+    }
+
     .work-card__media {
       position: relative;
-      display: block;
+      display: grid;
       aspect-ratio: 9 / 16;
+      place-items: center;
       overflow: hidden;
-      border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: repeating-linear-gradient(135deg, var(--paper) 0 0.65rem, var(--paper-raised) 0.65rem 1.3rem);
-      transition: transform 220ms ease, border-color 220ms ease, box-shadow 220ms ease;
+      background: repeating-linear-gradient(135deg, var(--paper-soft) 0 0.6rem, var(--paper) 0.6rem 1.2rem);
+      color: var(--ink-soft);
     }
 
-    /* Give the middle row a complementary pattern without inventing project artwork. */
+    /* Row 2 uses the diagonal placeholder pattern and row 3 shifts it the other way. */
     .work-card:nth-child(n + 6):nth-child(-n + 10) .work-card__media {
-      background: repeating-linear-gradient(45deg, var(--paper-deep) 0 0.6rem, var(--paper) 0.6rem 1.2rem);
+      background: repeating-linear-gradient(45deg, var(--paper-soft) 0 0.6rem, var(--paper) 0.6rem 1.2rem);
     }
 
-    /* Tint the last row with the current accent so the placeholders remain distinct. */
     .work-card:nth-child(n + 11) .work-card__media {
-      background: repeating-linear-gradient(135deg, var(--accent-soft) 0 0.65rem, var(--paper) 0.65rem 1.3rem);
+      background: repeating-linear-gradient(135deg, var(--paper) 0 0.45rem, var(--paper-soft) 0.45rem 0.9rem);
     }
 
-    /* Hover raises a card and highlights its border to preview the button interaction. */
-    .work-card:hover .work-card__media {
-      transform: translateY(-4px);
-      border-color: var(--accent);
-      box-shadow: var(--shadow-soft);
+    .work-card:hover .work-card__play {
+      background: var(--ink);
+      color: var(--paper);
+      transform: scale(1.08);
     }
 
-    .work-card__trigger:active .work-card__media {
-      transform: translateY(-1px);
-      box-shadow: none;
-    }
-
-    /* Small pill identifies the frame as an empty vertical-video slot. */
     .work-card__tag {
       position: absolute;
       top: 0.55rem;
       left: 0.55rem;
       padding: 0.25rem 0.5rem;
-      border: 1px solid color-mix(in oklab, var(--line) 90%, transparent);
+      border: 1px solid var(--line);
       border-radius: var(--radius-pill);
-      background: color-mix(in oklab, var(--paper) 92%, transparent);
+      background: rgb(255 255 255 / 0.88);
       color: var(--ink);
-      font-size: 0.625rem;
+      font-size: 0.6rem;
       font-weight: 600;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
     }
 
-    /* Centered play affordance signals that activating a slot opens its preview dialog. */
     .work-card__play {
-      position: absolute;
-      top: 50%;
-      left: 50%;
       display: grid;
       width: 2.35rem;
       height: 2.35rem;
       place-items: center;
-      transform: translate(-50%, -50%);
-      border: 1px solid color-mix(in oklab, var(--accent) 50%, white);
+      border: 1px solid var(--ink);
       border-radius: 50%;
-      background: var(--accent);
-      color: var(--white);
-      transition: transform 180ms ease;
-    }
-
-    .work-card:hover .work-card__play {
-      transform: translate(-50%, -50%) scale(1.08);
+      background: var(--card);
+      color: var(--ink);
+      transition: transform 180ms ease, background-color 180ms ease, color 180ms ease;
     }
 
     .work-card__play svg {
@@ -945,39 +704,36 @@
       margin-left: 0.1rem;
     }
 
-    /* Corner number labels each placeholder without competing with its title. */
     .work-card__number {
       position: absolute;
-      right: 0.6rem;
-      bottom: 0.55rem;
-      color: color-mix(in oklab, var(--ink) 64%, transparent);
-      font-size: 1.5rem;
-      font-weight: 600;
-      letter-spacing: -0.07em;
+      right: 0.55rem;
+      bottom: 0.45rem;
+      font-family: var(--font-display);
+      font-size: 1.4rem;
+      font-style: italic;
       line-height: 1;
     }
 
-    /* Align project title/details against a small arrow beneath each media frame. */
     .work-card__caption {
       display: flex;
       align-items: flex-start;
       justify-content: space-between;
       gap: var(--space-2);
-      padding: 0.65rem 0 0;
+      padding: 0.6rem 0.2rem 0.75rem;
     }
 
     .work-card__caption h3 {
       margin: 0;
+      font-family: var(--font-display);
       font-size: 0.95rem;
-      font-weight: 600;
-      letter-spacing: -0.03em;
-      line-height: 1.25;
+      font-weight: 500;
+      line-height: 1.2;
     }
 
     .work-card__caption p {
-      margin: 0.2rem 0 0;
+      margin: 0.15rem 0 0;
       color: var(--ink-soft);
-      font-size: 0.8rem;
+      font-size: 0.72rem;
       line-height: 1.35;
     }
 
@@ -985,215 +741,32 @@
       width: 0.9rem;
       height: 0.9rem;
       flex: 0 0 auto;
-      margin-top: 0.15rem;
+      margin-top: 0.1rem;
       color: var(--ink-soft);
       transition: transform 180ms ease, color 180ms ease;
     }
 
     .work-card:hover .work-card__arrow {
       transform: translate(2px, -2px);
-      color: var(--accent);
-    }
-
-    /* Light mode returns About to base paper; dark mode keeps the page texture continuous. */
-    .section--about {
-      background: var(--about-surface);
-    }
-
-    /* On wide screens, separate the large About heading from the explanatory copy. */
-    .about-layout {
-      display: grid;
-      grid-template-columns: minmax(13rem, 0.7fr) minmax(0, 1.3fr);
-      gap: clamp(2.5rem, 8vw, 8rem);
-      margin-top: clamp(3rem, 6vw, 5.5rem);
-    }
-
-    /* Accent the second line of About and Contact headings using the same palette token. */
-    .about__title span,
-    .contact__title span {
-      color: var(--accent);
-    }
-
-    .about__body {
-      min-width: 0;
-    }
-
-    /* Lead paragraph is larger than metadata but still constrained for readable line lengths. */
-    .about__lead {
-      max-width: 40rem;
-      margin: 0;
-      font-size: clamp(1.25rem, 2vw, 1.75rem);
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      line-height: 1.28;
-      text-wrap: pretty;
-    }
-
-    /* Arrange editable profile facts as a definition list with clear column dividers. */
-    .about-meta {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      margin: clamp(2rem, 4vw, 3rem) 0 0;
-      border-top: 1px solid var(--line);
-    }
-
-    .about-meta__item {
-      min-width: 0;
-      padding: var(--space-4) var(--space-4) 0 0;
-    }
-
-    /* Add a divider between adjacent facts without placing a border around the first item. */
-    .about-meta__item + .about-meta__item {
-      padding-left: var(--space-4);
-      border-left: 1px solid var(--line);
-    }
-
-    .about-meta dt {
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 0.8rem;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
-
-    .about-meta dd {
-      margin: var(--space-2) 0 0;
-      font-size: 1rem;
-      font-weight: 500;
-    }
-
-    /* Light mode uses a dark closing panel; dark mode uses its animated wave background. */
-    .section--contact {
-      position: relative;
-      isolation: isolate;
-      background: var(--contact-surface);
-      color: var(--contact-text);
-    }
-
-    /* Repeat the mirrored 2x2 tile at its native size to fill Contact without enlarging the artwork. */
-    .section--contact::before {
-      content: "";
-      position: absolute;
-      z-index: -1;
-      inset: 0;
-      background-color: oklch(0% 0 0);
-      background-image: var(--contact-wave-background);
-      background-position: center center;
-      background-repeat: repeat;
-      background-size: 896px 896px;
-      pointer-events: none;
-    }
-
-    /* Recolor the numbered divider for contrast on the dark contact background. */
-    .section--contact .section-index {
-      border-color: color-mix(in oklab, var(--contact-text) 25%, transparent);
-      color: color-mix(in oklab, var(--contact-text) 72%, var(--contact-bg));
-    }
-
-    .section--contact .section-index strong {
-      color: color-mix(in oklab, var(--accent) 75%, var(--contact-text));
-    }
-
-    /* Balance the large invitation against a compact contact card on wide screens. */
-    .contact-layout {
-      display: grid;
-      grid-template-columns: minmax(0, 1.1fr) minmax(17rem, 0.65fr);
-      align-items: end;
-      gap: clamp(2.5rem, 8vw, 8rem);
-      margin-top: clamp(3rem, 7vw, 6rem);
-    }
-
-    /* Bound the final headline so it does not crowd the contact card. */
-    .contact__title {
-      max-width: 9ch;
-      font-size: clamp(3.75rem, 9vw, 8.5rem);
-    }
-
-    .contact__title span {
-      color: color-mix(in oklab, var(--accent) 72%, var(--contact-text));
-    }
-
-    /* Separate the direct contact route from the background with a subtle outlined panel. */
-    .contact-route {
-      padding: clamp(1.25rem, 3vw, 2rem);
-      border: 1px solid color-mix(in oklab, var(--contact-text) 28%, transparent);
-      border-radius: var(--radius-md);
-      background: color-mix(in oklab, var(--contact-text) 5%, var(--contact-bg));
-    }
-
-    /* Label the contact method without displaying an unverified address. */
-    .route-label {
-      margin: 0;
-      color: color-mix(in oklab, var(--contact-text) 66%, var(--contact-bg));
-    }
-
-    /* The closing email action uses the same configured address as the hero pill. */
-    .contact-email-link {
-      display: inline-flex;
-      max-width: 100%;
-      min-height: 44px;
-      align-items: center;
-      gap: 0.25rem;
-      margin-top: var(--space-4);
-      color: var(--contact-text);
-      font-size: clamp(1.05rem, 2.15vw, 1.6rem);
-      font-weight: 600;
-      letter-spacing: -0.04em;
-      text-decoration-thickness: 1px;
-      text-underline-offset: 0.22em;
-      transition: color 180ms ease, transform 180ms ease;
-    }
-
-    .contact-email-link:hover:not([data-link-state="inactive"]) {
-      transform: translateX(2px);
-      color: var(--contact-hover);
-    }
-
-    /* Keep the closing action inert until a real email address is configured. */
-    .contact-email-link[data-link-state="inactive"] {
-      color: color-mix(in oklab, var(--contact-text) 78%, var(--contact-bg));
-      cursor: default;
-      pointer-events: none;
-      text-decoration: none;
-    }
-
-    /* Full-width footer shares the rotated grain while its copy aligns to the page content. */
-    .site-footer {
-      width: 100%;
-      margin: 0;
-      padding: var(--space-8) max(1.5rem, calc((100% - var(--content-width)) / 2)) var(--space-12);
-      border-top: 1px solid color-mix(in oklab, var(--line) 72%, transparent);
-      background-position: center center;
-    }
-
-    .footer-copy {
-      margin: 0;
-      color: var(--ink-soft);
-      font-size: 0.9rem;
-    }
-
-    .footer-copy strong {
       color: var(--ink);
-      font-weight: 600;
     }
 
-    /* Use the browser’s native dialog element for a bounded, accessible work lightbox. */
+    /* One native dialog is reused for every work slot preview. */
     .media-dialog {
-      width: min(calc(100% - 2rem), 44rem);
-      max-height: min(90svh, 48rem);
+      width: min(calc(100% - 2rem), 40rem);
+      max-height: min(90svh, 46rem);
       padding: 0;
       overflow: auto;
       border: 1px solid var(--line);
-      border-radius: var(--radius-lg);
-      background: var(--paper);
+      border-radius: var(--radius-md);
+      background: var(--card);
       color: var(--ink);
-      box-shadow: var(--shadow-soft);
+      box-shadow: var(--shadow-lift);
     }
 
-    /* Dim and soften the page behind the open native dialog. */
     .media-dialog::backdrop {
-      background: oklch(18% 0.02 250 / 0.72);
+      background: rgb(20 19 17 / 0.55);
+      -webkit-backdrop-filter: blur(4px);
       backdrop-filter: blur(4px);
     }
 
@@ -1201,7 +774,6 @@
       padding: clamp(1.25rem, 4vw, 2rem);
     }
 
-    /* Keep the dialog title and close action aligned at its top edge. */
     .dialog-topline {
       display: flex;
       align-items: flex-start;
@@ -1209,11 +781,30 @@
       gap: var(--space-4);
     }
 
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-2);
+      margin: 0 0 var(--space-2);
+      color: var(--ink-soft);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .eyebrow__mark {
+      width: 0.45rem;
+      height: 0.45rem;
+      border-radius: 50%;
+      background: var(--ink);
+    }
+
     .dialog-title {
       margin: 0;
-      font-size: clamp(1.5rem, 4vw, 2.25rem);
-      font-weight: 600;
-      letter-spacing: -0.06em;
+      font-family: var(--font-display);
+      font-size: clamp(1.75rem, 4vw, 2.5rem);
+      font-weight: 500;
       line-height: 1.05;
     }
 
@@ -1229,18 +820,17 @@
       background: transparent;
       color: var(--ink);
       cursor: pointer;
-      transition: background-color 180ms ease, color 180ms ease, transform 180ms ease;
+      transition: background-color 180ms ease, color 180ms ease;
     }
 
     .dialog-close:hover {
-      transform: rotate(4deg);
       background: var(--ink);
       color: var(--paper);
     }
 
     .dialog-close svg {
-      width: 1.1rem;
-      height: 1.1rem;
+      width: 1.05rem;
+      height: 1.05rem;
     }
 
     /* Reserve a stable preview area while the real 9:16 clip or thumbnail is absent. */
@@ -1251,28 +841,256 @@
       padding: var(--space-8);
       place-items: center;
       border: 1px solid var(--line);
-      border-radius: var(--radius-md);
-      background: repeating-linear-gradient(135deg, var(--paper-raised) 0 0.75rem, var(--paper) 0.75rem 1.5rem);
+      background: repeating-linear-gradient(135deg, var(--paper-soft) 0 0.7rem, var(--paper) 0.7rem 1.4rem);
       text-align: center;
     }
 
     .dialog-media strong {
       display: block;
-      font-size: clamp(1.25rem, 4vw, 2rem);
-      letter-spacing: -0.055em;
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 4vw, 2rem);
+      font-weight: 500;
     }
 
     .dialog-media p,
     .dialog-description {
-      max-width: 34rem;
+      max-width: 32rem;
       margin: var(--space-3) auto 0;
       color: var(--ink-soft);
-      font-size: 1rem;
+      font-size: 0.95rem;
       text-wrap: pretty;
     }
 
     .dialog-description {
       margin-top: var(--space-4);
+    }
+
+    /* About: title on the left, readable copy and facts on the right. */
+    .about-layout {
+      display: grid;
+      grid-template-columns: minmax(13rem, 0.75fr) minmax(0, 1.25fr);
+      gap: clamp(2.5rem, 7vw, 7rem);
+      align-items: start;
+    }
+
+    .about__body {
+      min-width: 0;
+    }
+
+    .about__lead {
+      max-width: 40rem;
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.2vw, 1.85rem);
+      font-weight: 400;
+      line-height: 1.4;
+      text-wrap: pretty;
+    }
+
+    .about-meta {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      margin: clamp(2rem, 4vw, 3rem) 0 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .about-meta__item {
+      min-width: 0;
+      padding: var(--space-4) var(--space-4) 0 0;
+    }
+
+    .about-meta__item + .about-meta__item {
+      padding-left: var(--space-4);
+      border-left: 1px solid var(--line);
+    }
+
+    .about-meta dt {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .about-meta dd {
+      margin: var(--space-2) 0 0;
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.5;
+    }
+
+    /* Services: a plain numbered list the copy already supports. */
+    .services-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0 clamp(2rem, 5vw, 4rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .service-item {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--space-4);
+      padding: var(--space-6) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .service-item__number {
+      color: var(--ink-soft);
+      font-family: var(--font-display);
+      font-size: 1.1rem;
+      font-style: italic;
+      line-height: 1.5;
+    }
+
+    .service-item h3 {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(1.4rem, 2.2vw, 1.8rem);
+      font-weight: 500;
+      line-height: 1.15;
+    }
+
+    .service-item p {
+      margin: var(--space-2) 0 0;
+      color: var(--ink-soft);
+      font-size: 0.95rem;
+      text-wrap: pretty;
+    }
+
+    /* Contact: a simple closing section, same paper and ink as the rest of the page. */
+    .contact-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(16rem, 0.7fr);
+      align-items: end;
+      gap: clamp(2.5rem, 7vw, 7rem);
+    }
+
+    .contact__title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: clamp(2.8rem, 7vw, 6rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      line-height: 0.98;
+    }
+
+    .contact__title em {
+      display: block;
+      font-weight: 400;
+    }
+
+    .contact-route {
+      padding-top: var(--space-6);
+      border-top: 1px solid var(--ink);
+    }
+
+    .route-label {
+      margin: 0 0 var(--space-2);
+      color: var(--ink-soft);
+      font-family: var(--font-hand);
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    .contact-email-link {
+      display: inline-flex;
+      max-width: 100%;
+      min-height: 44px;
+      align-items: center;
+      gap: 0.3rem;
+      font-family: var(--font-display);
+      font-size: clamp(1.25rem, 2.4vw, 1.75rem);
+      font-weight: 500;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.2em;
+      transition: opacity 180ms ease;
+    }
+
+    .contact-email-link:hover:not([data-link-state="inactive"]) {
+      opacity: 0.65;
+    }
+
+    .contact-email-link[data-link-state="inactive"] {
+      color: var(--ink-soft);
+      cursor: default;
+      pointer-events: none;
+      text-decoration: none;
+    }
+
+    .contact-socials {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-4);
+      margin-top: var(--space-6);
+    }
+
+    .contact-socials a {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.4em;
+      text-transform: uppercase;
+    }
+
+    .contact-socials a[data-link-state="inactive"] {
+      color: var(--ink-soft);
+      pointer-events: none;
+      text-decoration: none;
+    }
+
+    /* Footer: one quiet line under a hairline rule. */
+    .site-footer {
+      width: 100%;
+      margin: 0;
+      padding: var(--space-8) max(1.5rem, calc((100% - var(--content-width)) / 2));
+      border-top: 1px solid var(--line);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3) var(--space-6);
+    }
+
+    .footer-copy {
+      margin: 0;
+      color: var(--ink-soft);
+      font-size: 0.85rem;
+    }
+
+    .footer-copy strong {
+      color: var(--ink);
+      font-family: var(--font-display);
+      font-size: 1rem;
+      font-weight: 500;
+    }
+
+    .footer-top {
+      display: inline-flex;
+      min-height: 44px;
+      align-items: center;
+      color: var(--ink-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+
+    .footer-top:hover {
+      color: var(--ink);
     }
 
     /* Visually hide supplemental labels while leaving them available to screen readers. */
@@ -1287,16 +1105,11 @@
       border: 0;
     }
 
-    /* Tablet breakpoint: tighten the hero columns and reduce the work grid to three columns. */
+    /* Tablet: tighten the hero columns and drop Work to two columns. */
     @media (max-width: 900px) {
-      /* Keep both hero columns usable as the viewport narrows. */
       .hero__grid {
-        grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.72fr);
-        gap: clamp(2rem, 5vw, 4rem);
-      }
-
-      .hero h1 {
-        font-size: clamp(4.6rem, 11vw, 7.5rem);
+        grid-template-columns: minmax(0, 1fr) minmax(15rem, 0.75fr);
+        gap: var(--space-8);
       }
 
       /* Three columns keep the small slots readable on tablets. */
@@ -1304,19 +1117,23 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 1rem 0.85rem;
       }
+
+      .about-layout {
+        grid-template-columns: 1fr;
+        gap: var(--space-8);
+      }
     }
 
-    /* Phone breakpoint: stack content, expand touch-friendly gutters, and simplify the header. */
+    /* Phone: stack sections and simplify the header. */
     @media (max-width: 680px) {
-      /* Shorter sticky header gives the content more vertical room on small screens. */
       :root {
-        --header-height: 4.25rem;
-        --header-height-compact: 3.75rem;
+        --header-height: 4.5rem;
+        --header-height-compact: 3.9rem;
       }
 
       .header-inner {
         width: min(calc(100% - 2rem), var(--content-width));
-        gap: var(--space-4);
+        gap: var(--space-3);
       }
 
       .wordmark {
@@ -1324,21 +1141,20 @@
       }
 
       .wordmark__name {
-        font-size: 0.98rem;
+        font-size: 1.15rem;
       }
 
       .wordmark__role {
-        padding-left: var(--space-2);
-        font-size: 0.62rem;
-        letter-spacing: 0.07em;
+        display: none;
       }
 
       .site-nav {
-        gap: clamp(0.4rem, 2.4vw, 1rem);
+        gap: clamp(0.55rem, 2.6vw, 1rem);
       }
 
       .site-nav a {
-        font-size: 0.85rem;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
       }
 
       .site-nav .nav-contact svg {
@@ -1347,26 +1163,16 @@
 
       .hero {
         min-height: 0;
-        padding: 3rem 1rem 4.5rem;
+        padding: 2.75rem 1rem 4.5rem;
       }
 
-      /* Put hero copy above the portrait frame on phones. */
       .hero__grid {
         grid-template-columns: 1fr;
-        gap: var(--space-8);
+        gap: var(--space-12);
       }
 
-      .hero__copy {
-        padding-top: var(--space-4);
-      }
-
-      .hero__media {
-        width: min(100%, 22rem);
-        justify-self: center;
-      }
-
-      .hero h1 {
-        font-size: clamp(4.6rem, 20vw, 7.25rem);
+      .hero__eyebrow {
+        margin-bottom: var(--space-4);
       }
 
       .hero__role {
@@ -1377,17 +1183,16 @@
         margin-top: var(--space-6);
       }
 
+      .polaroid-stack {
+        width: min(100%, 23rem);
+      }
+
       .section {
-        padding: 4.5rem 1rem;
+        padding: 4rem 1rem;
       }
 
-      .section-heading-row {
-        margin: var(--space-8) 0;
-      }
-
-      .section-heading-row h2,
-      .about__title {
-        font-size: clamp(3.6rem, 16vw, 5.7rem);
+      .section-head {
+        margin-bottom: var(--space-8);
       }
 
       /* Two cards per row keep the small slots readable on phones without a long scroll. */
@@ -1396,21 +1201,6 @@
         gap: 0.85rem 0.65rem;
       }
 
-      .work-card__caption h3 {
-        font-size: 0.95rem;
-      }
-
-      .work-card__caption p {
-        font-size: 0.8rem;
-      }
-
-      .about-layout {
-        grid-template-columns: 1fr;
-        gap: var(--space-8);
-        margin-top: var(--space-8);
-      }
-
-      /* Stack profile facts as label/value rows instead of squeezing three columns. */
       .about-meta {
         grid-template-columns: 1fr;
       }
@@ -1418,79 +1208,52 @@
       .about-meta__item,
       .about-meta__item + .about-meta__item {
         display: grid;
-        grid-template-columns: minmax(7rem, 0.7fr) 1.3fr;
+        grid-template-columns: minmax(6.5rem, 0.6fr) 1.4fr;
         gap: var(--space-4);
         padding: var(--space-3) 0;
-        border: 0;
+        border-left: 0;
         border-bottom: 1px solid var(--line);
-      }
-
-      .about-meta dt {
-        font-size: 0.75rem;
       }
 
       .about-meta dd {
         margin: 0;
-        font-size: 1rem;
       }
 
-      /* Place the contact card beneath its headline on narrow viewports. */
+      .services-list {
+        grid-template-columns: 1fr;
+      }
+
       .contact-layout {
         grid-template-columns: 1fr;
         gap: var(--space-8);
-        margin-top: var(--space-8);
       }
 
-      .contact__title {
-        font-size: clamp(3.8rem, 17vw, 6rem);
-      }
-
-      /* Keep the textured footer full-width with compact mobile content gutters. */
       .site-footer {
-        width: 100%;
-        padding: var(--space-6) 1rem var(--space-8);
+        padding: var(--space-6) 1rem;
       }
     }
 
-    /* Hide the secondary wordmark role on compact phones to leave space for navigation and theme control. */
-    @media (max-width: 440px) {
-      .wordmark__role {
-        display: none;
-      }
-    }
-
-    /* Extra-small phone adjustments reclaim header width and prevent text collisions. */
+    /* Extra-small phones: keep the four nav links on one line. */
     @media (max-width: 380px) {
       .header-inner {
         width: calc(100% - 1.25rem);
       }
 
-      .wordmark__role {
-        display: none;
+      .wordmark__name {
+        font-size: 1rem;
       }
 
       .site-nav {
-        gap: 0.35rem;
+        gap: 0.45rem;
       }
 
       .site-nav a {
-        font-size: 0.82rem;
-      }
-
-      .hero h1 {
-        font-size: clamp(4.15rem, 19vw, 5rem);
-      }
-
-      .hero__actions {
-        gap: var(--space-3);
-      }
-
-      .button {
-        padding-inline: 1rem;
+        font-size: 0.62rem;
+        letter-spacing: 0.06em;
       }
     }
 
-    /* Honor the visitor’s motion preference by disabling nonessential scrolling and transitions. */
+    /* Honor the visitor's motion preference by disabling nonessential scrolling and transitions. */
     @media (prefers-reduced-motion: reduce) {
       *,
       *::before,
@@ -1499,19 +1262,6 @@
         animation-duration: 0.01ms !important;
         animation-iteration-count: 1 !important;
         transition-duration: 0.01ms !important;
-      }
-    }
-
-    /* Use the still from the supplied wave image when motion reduction is requested. */
-    @media (prefers-reduced-motion: reduce) {
-      :root[data-theme="dark"] {
-        --contact-wave-background: url("./assets/images/dark-contact-wave.png");
-      }
-    }
-
-    @media (prefers-reduced-motion: reduce) and (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --contact-wave-background: url("./assets/images/dark-contact-wave.png");
       }
     }
   </style>
@@ -1530,37 +1280,33 @@
       <nav class="site-nav" aria-label="Primary navigation">
         <a href="#work" data-nav-link>Work</a>
         <a href="#about" data-nav-link>About</a>
+        <a href="#services" data-nav-link>Services</a>
         <a class="nav-contact" href="#contact" data-nav-link>
           Contact
           <svg aria-hidden="true" viewBox="0 0 20 20" fill="none">
             <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
           </svg>
         </a>
-        <!-- Saved light/dark choice; with no saved choice, the theme follows the visitor's system setting. -->
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch between light and dark mode" aria-pressed="false" title="Switch between light and dark mode">
-          <svg class="theme-toggle__icon theme-toggle__icon--moon" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-            <path d="M20.2 15.4A8.6 8.6 0 0 1 8.6 3.8 8.6 8.6 0 1 0 20.2 15.4Z" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-          <svg class="theme-toggle__icon theme-toggle__icon--sun" aria-hidden="true" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="1.7"></circle>
-            <path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"></path>
-          </svg>
-        </button>
       </nav>
     </div>
   </header>
 
-  <!-- Main landmark groups the four requested sections and provides the skip-link destination. -->
+  <!-- Main landmark groups the hero and the four sections and provides the skip-link destination. -->
   <main id="main">
-    <!-- Intro section: creator identity, contact shortcuts, service line, and replaceable portrait media. -->
+    <!-- Hero: creator name, role, confirmed niche, social links, and a portrait placeholder. -->
     <section class="hero" id="top" aria-labelledby="hero-title">
       <div class="hero__grid">
         <div class="hero__copy">
-          <!-- The surname has its own ID so JavaScript can match the links row to its rendered width. -->
-          <h1 id="hero-title">Nathan <span id="hero-surname">Dell.</span></h1>
+          <p class="hero__eyebrow">UGC creator · London</p>
+          <h1 id="hero-title">
+            <span class="hero__name-script">Nathan&rsquo;s</span>
+            <span class="hero__name-display">Portfolio</span>
+          </h1>
+          <p class="hero__role">Short form video for brand teams and creative producers.</p>
+          <p class="hero__note">FMCG, tech, travel and lifestyle: POV and trend led videos with hooks that stop the scroll.</p>
+
           <!-- Link order is intentional: TikTok, Instagram, then the configured email address. -->
-          <!-- Inline SVGs are decorative; screen-reader labels identify the icon-only social links. -->
-          <nav class="hero-socials" id="hero-socials" aria-label="Social and email links">
+          <nav class="hero-socials" aria-label="Social and email links">
             <a class="hero-social-link" data-social-link="tiktok" data-link-state="inactive">
               <svg aria-hidden="true" viewBox="0 0 24 24" fill="currentColor">
                 <path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 2.99 1.75 4.05 1.12 1.07 2.61 1.55 4.07 1.64v4.21c-1.37-.05-2.74-.39-3.99-1.02-.55-.26-1.06-.6-1.56-.94-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.77-1.33 3.93-1.27 1.9-3.48 3.15-5.77 3.2-1.41.08-2.82-.3-4.02-1.04-1.99-1.2-3.37-3.38-3.58-5.7-.02-.5-.03-1 .01-1.49.18-1.95 1.15-3.8 2.67-5.03 1.73-1.45 4.15-2.14 6.37-1.73.02 1.54-.04 3.07-.04 4.61-1.03-.33-2.22-.23-3.08.43-.63.43-1.1 1.11-1.22 1.87-.1.62-.03 1.27.3 1.82.54.93 1.62 1.53 2.71 1.44.72-.01 1.43-.42 1.9-.96.31-.34.5-.79.59-1.25.05-.9.03-1.81.03-2.71 0-4.6.01-9.2 0-13.8z"></path>
@@ -1580,9 +1326,7 @@
               <span class="email-link__arrow" aria-hidden="true">→</span>
             </a>
           </nav>
-          <!-- Keep the service description factual and concise; the note reflects Nathan's confirmed niche and style. -->
-          <p class="hero__role">Short form video for brand teams and creative producers.</p>
-          <p class="hero__note">FMCG, tech, travel and lifestyle: POV and trend led videos with hooks that stop the scroll.</p>
+
           <div class="hero__actions">
             <a class="button" href="#contact">
               Contact Nathan
@@ -1599,44 +1343,44 @@
           </div>
         </div>
 
-        <!-- Figure groups the portrait placeholder; its accessible name describes the temporary asset slot. -->
-        <figure class="hero__media">
-          <div class="media-placeholder hero-placeholder" role="img" aria-label="Portrait or strongest vertical video still placeholder. Add a real image of Nathan here.">
-            <span class="frame-tag">Hero media / 9:16</span>
-            <div class="hero-placeholder__center" aria-hidden="true">
-              <strong>Portrait<br>or reel still</strong>
-              <span>Replace with Nathan’s real image</span>
+        <!-- Stacked polaroid frames: two small photos and one 9:16 portrait slot, all placeholders. -->
+        <figure class="hero__media polaroid-stack" aria-label="Photo placeholders for Nathan">
+          <div class="polaroid polaroid--back-a" aria-hidden="true">
+            <div class="polaroid__image"></div>
+          </div>
+          <div class="polaroid polaroid--back-b" aria-hidden="true">
+            <div class="polaroid__image"></div>
+          </div>
+          <div class="polaroid polaroid--front">
+            <div class="polaroid__image" role="img" aria-label="Portrait or strongest vertical video still placeholder. Add a real image of Nathan here.">
+              <div class="polaroid__center">
+                <strong>Portrait<br>or reel still</strong>
+                <span>9:16 · photo to add</span>
+              </div>
             </div>
-            <div class="hero-placeholder__foot" aria-hidden="true">
-              <span>Creator image<br>to be added</span>
-              <span>1080 × 1920</span>
-            </div>
+            <figcaption class="polaroid__label">Nathan’s portrait</figcaption>
           </div>
         </figure>
       </div>
     </section>
 
     <!-- Work section contains only clearly marked slots until real clips and project facts are approved. -->
-    <section class="section section--work" id="work" aria-labelledby="work-title">
+    <section class="section section--soft" id="work" aria-labelledby="work-title">
       <div class="section__inner">
-        <div class="section-index">
-          <span><strong>01</strong> / Work</span>
-        </div>
-        <div class="section-heading-row">
-          <h2 id="work-title">Selected<br>work.</h2>
+        <div class="section-head">
+          <div>
+            <p class="section-label">recent work</p>
+            <h2 class="section-title" id="work-title">Selected <em>work</em></h2>
+          </div>
+          <p class="section-note">Fifteen vertical video slots are ready for Nathan’s clips. Real project details will replace the placeholder text.</p>
         </div>
 
-        <!-- Duplicate an article for each approved clip; buttons open the shared preview dialog. -->
         <div class="work-grid">
           <article class="work-card">
             <button class="work-card__trigger" type="button" data-open-media data-slot="01" aria-haspopup="dialog" aria-labelledby="work-01-title work-01-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">01</span>
               </span>
             </button>
@@ -1645,9 +1389,7 @@
                 <h3 id="work-01-title">Project title to add</h3>
                 <p id="work-01-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1655,11 +1397,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="02" aria-haspopup="dialog" aria-labelledby="work-02-title work-02-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">02</span>
               </span>
             </button>
@@ -1668,9 +1406,7 @@
                 <h3 id="work-02-title">Project title to add</h3>
                 <p id="work-02-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1678,11 +1414,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="03" aria-haspopup="dialog" aria-labelledby="work-03-title work-03-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">03</span>
               </span>
             </button>
@@ -1691,9 +1423,7 @@
                 <h3 id="work-03-title">Project title to add</h3>
                 <p id="work-03-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1701,11 +1431,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="04" aria-haspopup="dialog" aria-labelledby="work-04-title work-04-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">04</span>
               </span>
             </button>
@@ -1714,9 +1440,7 @@
                 <h3 id="work-04-title">Project title to add</h3>
                 <p id="work-04-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1724,11 +1448,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="05" aria-haspopup="dialog" aria-labelledby="work-05-title work-05-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">05</span>
               </span>
             </button>
@@ -1737,9 +1457,7 @@
                 <h3 id="work-05-title">Project title to add</h3>
                 <p id="work-05-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1747,11 +1465,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="06" aria-haspopup="dialog" aria-labelledby="work-06-title work-06-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">06</span>
               </span>
             </button>
@@ -1760,9 +1474,7 @@
                 <h3 id="work-06-title">Project title to add</h3>
                 <p id="work-06-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1770,11 +1482,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="07" aria-haspopup="dialog" aria-labelledby="work-07-title work-07-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">07</span>
               </span>
             </button>
@@ -1783,9 +1491,7 @@
                 <h3 id="work-07-title">Project title to add</h3>
                 <p id="work-07-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1793,11 +1499,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="08" aria-haspopup="dialog" aria-labelledby="work-08-title work-08-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">08</span>
               </span>
             </button>
@@ -1806,9 +1508,7 @@
                 <h3 id="work-08-title">Project title to add</h3>
                 <p id="work-08-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1816,11 +1516,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="09" aria-haspopup="dialog" aria-labelledby="work-09-title work-09-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">09</span>
               </span>
             </button>
@@ -1829,9 +1525,7 @@
                 <h3 id="work-09-title">Project title to add</h3>
                 <p id="work-09-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1839,11 +1533,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="10" aria-haspopup="dialog" aria-labelledby="work-10-title work-10-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">10</span>
               </span>
             </button>
@@ -1852,9 +1542,7 @@
                 <h3 id="work-10-title">Project title to add</h3>
                 <p id="work-10-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1862,11 +1550,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="11" aria-haspopup="dialog" aria-labelledby="work-11-title work-11-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">11</span>
               </span>
             </button>
@@ -1875,9 +1559,7 @@
                 <h3 id="work-11-title">Project title to add</h3>
                 <p id="work-11-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1885,11 +1567,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="12" aria-haspopup="dialog" aria-labelledby="work-12-title work-12-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">12</span>
               </span>
             </button>
@@ -1898,9 +1576,7 @@
                 <h3 id="work-12-title">Project title to add</h3>
                 <p id="work-12-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1908,11 +1584,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="13" aria-haspopup="dialog" aria-labelledby="work-13-title work-13-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">13</span>
               </span>
             </button>
@@ -1921,9 +1593,7 @@
                 <h3 id="work-13-title">Project title to add</h3>
                 <p id="work-13-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1931,11 +1601,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="14" aria-haspopup="dialog" aria-labelledby="work-14-title work-14-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">14</span>
               </span>
             </button>
@@ -1944,9 +1610,7 @@
                 <h3 id="work-14-title">Project title to add</h3>
                 <p id="work-14-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
 
@@ -1954,11 +1618,7 @@
             <button class="work-card__trigger" type="button" data-open-media data-slot="15" aria-haspopup="dialog" aria-labelledby="work-15-title work-15-detail">
               <span class="work-card__media" aria-hidden="true">
                 <span class="work-card__tag">Video slot / 9:16</span>
-                <span class="work-card__play">
-                  <svg viewBox="0 0 20 20" fill="none">
-                    <path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path>
-                  </svg>
-                </span>
+                <span class="work-card__play"><svg viewBox="0 0 20 20" fill="none"><path d="m7 4.5 9 5.5-9 5.5v-11Z" fill="currentColor"></path></svg></span>
                 <span class="work-card__number">15</span>
               </span>
             </button>
@@ -1967,26 +1627,24 @@
                 <h3 id="work-15-title">Project title to add</h3>
                 <p id="work-15-detail">Brand · brief · outcome</p>
               </div>
-              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none">
-                <path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path>
-              </svg>
+              <svg class="work-card__arrow" aria-hidden="true" viewBox="0 0 20 20" fill="none"><path d="M5 15 15 5M6 5h9v9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg>
             </div>
           </article>
         </div>
-
       </div>
     </section>
 
     <!-- About section: confirmed profile details. -->
     <section class="section section--about" id="about" aria-labelledby="about-title">
       <div class="section__inner">
-        <div class="section-index">
-          <span><strong>02</strong> / About</span>
-        </div>
         <div class="about-layout">
-          <h2 class="about__title" id="about-title">About<br><span>Nathan.</span></h2>
+          <div>
+            <p class="section-label">about me</p>
+            <h2 class="section-title" id="about-title">About <em>Nathan</em></h2>
+          </div>
           <div class="about__body">
-            <p class="about__lead">I’m Nathan, a UGC creator based in London. I make short form video for FMCG, tech, travel and lifestyle brands, using POV and trend led ideas, conversation driven scripts and hooks that stop the scroll. I create organic brand content, hook led TikToks and Reels, product demos and reviews, and paid ad creative. My approach is simple: content that feels natural, holds attention and gives viewers a clear reason to watch.</p>
+            <p class="about__lead">I’m Nathan, a UGC creator based in London. I make short form video for FMCG, tech, travel and lifestyle brands, using POV and trend led ideas, conversation driven scripts and hooks that stop the scroll.</p>
+            <p class="about__lead" style="margin-top: 1rem;">I create organic brand content, hook led TikToks and Reels, product demos and reviews, and paid ad creative. My approach is simple: content that feels natural, holds attention and gives viewers a clear reason to watch.</p>
             <!-- Definition list pairs each editable profile fact with its label. -->
             <dl class="about-meta">
               <div class="about-meta__item">
@@ -2007,15 +1665,57 @@
       </div>
     </section>
 
-    <!-- Final contact section; JavaScript fills this email action from the same shared configuration. -->
+    <!-- Services section: the formats already named in the About copy, shown as a plain list. -->
+    <section class="section section--soft" id="services" aria-labelledby="services-title">
+      <div class="section__inner">
+        <div class="section-head">
+          <div>
+            <p class="section-label">what I make</p>
+            <h2 class="section-title" id="services-title">Services</h2>
+          </div>
+          <p class="section-note">Four ways I work with brand teams and creative producers.</p>
+        </div>
+
+        <ul class="services-list">
+          <li class="service-item">
+            <span class="service-item__number" aria-hidden="true">01</span>
+            <div>
+              <h3>Organic brand content</h3>
+              <p>Short form video that feels natural, holds attention and gives viewers a clear reason to watch.</p>
+            </div>
+          </li>
+          <li class="service-item">
+            <span class="service-item__number" aria-hidden="true">02</span>
+            <div>
+              <h3>Hook led TikToks and Reels</h3>
+              <p>POV and trend led ideas with hooks that stop the scroll.</p>
+            </div>
+          </li>
+          <li class="service-item">
+            <span class="service-item__number" aria-hidden="true">03</span>
+            <div>
+              <h3>Product demos and reviews</h3>
+              <p>Conversation driven scripts built around the product.</p>
+            </div>
+          </li>
+          <li class="service-item">
+            <span class="service-item__number" aria-hidden="true">04</span>
+            <div>
+              <h3>Paid ad creative</h3>
+              <p>Short form video for paid campaigns, in the same natural on camera style.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Final contact section; JavaScript fills the email action from the shared configuration. -->
     <section class="section section--contact" id="contact" aria-labelledby="contact-title">
       <div class="section__inner">
-        <div class="section-index">
-          <span><strong>03</strong> / Contact</span>
-        </div>
         <div class="contact-layout">
           <div>
-            <h2 class="contact__title" id="contact-title">Let’s talk<br><span>about your brief.</span></h2>
+            <p class="section-label">say hello</p>
+            <h2 class="contact__title" id="contact-title">Let’s talk <em>about your brief.</em></h2>
           </div>
           <div class="contact-route" id="contact-details">
             <p class="route-label">Email me</p>
@@ -2023,18 +1723,17 @@
               <span class="email-link__address" data-email-address>Email me</span>
               <span class="email-link__arrow" aria-hidden="true">→</span>
             </a>
+            <div class="contact-socials">
+              <a data-social-link="instagram" data-link-state="inactive">Instagram</a>
+              <a data-social-link="tiktok" data-link-state="inactive">TikTok</a>
+            </div>
           </div>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Footer provides the creator attribution after the final contact section. -->
-  <footer class="site-footer">
-    <p class="footer-copy"><strong>Nathan Dell</strong> · UGC creator</p>
-  </footer>
-
-  <!-- One native dialog is reused for every work card; its form close button and Escape dismiss it. -->
+  <!-- One native dialog is reused for every work slot; its form close button and Escape dismiss it. -->
   <dialog class="media-dialog" id="media-dialog" aria-labelledby="dialog-title" aria-describedby="dialog-description">
     <div class="dialog-inner">
       <div class="dialog-topline">
@@ -2060,68 +1759,26 @@
     </div>
   </dialog>
 
+  <!-- Footer provides the creator attribution after the final contact section. -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <p class="footer-copy"><strong>Nathan Dell</strong> · UGC creator · London</p>
+      <a class="footer-top" href="#top">Back to top ↑</a>
+    </div>
+  </footer>
+
   <script>
     // Keep all behavior in a closure so helper variables do not leak onto the global window object.
     (() => {
       // Fail early on accidental assignments and keep this small inline script predictable.
       "use strict";
 
-      // The header control saves the visitor's choice; with no saved choice, the page follows the system preference.
-      const themeToggle = document.querySelector("#theme-toggle");
-      const themeColorMeta = document.querySelector('meta[name="theme-color"]');
-      const systemDarkPreference = window.matchMedia("(prefers-color-scheme: dark)");
-      const THEME_STORAGE_KEY = "nathan-portfolio-theme";
-
-      // Keep its pressed state, label and tooltip aligned with the saved override or OS preference.
-      function syncThemeToggle() {
-        const override = document.documentElement.dataset.theme;
-        const isDark = override ? override === "dark" : systemDarkPreference.matches;
-        themeToggle.setAttribute("aria-pressed", String(isDark));
-        themeToggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
-        themeToggle.title = isDark
-          ? "Dark mode is on. Switch to light mode."
-          : "Light mode is on. Switch to dark mode.";
-        themeColorMeta.content = isDark ? "#171514" : "#f7f3eb";
-      }
-
-      // Read the saved choice if the early head script could not apply it.
-      try {
-        const savedTheme = localStorage.getItem(THEME_STORAGE_KEY);
-        if (savedTheme === "dark" || savedTheme === "light") {
-          document.documentElement.dataset.theme = savedTheme;
-        }
-      } catch (error) {
-        // Storage can be blocked; the page still works with the system preference.
-      }
-
-      // Toggle from the current appearance and save the new choice for future visits.
-      themeToggle.addEventListener("click", () => {
-        const override = document.documentElement.dataset.theme;
-        const isDark = override ? override === "dark" : systemDarkPreference.matches;
-        const nextTheme = isDark ? "light" : "dark";
-        document.documentElement.dataset.theme = nextTheme;
-        try {
-          localStorage.setItem(THEME_STORAGE_KEY, nextTheme);
-        } catch (error) {
-          // If storage is blocked, the chosen theme still applies for this page view.
-        }
-        syncThemeToggle();
-      });
-      syncThemeToggle();
-
-      // Track OS preference changes only while no saved override is active.
-      if (systemDarkPreference.addEventListener) {
-        systemDarkPreference.addEventListener("change", syncThemeToggle);
-      } else if (systemDarkPreference.addListener) {
-        systemDarkPreference.addListener(syncThemeToggle);
-      }
-
       // Single source of truth for destinations: leave a value blank until Nathan confirms the real account.
       // Social values must be full HTTPS URLs; email is a plain address.
       const PORTFOLIO_LINKS = {
-        instagram: "https://www.instagram.com/nathanndell/", // e.g. "https://www.instagram.com/yourhandle/"
-        tiktok: "", // e.g. "https://www.tiktok.com/@yourhandle"
-        email: "contact@nathandell.co.uk" // e.g. "hello@example.com"
+        instagram: "https://www.instagram.com/nathanndell/",
+        tiktok: "",
+        email: "contact@nathandell.co.uk"
       };
       // Prefill the subject and a short brief template so brands send the right details first time.
       const EMAIL_SUBJECT = "Video brief for Nathan";
@@ -2139,25 +1796,21 @@
         "",
         "Thanks,"
       ].join("\r\n");
-      // Cache the elements used to size the link row against the rendered surname.
-      const heroSurname = document.querySelector("#hero-surname");
-      const heroSocials = document.querySelector("#hero-socials");
 
-      // Keep the anchor inert and record why it is unavailable until its configuration is corrected.
+      // Keep an anchor inert and record why it is unavailable until its configuration is corrected.
       function setSocialLinkUnavailable(link, message) {
         link.dataset.linkState = "inactive";
         link.title = message;
       }
 
-      // Resolve every social and email anchor from PORTFOLIO_LINKS, including the repeated contact action.
+      // Resolve every social and email anchor from PORTFOLIO_LINKS, including the contact actions.
       function setupSocialLinks() {
         document.querySelectorAll("[data-social-link]").forEach((link) => {
           const platform = link.dataset.socialLink;
-          // Read by each link’s data attribute, then normalize only string values.
           const rawValue = PORTFOLIO_LINKS[platform];
           const value = typeof rawValue === "string" ? rawValue.trim() : "";
 
-          // A blank destination is expected in the template and must not create a dead/fake URL.
+          // A blank destination must not create a dead or fake URL.
           if (!value) {
             setSocialLinkUnavailable(link, `Add the ${platform} value in PORTFOLIO_LINKS to activate this link.`);
             return;
@@ -2166,13 +1819,11 @@
           // Email addresses get a mailto: prefix only after a basic format check.
           if (platform === "email") {
             const email = value.replace(/^mailto:/i, "");
-            // Reject obvious formatting mistakes without claiming to verify mailbox ownership.
             if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
               setSocialLinkUnavailable(link, "Use a valid email address in PORTFOLIO_LINKS.");
               return;
             }
             link.href = `mailto:${email}?subject=${encodeURIComponent(EMAIL_SUBJECT)}&body=${encodeURIComponent(EMAIL_BODY)}`;
-            // Keep each visible address in sync with the single configured destination.
             link.querySelectorAll("[data-email-address]").forEach((label) => {
               label.textContent = email;
             });
@@ -2181,7 +1832,6 @@
             // Parse social destinations as URLs and permit HTTPS only.
             let profileUrl;
             try {
-              // URL parsing rejects malformed input before it becomes an active href.
               const parsedUrl = new URL(value);
               profileUrl = parsedUrl.protocol === "https:" ? parsedUrl.href : "";
             } catch (error) {
@@ -2205,20 +1855,7 @@
         });
       }
 
-      // Match the social row’s width to the actual rendered surname rather than a guessed CSS length.
-      function fitHeroSocialsToSurname() {
-        if (!heroSurname || !heroSocials) return;
-        // Measure current layout metrics; font-ready and resize events rerun this if they change.
-        const surnameWidth = heroSurname.getBoundingClientRect().width;
-        if (surnameWidth > 0) {
-          // Apply the same pixel measurement as width and max-width; wrapping keeps items within it.
-          const exactWidth = `${surnameWidth}px`;
-          heroSocials.style.width = exactWidth;
-          heroSocials.style.maxWidth = exactWidth;
-        }
-      }
-
-      // Cache dialog content once so each work-card activation updates the shared lightbox.
+      // Cache dialog content once so each work slot activation updates the shared preview.
       const mediaDialog = document.querySelector("#media-dialog");
       const dialogTitle = document.querySelector("#dialog-title");
       const dialogVisualLabel = document.querySelector("#dialog-visual-label");
@@ -2246,9 +1883,7 @@
       // Cache navigation links and section targets for the progressive active-section enhancement.
       const navLinks = [...document.querySelectorAll("[data-nav-link]")];
       const observedSections = [...document.querySelectorAll("main section[id]")];
-      // Highlight the section currently in the reading area; ordinary anchor navigation still works without it.
       if ("IntersectionObserver" in window) {
-        // The observer reports section visibility changes without a scroll handler running on every frame.
         const sectionObserver = new IntersectionObserver((entries) => {
           for (const entry of entries) {
             if (!entry.isIntersecting) continue;
@@ -2275,15 +1910,8 @@
       }, { passive: true });
       updateHeaderState();
 
-      // Configure destinations before measuring the rendered name and sizing its social row.
+      // Configure destinations after the header state is set.
       setupSocialLinks();
-      fitHeroSocialsToSurname();
-      // Recalculate exact width after viewport changes alter the responsive surname size.
-      window.addEventListener("resize", fitHeroSocialsToSurname);
-      // Recalculate again when the local font finishes loading and its text metrics become final.
-      if (document.fonts && document.fonts.ready) {
-        document.fonts.ready.then(fitHeroSocialsToSurname);
-      }
     })();
   </script>
 </body>
